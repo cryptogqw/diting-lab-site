@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 算法 · 2026年12月3日（周四） · 諦聽 Diting Lab</title>
+<meta name="description" content="技术论文与全球加密监管速览">
+<link rel="alternate" hreflang="zh-Hans" href="../../../zh/papers/ai/2026-12-03-5.html">
+<link rel="alternate" hreflang="ja" href="../../../ja/papers/ai/2026-12-03-5.html">
+<link rel="alternate" hreflang="en" href="../../../en/papers/ai/2026-12-03-5.html">
+<link rel="alternate" hreflang="x-default" href="../../../index.html">
+<link rel="alternate" type="application/atom+xml" title="AI 算法 · 2026年12月3日（周四） · 諦聽 Diting Lab" href="../../../zh/papers/ai/feed.xml"><link rel="icon" href="../../../assets/brand/favicon-32.png?v=8f6b178017" type="image/png" sizes="32x32">
+<link rel="icon" href="../../../assets/favicon.svg?v=8f6b178017" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png?v=8f6b178017">
+<link rel="stylesheet" href="../../../assets/style.css?v=8f6b178017">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css?v=8f6b178017"><link rel="stylesheet" href="../../../assets/themes/nightcity.css?v=8f6b178017"><script src="../../../assets/site.js?v=8f6b178017" defer></script>
+</head>
+<body class="theme-nightcity">
+<header class="site-header">
+  <div class="wrap header-grid">
+    <a class="brand" href="../../../zh/index.html">
+      <img class="brand-logo" src="../../../assets/brand/logo.svg?v=8f6b178017" alt="諦聽 Diting Lab" width="149" height="40">
+    </a>
+    <nav class="main-nav">
+      <a href="../../../zh/index.html">首页</a>
+      <a href="../../../zh/papers/index.html" aria-current="page">论文</a>
+      <a href="../../../zh/laws/index.html">法规与监管</a>
+      <a href="../../../zh/about.html">关于</a>
+    </nav>
+    <nav class="lang-switch" aria-label="选择语言">
+      <a href="../../../zh/papers/ai/2026-12-03-5.html" data-lang="zh" lang="zh-Hans" aria-current="true">中文</a>
+      <a href="../../../ja/papers/ai/2026-12-03-5.html" data-lang="ja" lang="ja">日本語</a>
+      <a href="../../../en/papers/ai/2026-12-03-5.html" data-lang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<p class="stale-note" hidden data-src="../../../assets/built.json">本站已超过 12 小时没有更新（正常每 3 小时更新一次），下面的内容可能不是最新的。</p><div class="page-head">
+  <h1 class="page-title">AI 算法 · 2026年12月3日（周四）</h1>
+<p class="lede">机器学习、人工智能、自然语言处理、计算机视觉、多智能体。</p><a class="feed-link" href="../../../zh/papers/ai/feed.xml">RSS 订阅</a></div>
+<div class="layout">
+  <aside class="side">
+    <nav class="chips">
+      <a href="../../../zh/papers/crypto/index.html"><span>加密货币与区块链</span> <span class="count">267</span></a>
+      <a href="../../../zh/papers/cryptography/index.html"><span>密码学与安全</span> <span class="count">3459</span></a>
+      <a href="../../../zh/papers/quantum/index.html"><span>量子计算</span> <span class="count">5152</span></a>
+      <a href="../../../zh/papers/finance/index.html"><span>量化金融</span> <span class="count">464</span></a>
+      <a href="../../../zh/papers/ai/index.html" aria-current="page"><span>AI 算法</span> <span class="count">33481</span></a>
+      <a href="../../../zh/papers/other/index.html"><span>其它计算机科学</span> <span class="count">1991</span></a>
+      <a href="../../../zh/papers/community/index.html"><span>技术社区讨论</span> <span class="count">142</span></a>
+    </nav>
+  </aside>
+  <div class="content">
+    <div class="filter-row">
+      <input class="filter" type="search" placeholder="筛选下方条目…" aria-label="筛选下方条目…">
+<label class="only-toggle"><input type="checkbox" data-only="notable"> 只看值得关注（4 星以上）</label>    </div>
+    <p class="alias-hint muted" hidden data-text="同时匹配：{terms}"></p>
+    <p class="filter-count muted" hidden data-text="本页匹配 {n} 条"></p>
+    <p class="filter-empty muted" hidden>本页没有符合条件的条目（筛选只在本页内进行）。 <button type="button" class="filter-clear">清除筛选</button></p>
+    <section class="day">
+<article class="item" id="d1070545">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070545" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04831" target="_blank" rel="noopener noreferrer nofollow">LongMemOS: Zero-LLM-Write Deterministic Long-Term Memory for Enterprise AI Agents</a>  </h3>
+<p class="note"><span class="label">说明</span>LongMemOS：写入时零 LLM 的确定性长期记忆系统，面向企业 AI 智能体</p><p class="summary"><span class="label">简介</span>本文提出 LongMemOS，一个用 Rust 实现的确定性记忆操作系统，写入路径不调用大语言模型，也不使用学习得到的嵌入。输入对话轮次会离线保存在加密的追加式本地存储中，并附带 SHA-256 校验和轻量图索引。在五个公开基准测试的多组评估中，作者报告了 LongMemEval-S、LoCoMo 等数据集上的结果，并发布了审计工具包与离线验证器。</p>
+<p class="authors">Yi Wang</p></article>
+<article class="item" id="d1070544">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070544" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04828" target="_blank" rel="noopener noreferrer nofollow">Your 3D Tracker Can Do Better Without Retraining</a>  </h3>
+<p class="note"><span class="label">说明</span>无需重新训练即可提升3D点追踪器的效果</p><p class="held">此语言的简介未通过日期、金额等核对，暂缓展示，请以原文为准。</p>
+<p class="authors">Seokyeong Lee, Jahyeok Koo, Seokju Cho 等</p></article>
+<article class="item" id="d1070542">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.AI · cs.CL · cs.MA</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070542" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04824" target="_blank" rel="noopener noreferrer nofollow">Causal Claim-to-Trust Graph: Calibrating Long-Horizon Trust from Claim-Level Failure Provenance</a>  </h3>
+<p class="note"><span class="label">说明</span>因果论断-信任图：基于论断级故障溯源校准长期信任</p><p class="summary"><span class="label">简介</span>该论文针对长期运行的大模型智能体系统，提出因果论断-信任图，在论断级溯源中加入故障原因、持续性、适用范围和解决状态。作者构建了CausalTrustBench基准（200个基础任务、800个回合），保持子智能体、任务、错误建议和拒绝不变、只改变原因进行对照。结果显示，仅依据结果的记忆会过度惩罚已解决的临时故障，对持续性弱点反应不足；因果感知图状态可降低委派后悔和错误论断存活率。</p>
+<p class="authors">Anand Ramaswamy Jayshree, Ritvij Sharma, Ekansh Agrawal 等</p></article>
+<article class="item" id="d1070541">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.AI · cs.HC · cs.MA</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070541" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04820" target="_blank" rel="noopener noreferrer nofollow">MARPA: A Multi-Agent Large Language Model Framework Grounding Personalised Physical Activity Recommendations in Temporal Wearable Data</a>  </h3>
+<p class="note"><span class="label">说明</span>MARPA：基于可穿戴设备时序数据的多智能体大语言模型个性化运动建议框架</p><p class="summary"><span class="label">简介</span>论文提出MARPA，一个多智能体大语言模型框架，结合可穿戴设备的时序运动数据、饮食摄入和用户情境，生成包含描述性分析与可行建议的个性化运动报告。框架中包含一个基于可解释人工智能的时序智能体，用于解读时间序列模式。研究邀请20位运动专家，对五种智能体配置进行评估：加入时序分析后报告质量比聚合指标基线提高11.3%，完整整合时序、饮食与情境智能体后提高34.7%。</p>
+<p class="authors">Xiaotong Yu, Joshua Y. Kim, HaeJin Lee 等</p></article>
+<article class="item" id="d1070540">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CL</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070540" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04818" target="_blank" rel="noopener noreferrer nofollow">Hybrid-Recast: Converting Qwen3 to a GQA-Mamba2 Hybrid</a>  </h3>
+<p class="note"><span class="label">说明</span>Hybrid-Recast：把 Qwen3 转换为 GQA-Mamba2 混合模型</p><p class="summary"><span class="label">简介</span>本文提出 Hybrid-Recast 方法，将预训练的 Transformer 转换为注意力与状态空间（Mamba2）混合模型。以 Qwen3-8B 为基础，将 36 个解码层中的 17 层分组查询注意力替换为 Mamba2，其余 19 层保留 GQA，并分四个阶段训练恢复性能。转换后模型在 GSM8K 与 MMLU-Redux 上分别保留了 Qwen3-8B 对应得分的 97.5% 和 97.7%，并降低了缓存内存占用。</p>
+<p class="authors">Chaoquan Lin, Peixiang Tan, Yihua Yu 等</p></article>
+<article class="item" id="d1070539">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.RO · cs.CV · cs.LG</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070539" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04817" target="_blank" rel="noopener noreferrer nofollow">Wand3D: Arm-as-Wand Calibration and Canonical 3D Lifting for Camera-Transferable Robot Manipulation</a>  </h3>
+<p class="note"><span class="label">说明</span>Wand3D：以机械臂作为标定杆的相机可迁移机器人操作方法</p><p class="summary"><span class="label">简介</span>该论文研究外部相机移动后如何复用已训练的机器人操作策略，无需目标视角示范或微调。作者提出Wand3D，让机器人通过一次与任务无关的机械臂扫动定位相机位姿，再将外部与腕部观测对齐融合到统一的机器人坐标系网格中。在五个RLBench任务和40个未见相机位置的仿真中，Wand3D平均闭环成功率为72.8%，比最强基线高出17.6个百分点。</p>
+<p class="authors">Cheng Niu, Sheng-Jen Hsieh</p></article>
+<article class="item notable" id="d1070538">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV · cs.AI · cs.RO</span><time datetime="2026-12-03">2026年12月3日</time>
+<span class="tag tag-code" title="摘要称公开了代码、数据或工具；本站没有检查链接">公开资源</span><a class="permalink" href="../../../zh/go.html#d1070538" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04816" target="_blank" rel="noopener noreferrer nofollow">Did It Actually Happen? Benchmarking Hallucinations in Instruction-Guided Procedural Video Understanding</a>  </h3>
+<p class="note"><span class="label">说明</span>这件事真的发生了吗？指令引导的程序性视频理解中幻觉问题的基准评测</p><p class="summary"><span class="label">简介</span>本文提出EgoProof基准，用于检测多模态大模型在第一人称程序性视频理解中的幻觉问题，基准包含5010道选择题和242道时间定位题，数据来自IMPACT、EgoOops和HoloAssist三个现有数据集。研究在中性、有帮助和误导性三种文本指令下评估模型，并提出依赖完整准确率（DCA）指标，检验模型是否也能正确回答支撑其答案的视觉问题。对17个多模态大模型的评估显示，误导性指令会显著增加模型选择指定错误答案的比例。</p>
+<p class="why"><span class="label label-why">看点</span>新意在于提出衡量视频证据依赖的DCA指标，并在17个MLLM上用误导性指令测试，摘要报告误导指令使错误选择增加42.9至81.3个百分点。</p><p class="authors">Zhihang Chen, Di Wen, Wenhao Guo 等</p></article>
+<article class="item" id="d1070537">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CL</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070537" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04814" target="_blank" rel="noopener noreferrer nofollow">DStreamer: Acceptance-Aligned Diffusion Streaming for High-Throughput Serving and Online RLVR</a>  </h3>
+<p class="note"><span class="label">说明</span>DStreamer：面向高吞吐推理与在线强化学习的接受对齐扩散式推测解码</p><p class="summary"><span class="label">简介</span>该论文提出DStreamer，一种无损推测解码框架，使用单次扩散式模型内适配器复用目标模型的KV缓存，无需单独的草稿KV缓存。它先用一致性蒸馏预热适配器，再以接受对齐的强化学习目标优化提议路径。实验显示，在并发64至1024的条件下，其聚合吞吐量最高可达自回归解码的3.8倍，并将RLVR端到端训练加速1.93至2.15倍，同时保持最终策略质量。</p>
+<p class="authors">Nikhil Bhendawade, Chris Bartels, Lokesh Boominathan 等</p></article>
+<article class="item" id="d1070536">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<span class="tag tag-code" title="摘要称公开了代码、数据或工具；本站没有检查链接">公开资源</span><a class="permalink" href="../../../zh/go.html#d1070536" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04811" target="_blank" rel="noopener noreferrer nofollow">MLLM-Edit: Benchmarking Image Forgery Detection and Localization under MLLM-based Editing</a>  </h3>
+<p class="note"><span class="label">说明</span>MLLM-Edit：基于多模态大模型编辑的图像篡改检测与定位基准</p><p class="summary"><span class="label">简介</span>本文提出MLLM-Edit，一个包含超过24万张篡改图像的大规模基准，每张图像都有图像级和像素级标注。数据由30个来源的真实图像、18种开源与闭源多模态大模型编辑器生成，并通过半自动流程获得像素级篡改掩码。研究设计了四种评估协议，实验显示现有图像篡改检测与定位方法在此类伪造图像上性能明显下降，尤其是像素级定位。</p>
+<p class="authors">Zeqin Yu, Ye Tian, Jian Zhang 等</p></article>
+<article class="item" id="d1070535">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.SE · cs.AI · cs.DC</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070535" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04803" target="_blank" rel="noopener noreferrer nofollow">Cancellation Is Not Reclamation: Cleanup Ownership and Resource Accounting in Software-Agent Evaluation</a>  </h3>
+<p class="note"><span class="label">说明</span>取消不等于回收：软件智能体评测中的清理归属与资源核算</p><p class="summary"><span class="label">简介</span>本文比较了15种执行组件和8个测量案例，通过操作级契约记录把观察到的事件与资源边界和工程决策联系起来。作者用受控的OpenSandbox Docker实验独立复现并扩展了先前报告的取消后容器残留现象：在主实验的创建后被取消、但在返回ID前取消的情形下，容器在30秒后仍然保留。文章还提出了一份六项检查清单，用于连接评测有效性与资源核算。</p>
+<p class="authors">You Liu, Quanchao Lu</p></article>
+<article class="item" id="d1070534">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.MA</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070534" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04801" target="_blank" rel="noopener noreferrer nofollow">NLtoInsight: A Multi-Agent Framework for Large Scale Scientific Data Exploration</a>  </h3>
+<p class="note"><span class="label">说明</span>NLtoInsight：面向大规模科学数据探索的多智能体框架</p><p class="summary"><span class="label">简介</span>该论文提出NLtoInsight框架，让非可视化专家可以用自然语言探索TB至PB级的科学数据，无需编写代码。它采用多智能体系统，结合数据集背景与实际性能，在资源受限条件下自动生成洞察。在四个数据集和88条自然语言查询上的评估显示，其关键洞察有效率为76.2%，单智能体ReAct基线为56.4%。</p>
+<p class="authors">Ishrat Jahan Eliza, Arleth Salinas, Zhimin Li 等</p></article>
+<article class="item" id="d1070533">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.LG · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<span class="tag tag-code" title="摘要称公开了代码、数据或工具；本站没有检查链接">公开资源</span><a class="permalink" href="../../../zh/go.html#d1070533" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04799" target="_blank" rel="noopener noreferrer nofollow">GEAR: Bridging the Planner-Actor Gap via Gradient-Aligned Policy Extraction</a>  </h3>
+<p class="note"><span class="label">说明</span>GEAR：通过梯度对齐的策略提取弥合规划器与执行器之间的差距</p><p class="summary"><span class="label">简介</span>本文针对混合基于模型的强化学习中规划器与执行器不匹配的问题，提出了梯度嵌入对齐正则化方法GEAR。该方法从连续时间哈密顿-雅可比-贝尔曼方程推导出一阶几何对齐度量，并将其作为绝对调制权重嵌入训练。在HumanoidBench基准测试中，GEAR的样本效率和渐近性能均高于现有基线方法。</p>
+<p class="authors">Yao-Hui Li, Xin Li, Hasnaa Bennis 等</p></article>
+<article class="item" id="d1070532">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070532" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04794" target="_blank" rel="noopener noreferrer nofollow">Observability-Aware Surface-Driven Liver Navigation: Calibrated Per-Target Certificates and Sensing Decisions</a>  </h3>
+<p class="note"><span class="label">说明</span>基于可观测性的表面驱动肝脏导航：逐目标校准置信证书与感知决策</p><p class="summary"><span class="label">简介</span>该论文研究表面数据驱动的肝脏导航，旨在判断隐藏目标的位置估计是否可信、增加表面数据是否有帮助，以及下一步应测量什么。方法基于有限元配准后验的嵌套高斯条件化，将每个目标的不确定性拆分为多个部分，并对应不同行动，如改用皮下成像、改进模型、改善传感或获取更多视角。在仿真和离体猪肝数据上进行了测试，部分预先登记的检验得到通过，但体内测试未通过。</p>
+<p class="authors">Bowen Xiang, Haoran Zhang</p></article>
+<article class="item" id="d1070531">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.LG · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<span class="tag tag-code" title="摘要称公开了代码、数据或工具；本站没有检查链接">公开资源</span><a class="permalink" href="../../../zh/go.html#d1070531" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04786" target="_blank" rel="noopener noreferrer nofollow">From Quantity to Quality: Cross-Domain Spatial-Temporal Imputation for Water Quality Data with Missing Values</a>  </h3>
+<p class="note"><span class="label">说明</span>从水量到水质：基于跨域时空扩散模型的水质缺失数据插补</p><p class="summary"><span class="label">简介</span>水文监测网中水量数据密集、水质数据稀疏。该论文提出一种跨域扩散模型，借助共享的空间图神经网络和分域的时间Transformer，把水量数据中的知识迁移到水质数据插补中。模型还通过空间结构对齐和频域时间对齐来缓解域间分布差异。在一个监测网的三项水质指标上，该方法在多数设置下精度最高，在块状缺失情形下提升最明显。</p>
+<p class="authors">Kexin Zhang, Ruiyao Xu, Noah Rudko 等</p></article>
+<article class="item notable" id="d1070530">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.IR · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<span class="tag tag-code" title="摘要称公开了代码、数据或工具；本站没有检查链接">公开资源</span><a class="permalink" href="../../../zh/go.html#d1070530" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04785" target="_blank" rel="noopener noreferrer nofollow">CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users</a>  </h3>
+<p class="note"><span class="label">说明</span>CURE：面向无重叠用户跨域推荐的耦合用户分组强化学习</p><p class="summary"><span class="label">简介</span>该论文针对用户重叠少、跨服务数据共享受限的跨域推荐问题，提出基于大语言模型的框架。框架先用智能体流程，利用用户在源域的历史行为生成目标域推荐，构造伪监督数据；再提出耦合用户分组强化学习方法CURE，通过用户级联合归一化使域内与跨域梯度更新相互耦合。实验表明其在Amazon Reviews和MovieLens上优于基线，并在线上A/B测试中点击率提升56%。</p>
+<p class="why"><span class="label label-why">看点</span>新意在于用用户级联合归一化耦合域内与跨域梯度，并以智能体流程构造伪监督；在Amazon Reviews与MovieLens上验证，并报告在线A/B测试点击率提升56%。</p><p class="authors">Hyeongjun Yun, Taesan Kim, Dongjoon Hong 等</p></article>
+<article class="item" id="d1070529">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.RO · cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070529" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04783" target="_blank" rel="noopener noreferrer nofollow">ChipByChip- Design Study of an Adaptable Automated Sorting System</a>  </h3>
+<p class="note"><span class="label">说明</span>ChipByChip：一种可适应的自动分拣系统设计研究</p><p class="summary"><span class="label">简介</span>论文提出一种自动分拣系统概念，结合多种技术识别并分拣电子废弃物中的高价值元器件。作者以集成电路分拣为例展示该系统的应用，用于为停产的备件供应提供可能来源。</p>
+<p class="authors">Paul Golke, Marcel Lindwedel, Maximilian Linke 等</p></article>
+<article class="item" id="d1070528">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070528" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04781" target="_blank" rel="noopener noreferrer nofollow">AnySpaceTime: Feed-Forward Spacetime Novel View Synthesis from Arbitrary Observations</a>  </h3>
+<p class="note"><span class="label">说明</span>AnySpaceTime：从任意观测前馈合成时空新视角的统一框架</p><p class="summary"><span class="label">简介</span>本文提出AnySpaceTime，一种基于潜在表示的前馈框架，可从带位姿和时间戳的任意观测中合成动态场景的新视角。方法保留预训练的静态新视角合成主干以获取三维先验，并新增轻量运动分支，将目标时刻的潜在残差分解为场景共享的运动基与源视角局部系数，再通过LoRA适配的解码器渲染。模型仅用RGB监督训练，在单目、同步与异步多视角基准上，一个统一模型可泛化到未见场景和不规则观测，并优于动态基线，同时保持静态合成质量。</p>
+<p class="authors">Qingshan Li, Wenbo Li, King Man Tam 等</p></article>
+<article class="item notable" id="d1070527">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<span class="tag tag-code" title="摘要称公开了代码、数据或工具；本站没有检查链接">公开资源</span><a class="permalink" href="../../../zh/go.html#d1070527" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04780" target="_blank" rel="noopener noreferrer nofollow">Models, but Not Humans, Show a Hand Bias in Gaze Target Estimation</a>  </h3>
+<p class="note"><span class="label">说明</span>模型而非人类在注视目标估计中存在手部偏差</p><p class="summary"><span class="label">简介</span>论文指出，许多注视目标估计模型会把人物的手误判为注视目标，而人类观察者几乎不会这样做。作者用52张手与注视目标被刻意分开的照片，比较了10个模型与225名人类观察者的选择。结果显示模型选择手部的比例最高达63%，人类仅为0.7%；去除训练图像中注视目标位于手部附近的样本，可降低部分模型的手部偏差。</p>
+<p class="why"><span class="label label-why">看点</span>新意在于揭示注视目标估计模型偏向手部而非真实目标，并用对照图像与225名人类被试比较验证，对子领域有实际意义。</p><p class="authors">Srijita Karmakar, Ziqi Wen, Miguel P. Eckstein</p></article>
+<article class="item" id="d1070526">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.AI · physics.plasm-ph</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070526" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04779" target="_blank" rel="noopener noreferrer nofollow">Decoder-Predicted Skip Alignment for Multiscale Dynamics with Advection</a>  </h3>
+<p class="note"><span class="label">说明</span>用于含平流多尺度动力学的解码器预测跳跃对齐方法</p><p class="summary"><span class="label">简介</span>论文针对湍流等多尺度时间演化流动的预测难题，提出一种解码器预测位移场的跳跃对齐方法。该方法利用位移场对编码器特征图进行空间变形，使其在通过跳跃连接融合前与解码器特征对齐，以减轻平流造成的空间错位。作者在两个二维湍流系统和一个三维系统上进行了测试，结果显示该方法显著降低了滚动预测误差。</p>
+<p class="authors">Alexander Khrabry, Igor Kaganovich</p></article>
+<article class="item" id="d1070525">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070525" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04778" target="_blank" rel="noopener noreferrer nofollow">Chain-of-Multimodal-Thought: Interleaved Textual and Latent Visual Reasoning</a>  </h3>
+<p class="note"><span class="label">说明</span>交错式多模态思维链：文本与潜在视觉推理交替进行</p><p class="summary"><span class="label">简介</span>论文提出Chain-of-Multimodal-Thought（CoMT），让模型把自由文本推理与连续的视觉思考交错进行，以提升感知推理能力，同时保留文本思维链的分析优势。训练分为监督预热和强化学习后训练两阶段，预热时从三个冻结的视觉专家模型蒸馏知识，强化学习阶段对文本推理步骤另加蒸馏。在16个多模态基准上，CoMT平均优于CoVT-4B，在以感知为中心的基准上相比纯文本强化学习基线Vero平均准确率高2.0分。</p>
+<p class="authors">Bomin Wei, Junwei Yu, Yiming Qin 等</p></article>
+<article class="item" id="d1070524">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070524" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04777" target="_blank" rel="noopener noreferrer nofollow">WorldPrism: 3D Consistency for Video World Models via Bidirectional Cross-Space Verification</a>  </h3>
+<p class="note"><span class="label">说明</span>WorldPrism：通过双向跨空间验证提升视频世界模型的三维一致性</p><p class="summary"><span class="label">简介</span>该论文提出WorldPrism，一种在不改变基础模型结构的前提下，通过强化学习进行后训练、以提升视频世界模型三维几何一致性的框架。其核心是双向几何-光流验证机制，分别将二维光流提升到三维、并将重建的三维几何投影回二维对应关系，以两路独立信号评估一致性。实验表明，该方法在多个数据集上取得了领先的三维一致性，同时保持了视觉质量和生成多样性。</p>
+<p class="authors">Hengyu Liu, Jiahao Lu, Ruijie Zhu 等</p></article>
+<article class="item" id="d1070523">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070523" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04775" target="_blank" rel="noopener noreferrer nofollow">PsyCogSim: Creating and Evaluating Psychiatry Interview Transcript Generation using Cognitive Model based Synthetic Patient Simulation</a>  </h3>
+<p class="note"><span class="label">说明</span>PsyCogSim：基于认知模型的合成患者模拟精神科访谈文本生成与评估</p><p class="summary"><span class="label">简介</span>该论文提出PsyCogSim，一个基于认知行为疗法（CBT）认知模型的多智能体合成精神科访谈系统，用于生成模拟患者的多轮访谈文本。研究用大语言模型作为评判者，在11个有序维度上比较有无认知模型条件下生成的文本。结果显示，认知模型条件在其中10个维度上评分更好，并与Carl Rogers心理治疗文本、其他合成文本及NPR文本作了对比。</p>
+<p class="authors">Akshaj Sachdeva, Jeffrey LeDue, Federico Bolanos 等</p></article>
+<article class="item" id="d1070522">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.NE · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070522" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04773" target="_blank" rel="noopener noreferrer nofollow">Self-Modification Without Self-Improvement? Self-Applying Improvers under Matched Budgets in LLM-Driven Algorithm Design</a>  </h3>
+<p class="note"><span class="label">说明</span>自我修改是否等于自我改进？在相同预算下比较 LLM 驱动算法设计中的自应用改进器</p><p class="summary"><span class="label">简介</span>论文研究在大语言模型驱动的算法设计中，让“改进器”对自身进行改写，是否能比使用相同资源的固定驱动器得到更好的改进器。作者在六个伪布尔问题上做了四组 IOHprofiler 实验，比较自应用方案与基于冻结种子改进器的固定驱动器。结果显示，自应用会使改进器规模显著增长，但在各组实验中与固定驱动器的差异表现不一，部分结果在等效区间内，部分在更弱种子下则表现较差。作者认为，自我修改不一定意味着自我改进，需要在共享资源限制下进行比较才能区分。</p>
+<p class="authors">Yin Ching Zhao, Harrison Ou</p></article>
+<article class="item" id="d1070521">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">stat.ML · cs.LG · math.ST</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070521" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04772" target="_blank" rel="noopener noreferrer nofollow">Low Frequencies Are the Key: Spectral Graphon Estimation</a>  </h3>
+<p class="note"><span class="label">说明</span>低频是关键：谱方法的图函数（graphon）估计</p><p class="summary"><span class="label">简介</span>本文针对多个节点数和节点对应关系未知的图，提出谱图函数估计方法。该方法利用离散傅里叶变换和离散余弦变换得到共同的谱表示，使不同规模的图可直接比较，无需缩放或建立节点对应。作者通过优化谱粗糙度和跨图系数一致性来推断每个图的节点排序，并把该策略扩展到图分类。</p>
+<p class="authors">Mahalakshmi Sabanayagam, Suk Yee Yong, Asiri Wijesinghe 等</p></article>
+<article class="item" id="d1070520">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.LG</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070520" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04770" target="_blank" rel="noopener noreferrer nofollow">SpeedForce: Hardware-Aligned Message Passing for Neural Network Interatomic Potentials</a>  </h3>
+<p class="note"><span class="label">说明</span>SpeedForce：面向硬件优化的神经网络原子间势消息传递方法</p><p class="summary"><span class="label">简介</span>本文提出SpeedForce，一种用于分子动力学的高效神经网络原子间势（NNIP），计算能量和原子受力最多比主流NNIP快72.7倍，精度相当或更好。其做法是减少消息传递过程中对全局内存的读写，将消息直接在片上寄存器中累加。在单张NVIDIA H100 GPU上可处理412,776个原子的体系，为基线方法最大体系的8.8倍，仅有0.94M参数。</p>
+<p class="authors">Matthew Raffel, Alex Mote, Aaron Goyal 等</p></article>
+<article class="item" id="d1070519">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CL</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070519" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04768" target="_blank" rel="noopener noreferrer nofollow">QS-Graph: Query-Shot Augmentation and Graph Hyperlink Expansion for Large-Scale Tool Retrieval</a>  </h3>
+<p class="note"><span class="label">说明</span>QS-Graph：面向大规模工具检索的查询样本增强与图超链接扩展方法</p><p class="summary"><span class="label">简介</span>本文提出QS-Graph，一种无需训练的大规模工具检索框架，用于帮助大语言模型智能体找到合适的外部工具。该方法通过查询样本增强把示例查询归并为以文档为锚点的意图原型，并借助图超链接扩展在层级与协同关系上传播结构信息。两项增强均在索引阶段完成，在线检索只需一次查询编码与向量搜索。实验显示，该方法在ToolBench上取得与有监督先进方法相当的效果，并在ToolRex的Web、Code与Customized三个领域中优于现有基线。</p>
+<p class="authors">Zhoucai Tang, Xiangpeng Li, Yuan Su 等</p></article>
+<article class="item" id="d1070518">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.SE · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070518" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04764" target="_blank" rel="noopener noreferrer nofollow">Feasible by Construction, Wrong by Interpretation: A Reference Architecture for Operational Decision Systems with Learned Interpreters</a>  </h3>
+<p class="note"><span class="label">说明</span>可行性由构造保证，解释却可能出错：带学习型解释器的运营决策系统参考架构</p><p class="summary"><span class="label">简介</span>本文提出一个六层参考架构，用于运营决策系统，并给出五项可检验的要求。文章刻画了发布门控能保证合规的条件：在所列假设下，若门控的发布支持集中每个动作在与观测一致的所有状态中都可行，则几乎必然合规。作者还在开发数据上用供应商通知的构造样例做了回放实验，比较两种来源解析规则，结果显示优先采用单一来源通知可减少违规，但文章指出在新通知上的效果尚未测量。</p>
+<p class="authors">Spurthi Tallam, Hemanth Kumar Kolluru</p></article>
+<article class="item" id="d1070516">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV · cs.GR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070516" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04761" target="_blank" rel="noopener noreferrer nofollow">Space between Views</a>  </h3>
+<p class="note"><span class="label">说明</span>视角之间的空间：稀疏拍摄下的虚拟漫游重建研究</p><p class="summary"><span class="label">简介</span>本文提出一个真实世界数据库，包含前向相机网格、独立采集的密集轨迹以及非网格测试视角，用于研究相机间距、视角数量和空间布局对重建的影响。评估表明，仅视角数量无法描述稀疏程度，综合评分会掩盖训练视角之间的局部失败。作者据此提出基于RoMa的几何初始化方法，并通过固定预算的放置实验显示，按场景内容分布相机可提升测试轨迹上的质量。</p>
+<p class="authors">Gurutva Patle, Nilay Girgaonkar, Aayush Bansal 等</p></article>
+<article class="item" id="d1070515">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV · cs.AI · cs.GR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070515" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04759" target="_blank" rel="noopener noreferrer nofollow">Nostos: Towards Place Permanence in Interactive World Generation</a>  </h3>
+<p class="note"><span class="label">说明</span>Nostos：迈向交互式世界生成中的地点恒常性</p><p class="summary"><span class="label">简介</span>该论文提出 Nostos，一种用于流式视频扩散 Transformer 的视角对齐投影记忆方法，旨在让用户回到之前的视角时，场景仍保持一致。它仅增加 0.115% 的可训练参数，不修改主干网络及其 KV 缓存，通过三维视锥重叠检索历史视角并进行像素空间变形。实验显示，在第三人称游戏循环和 CARLA 场景中，回访背景的 PSNR 分别从 10.78 提升至 16.46 dB、从 8.55 提升至 14.46 dB。</p>
+<p class="authors">Guoxi Huang</p></article>
+<article class="item" id="d1070513">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.LG · stat.ML</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070513" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04752" target="_blank" rel="noopener noreferrer nofollow">Rationality-Agnostic Reinforcement Learning for Quantal Stackelberg Equilibrium: Minimax Regret and Adaptation</a>  </h3>
+<p class="note"><span class="label">说明</span>面向量化Stackelberg均衡的无理性假设强化学习：极小极大遗憾与适应性</p><p class="summary"><span class="label">简介</span>本文研究在片段式Stackelberg马尔可夫博弈中的在线强化学习，其中短视的跟随者以量化方式回应领导者的策略。作者在线性函数逼近下给出期望遗憾的下界，并提出一种无需输入理性参数的算法，获得与下界一致的主导阶数，外加显式的附加代价。论文还分析了未知理性程度带来的有限预算成本。</p>
+<p class="authors">Weizheng Zhang</p></article>
+<article class="item" id="d1070512">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV · cs.AI · cs.HC</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070512" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04747" target="_blank" rel="noopener noreferrer nofollow">EgoPVA: When and Where Must We Look? Benchmarking Precise Visual Attention on Egocentric AI Glasses</a>  </h3>
+<p class="note"><span class="label">说明</span>EgoPVA：何时何地需要仔细看？面向第一视角AI眼镜的精确视觉注意力基准</p><p class="summary"><span class="label">简介</span>本文提出EgoPVA数据集与基准，用于标注第一视角视频中需要精确视觉注意力的时刻与目标位置，共220段录制（23.9小时），包含视频、惯性测量单元、视线和部分脑电数据。基准包含判断片段是否需要精确视觉注意、定位目标坐标以及用脑电区分相应时段三项任务。微调后的视觉语言模型在判断任务上准确率由67.2%提升至87.2%。</p>
+<p class="authors">Yuhong Zhang, Ye Tian, Guanhua Chen 等</p></article>
+<article class="item notable" id="d1070511">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CL · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070511" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04743" target="_blank" rel="noopener noreferrer nofollow">FonBench: A Tone-Aware Benchmark for Fongbe Speech Recognition</a>  </h3>
+<p class="note"><span class="label">说明</span>FonBench：面向丰贝语语音识别的声调感知基准</p><p class="summary"><span class="label">简介</span>本文提出FonBench，一个公开的丰贝语（Fongbe）语音识别排行榜，对来自69个模型仓库的87种系统配置进行统一评测，测试集包含6,382条语句、13.97小时录音、60位说话人，与训练数据在片段、说话人和句子上均不重叠。研究发现，最佳系统词错误率为13.59%，而未使用JML语料训练的最佳系统为54.10%；数据比架构和规模更重要。同时，系统在声调识别上差异明显，并探讨了声调语言模型和ROVER组合的增益。</p>
+<p class="why"><span class="label label-why">看点</span>新意在于为Fon语音识别建立统一的带声调感知基准排行榜，评估87个系统并分析数据、规模与声调的影响，在6382条私有测试语句上验证。</p><p class="authors">Fr\&#39;ejus A. A. Laleye, Izzoudine M. L. Yahaya, Ga\&#34;elle P. Gangbe 等</p></article>
+<article class="item" id="d1070507">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CL · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070507" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04731" target="_blank" rel="noopener noreferrer nofollow">A Neuro-Symbolic Framework for Knowledge Graph Construction from Text</a>  </h3>
+<p class="note"><span class="label">说明</span>基于神经符号框架的文本知识图谱构建方法</p><p class="summary"><span class="label">简介</span>本文提出神经抽取框架（NEF），一种混合神经符号流水线，用于从非结构化文本中抽取有本体依据的RDF三元组。该方法分为四个阶段：基于大语言模型的三元组抽取、通过表层形式索引的确定性实体链接、基于嵌入的本体谓词检索，以及本体感知的消歧。作者在Text2KGBench的DBpedia-WebNLG任务上评估该方法，宏观F1值为0.628，结果优于对照的GPT-4o六样本基线。</p>
+<p class="authors">Gandharva Naveen, Abdulsobur Oyewale, Ronit Banerjee 等</p></article>
+<article class="item" id="d1070506">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">physics.ao-ph · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070506" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04729" target="_blank" rel="noopener noreferrer nofollow">Human-Agent Forensics and Recovery of an Extreme-Scale Climate Dataset</a>  </h3>
+<p class="note"><span class="label">说明</span>人机协作的极端规模气候数据集取证与修复</p><p class="summary"><span class="label">简介</span>论文报告橡树岭领导力计算设施保存的一套约968 TB的ECMWF高分辨率气候模拟数据中，大约135 TB的大气风场存在损坏，数值被纬度余弦相乘。研究团队由两名科学家和一个AI代理组成，仅依据数据本身完成诊断，并在ERA5上验证了恢复方法，据此重建了某一输出时刻的全部137层风场。论文同时报告了失败的测试，并总结了从该案例中提炼出的九种模式。</p>
+<p class="authors">Valentine G. Anantharaj, Isabella Maria Dul\&#39;a Razzolini</p></article>
+<article class="item" id="d1070505">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.RO · cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070505" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04728" target="_blank" rel="noopener noreferrer nofollow">EgoArt: Learning 3D Articulation Affordances from Egocentric Human Interaction Videos</a>  </h3>
+<p class="note"><span class="label">说明</span>EgoArt：从第一人称人类交互视频中学习三维关节可操作性</p><p class="summary"><span class="label">简介</span>该论文提出EgoArt模型，根据指令和单张RGB图像定位任务相关部件，并预测其三维关节可操作性，包括掩码、交互点、运动类型、轴、铰链和运动幅度，从而确定三维交互轨迹。模型借助解析轨迹生成器，利用无三维标注的第一人称视频进行监督，并结合三维标注数据联合训练。实验表明，该方法在轴和铰链估计上优于先前基于图像的方法，且能推广到仅在二维人类视频中出现过的物体类别。</p>
+<p class="authors">Andrew Sangwoo Ye, Jiaqi Chen, Marc Pollefeys 等</p></article>
+<article class="item" id="d1070504">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.SE · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070504" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04727" target="_blank" rel="noopener noreferrer nofollow">Residual-Guided Model Selection for Terminal-Based Coding Agents</a>  </h3>
+<p class="note"><span class="label">说明</span>面向终端编程智能体的残差引导模型选择</p><p class="summary"><span class="label">简介</span>论文提出ARFA方法：智能体在执行命令前记录预期结果，再用加权执行残差判断命令实际结果与预期的差距，并据此为下一轮推理选择模型。在100个InterCode NL2Bash任务上，与始终使用慢速模型相比，ARFA在两组模型组合中分别减少了21.5%（Gemma）和14.4%（Qwen）的单次尝试平均耗时，解决任务数分别为37对28、42对41。</p>
+<p class="authors">Chang Zhou, Zhaoling Chen, Qian Zhang</p></article>
+<article class="item notable" id="d1070503">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">math.OC · cs.LG</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070503" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04722" target="_blank" rel="noopener noreferrer nofollow">CGMD-IP: Masked Discrete Diffusion over Partial Assignments for Integer Programming</a>  </h3>
+<p class="note"><span class="label">说明</span>CGMD-IP：面向整数规划的部分赋值掩码离散扩散方法</p><p class="summary"><span class="label">简介</span>本文提出CGMD-IP，一种用于整数规划的掩码离散扩散方法，通过逐步生成部分赋值来求解问题。模型用图去噪器基于剩余问题预测未赋值变量，并由控制器执行界传播、基于目标的对偶固定、剩余线性规划不可行性检验和有界恢复。作者证明传播保留当前部分赋值的所有可行补全，对偶固定在最优解存在时至少保留一个最优补全。在四个二元基准问题族上，该方法在不调用混合整数求解器的生成方法中平均参考差距最低。</p>
+<p class="why"><span class="label label-why">看点</span>新意在于把部分赋值的约束传播、对偶固定与扩散生成结合，并给出保持可行补全与最优补全的证明；在四个二元基准族上报告相对SCIP参考解的平均差距最低。</p><p class="authors">Ziyi Zhang, Yorie Nakahira, Guannan Qu</p></article>
+<article class="item" id="d1070502">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.LG</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070502" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04721" target="_blank" rel="noopener noreferrer nofollow">PVBoost: Posterior-Calibrated Variance Boosting for Time-Series Anomaly Detection</a>  </h3>
+<p class="note"><span class="label">说明</span>PVBoost：用于时间序列异常检测的后验校准方差提升方法</p><p class="summary"><span class="label">简介</span>本文提出PVBoost，一种无监督、与模型无关的框架，用于时间序列异常检测。它把迭代提升中弱学习器预测的方差作为无标签的异常指示，并借助高斯混合模型的异常后验概率加以修正，从而同时优化异常分数并选择判定阈值。在包含530条时间序列的基准上，实验显示该方法相比原始分数带来了明显提升。</p>
+<p class="authors">Qinghua Liu, John Paparrizos</p></article>
+<article class="item" id="d1070500">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.LG · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070500" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04716" target="_blank" rel="noopener noreferrer nofollow">AEGIS: Almost Surely Safe Offline Reinforcement Learning</a>  </h3>
+<p class="note"><span class="label">说明</span>AEGIS：几乎必然安全的离线强化学习</p><p class="summary"><span class="label">简介</span>本文提出AEGIS框架，用于离线强化学习中几乎必然成立的安全约束。它通过可行性评论家与奖励评论家引导扩散策略，使单一策略能在多种安全预算下运行而无需额外调参。在DSRL基准和人形机器人运动任务上，该方法实现了较高的可行性并保持有竞争力的回报。</p>
+<p class="authors">Junseo Lee, Hyeokjin Kwon, Songhwai Oh</p></article>
+<article class="item" id="d1070499">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070499" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04715" target="_blank" rel="noopener noreferrer nofollow">4Sight: Feed-Forward 4D Reconstruction in the Dark</a>  </h3>
+<p class="note"><span class="label">说明</span>4Sight：暗光条件下的前馈式四维重建</p><p class="summary"><span class="label">简介</span>该论文提出4Sight框架，用于改善低光照视频的四维重建。它在冻结预训练模型4RC主干与预测头的前提下，仅训练约960万参数，通过退化条件编码器和特征精修模块进行适配，并引入以干净视频为教师的蒸馏方法。论文称，在十个基准上4RC的跟踪误差降低28%至45%、位姿误差降低29%，在真实低光数据上位姿误差降低39%。</p>
+<p class="authors">Ruirui Lin, Joanne Lin, David Bull 等</p></article>
+<article class="item" id="d1070498">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070498" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04714" target="_blank" rel="noopener noreferrer nofollow">Beyond the Current Prediction: Tracking Decoding Trajectories for Object Hallucination Detection in LVLMs</a>  </h3>
+<p class="note"><span class="label">说明</span>超越当前预测：追踪解码轨迹以检测大型视觉语言模型中的物体幻觉</p><p class="summary"><span class="label">简介</span>大型视觉语言模型生成的物体有时在图中并不存在，却与已生成文本相符。本文提出无需训练的历史感知风险追踪方法（HART），用每个生成词元的负对数似然衡量不确定性，并结合此前各步累积的不确定性为生成物体打分。在MSCOCO、Pascal VOC和Objects365上的多个模型实验中，该方法优于仅看当前步的打分，并与现有无训练方法相比表现较强。</p>
+<p class="authors">Wenjie Zhao, Jia Li, Ruiyu Mao 等</p></article>
+<article class="item" id="d1070496">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.HC · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070496" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04711" target="_blank" rel="noopener noreferrer nofollow">Designing Victim Personas for Anti-Social Behaviour Practitioner Training: A Multi-Factorial LLM Embodiment Framework</a>  </h3>
+<p class="note"><span class="label">说明</span>反社会行为从业人员培训中受害者角色的设计：基于多因素大语言模型角色扮演的框架</p><p class="summary"><span class="label">简介</span>本文提出复杂角色扮演框架（CPEF），基于现有关于大语言模型语气表现、反社会行为形式和心理学理论的研究构建，用于生成复杂的模型角色，以辅助从业人员培训。作者开展了一项试点研究，测试Claude Haiku 4.5模型能否理解并演绎该框架，结果显示需要经过多轮提示和系统工程调整，才能改善对话节奏、沉浸感和语境适切性。</p>
+<p class="authors">1-Rachel Hill, 2-Tom Owen, 3-Julian Hough 等</p></article>
+<article class="item" id="d1070495">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070495" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04706" target="_blank" rel="noopener noreferrer nofollow">Memory Matters: A Diagnostic Memory Benchmark for Online 3D Reconstruction</a>  </h3>
+<p class="note"><span class="label">说明</span>记忆很重要：面向在线三维重建的诊断性记忆基准</p><p class="summary"><span class="label">简介</span>本文提出Memo3R，一个用于诊断在线三维重建方法记忆能力的基准。它从持久性、可塑性、鲁棒性和紧凑性四个方面评估重建方法，并通过受控实验比较各方法自身性能的变化。结果显示，显式记忆通常保留长期信息且抗干扰能力更强，而压缩记忆更容易适应场景变化；增大记忆容量不一定提升适应能力。</p>
+<p class="authors">Zhipeng Du, Jan Eric Lenssen, Hakan Bilen</p></article>
+<article class="item" id="d1070494">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<span class="tag tag-code" title="摘要称公开了代码、数据或工具；本站没有检查链接">公开资源</span><a class="permalink" href="../../../zh/go.html#d1070494" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04698" target="_blank" rel="noopener noreferrer nofollow">BuildScale: Sense, Infer, Propagate - A Multimodal Framework for Large-Scale Building Attribute Mapping</a>  </h3>
+<p class="note"><span class="label">说明</span>BuildScale：感知、推断与传播——面向大规模建筑属性制图的多模态框架</p><p class="summary"><span class="label">简介</span>该论文提出BuildScale框架，用视觉-语言模型对街景图像的预测作为选择性监督，并结合俯视影像与OpenStreetMap先验评估预测可靠性，从稀疏标注扩展到大范围建筑属性制图。在佛罗里达州奥兰治县七个空间隔离区域的5,479栋专家标注建筑上，建筑功能宏F1达到0.536，高于朴素伪标签传播、全量VLM推断和仅使用OSM的方法。论文还发布了一个多源建筑数据集与基准。</p>
+<p class="authors">Haoyan Wang, Hao Cheng, Xishun Liao</p></article>
+<article class="item" id="d1070493">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070493" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04692" target="_blank" rel="noopener noreferrer nofollow">QLOT: Queried Learned Optimization for Face Landmark Tracking</a>  </h3>
+<p class="note"><span class="label">说明</span>QLOT：面向人脸关键点跟踪的查询式学习优化方法</p><p class="summary"><span class="label">简介</span>本文提出QLOT方法，把人脸关键点对齐视为一个以查询为条件、迭代进行的学习优化过程，而不是单次推理。该方法借鉴循环光流估计器RAFT，融合每个关键点的相关特征与循环隐状态携带的时间上下文，并通过低秩的写入-混合-读取模块在关键点之间交换信息。作者称其在保持与现有先进方法相当精度的同时提高了时间稳定性，参数量约200万，每帧0.65G MACs，适合实时移动端部署。文中还将归一化平均闪烁指标推广为基于Allan方差的多时间尺度稳定性评估。</p>
+<p class="authors">Dominik Gschwind, Martin Weisenhorn, Hannes Badertscher</p></article>
+<article class="item" id="d1070492">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CL</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070492" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04691" target="_blank" rel="noopener noreferrer nofollow">DataSmith: Synthesizing Multilingual Instruction-Tuning Data with the Help of External Tools</a>  </h3>
+<p class="note"><span class="label">说明</span>DataSmith：借助外部工具合成多语言指令微调数据</p><p class="summary"><span class="label">简介</span>该论文提出DataSmith框架，让教师语言模型先借助网络检索、语言知识库和专家系统等工具进行研究，再生成监督微调数据。在11种语言的实验中，用其数据训练的模型在文化知识、常识推理和知识类任务上优于经典合成数据流程，低至中资源语言提升最明显。母语者评价也更偏向其生成的数据。</p>
+<p class="authors">Lester James V. Miranda, Anna Korhonen</p></article>
+<article class="item" id="d1070490">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<span class="tag tag-code" title="摘要称公开了代码、数据或工具；本站没有检查链接">公开资源</span><a class="permalink" href="../../../zh/go.html#d1070490" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04689" target="_blank" rel="noopener noreferrer nofollow">SCULPT: Selective Consensus Unlearning via Layer-Scaled Pooled Task-Vectors for Trustworthy Vision Transformers</a>  </h3>
+<p class="note"><span class="label">说明</span>SCULPT：基于分层缩放池化任务向量的选择性共识遗忘方法，用于可信视觉Transformer</p><p class="summary"><span class="label">简介</span>该论文提出SCULPT框架，用于在视觉基础模型中对特定视觉概念进行事后遗忘，无需完整重新训练，而是复用微调过程中的检查点池。方法先用逐坐标的信号-偏差门控过滤低信号更新，再对剩余检查点施加符号共识，并按逆范数因子对各层组进行缩放。作者报告在三种骨干网络规模和八个数据集上，遗忘准确率优于若干基线方法，同时保持了有竞争力的ImageNet保留性能。</p>
+<p class="authors">Martinus Grady Naftali, Rajshree Rai, Duy Cao 等</p></article>
+<article class="item" id="d1070489">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.AI · cs.SE</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070489" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04688" target="_blank" rel="noopener noreferrer nofollow">Paper2Frame: Framework-Conditioned Paper-to-Code Generation with Coding Agents</a>  </h3>
+<p class="note"><span class="label">说明</span>Paper2Frame：基于框架约束的论文到代码生成方法（编码智能体）</p><p class="summary"><span class="label">简介</span>该论文提出Paper2Frame，让编码智能体在已有的共享框架内实现论文算法：先根据框架源码构建扩展点与可复用组件的映射，再决定算法各部分应放置的位置，不修改框架核心代码。作者同时提出FrameJudge评估方法，从运行成功率、算法准确性和框架忠实度三方面打分。在联邦学习的三个框架上对12篇论文的实现进行了测试，并与7篇论文的官方代码对比，最终精度差距在3.1%以内。</p>
+<p class="authors">Sungmin Kang, Seok-Ju Hahn, Zhengzhong Tu 等</p></article>
+<article class="item" id="d1070488">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.LG · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070488" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04686" target="_blank" rel="noopener noreferrer nofollow">Papersmith: Agent Tutors and Workspace Orchestration for Researcher-Led Scientific Paper Production</a>  </h3>
+<p class="note"><span class="label">说明</span>Papersmith：面向研究者的科研论文写作辅导与工作区编排框架</p><p class="summary"><span class="label">简介</span>本文提出Papersmith，一个在研究者主导下辅助撰写科学论文的框架，而非取代研究者。它包括能辅导思路、数学与实验设计并评估研究者理解程度的智能体导师，对每项成果进行批评的评审智能体，以及需研究者批准的审批环节。论文中的每条引用都附有原文逐字引文，由确定性检查器在来源中核对。作者以两个真实工作区进行了定性的经验报告，并未测量比率。</p>
+<p class="authors">Diego Armando P\&#39;erez-Rosero, Carlos Andr\&#39;es P\&#39;erez-Aguirre, Lucas Miguel Iturriago-Salas 等</p></article>
+<article class="item" id="d1070487">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.SE · cs.AI · cs.CY</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070487" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04685" target="_blank" rel="noopener noreferrer nofollow">Rewriting the Past: How an AI-Assisted Benefits Model Handles Dated Rules</a>  </h3>
+<p class="note"><span class="label">说明</span>重写过去：一个AI辅助的福利模型如何处理带日期的规则</p><p class="summary"><span class="label">简介</span>本文研究开源政策模型PolicyEngine-US在2026年如何维护美国SNAP（补充营养援助计划）的带日期规则。作者比较了每次提交前后的所有带日期条目，发现修订已生效期间的数值十分常见，新期间的录入往往滞后。作者还测试了一个AI编码代理复现十项真实变更，其在20次运行中未破坏早期月份的结果，但存在与现有代码不匹配的错误。</p>
+<p class="authors">Shirshak Jung Thapa</p></article>
+<article class="item" id="d1070486">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CL · cs.LG</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070486" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04683" target="_blank" rel="noopener noreferrer nofollow">Loop Deeper or Branch Wider? Final-Loop Mixtures for Looped Language Models</a>  </h3>
+<p class="note"><span class="label">说明</span>多次循环加深还是并行加宽？面向循环语言模型的末层混合方法</p><p class="summary"><span class="label">简介</span>循环语言模型对每个词元反复使用同一组层，增加计算通常意味着多加一次循环。论文发现，模型越深，每多一次循环带来的收益越小，因此探讨把算力用于并行加宽是否更好。作者提出末层混合方法：末层并行计算两个分支，再用学习得到的门控混合两者的下一词预测，并在相同的 10B 词元 FineWeb-Edu 数据上与 (L+1) 次循环的普通模型比较。结果显示，该方法在 150M 至 500M 参数的多数设置中表现更好，单词元生成时间减少 14% 至 29%。</p>
+<p class="authors">Jonathan Williams, Wenhao Chai, Esin T\&#34;ureci 等</p></article>
+<article class="item" id="d1070485">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070485" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04682" target="_blank" rel="noopener noreferrer nofollow">Explanations or Attacks? Beyond Adversarial Edits in Visual Counterfactual Explanations</a>  </h3>
+<p class="note"><span class="label">说明</span>解释还是攻击？视觉反事实解释中超越对抗式修改的问题</p><p class="summary"><span class="label">简介</span>该论文指出，反事实解释与对抗样本都在寻找能改变分类器决策的最小输入变化，但有用的解释需要带来可被分类器之外识别的有意义改变。作者提出一套基于简单诊断、独立判别器及图像变换鲁棒性（包括扩散净化）的评估方法，发现多种先进反事实方法更像对抗攻击。论文进而提出SeeShift方法，在扩散自编码器的语义潜在编码上进行偏移，并以局部残差迁移到原图。</p>
+<p class="authors">Jan Mas{\l}owski, M\&#39;ario A. T. Figueiredo, Marek \&#39;Smieja</p></article>
+<article class="item" id="d1070484">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070484" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04681" target="_blank" rel="noopener noreferrer nofollow">Remembering Faces for Long-Range Human Tracking</a>  </h3>
+<p class="note"><span class="label">说明</span>长距离人物跟踪中的人脸记忆方法（PHALP++）</p><p class="summary"><span class="label">简介</span>该论文提出 PHALP++，是 PHALP 三维人体跟踪器的扩展，用于长视频和剪辑视频中的多人跟踪。它加入了人脸身份线索、按身份保存的清晰人脸与近期身体外观记忆，以及在镜头切换和重新识别时使用的记忆判定阶段。在一部电视剧和两部电影上，其身份一致性明显高于近期的端到端跟踪器；在 PoseTrack21 上仍是表现最好的非依赖真值方法。</p>
+<p class="authors">V\&#39;aclav Knapp, Neerja Thakkar, Jitendra Malik</p></article>
+<article class="item" id="d1070483">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070483" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04679" target="_blank" rel="noopener noreferrer nofollow">The Clock Is the Label: Learning Procedural Representations from Instructional Video</a>  </h3>
+<p class="note"><span class="label">说明</span>时间即标签：从教学视频中学习程序性表示</p><p class="summary"><span class="label">简介</span>本文研究仅利用视频内的相对时间位置，能否对预训练视觉编码器进行后训练，使其理解操作流程，而无需标注步骤名称或时间边界。作者提出ORDER方法，将视频划分为时间段并以窗口的相对位置作为训练目标，共有三种变体。在EgoPER、CrossTask和COIN上，零样本步骤检索和下一步检索性能均有提升，其中EgoPER的步骤检索mAP由43.7提高至最高64.1。</p>
+<p class="authors">Luigi Seminara, Hai Nguyen-Truong, Antonino Furnari 等</p></article>
+<article class="item" id="d1070482">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070482" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04672" target="_blank" rel="noopener noreferrer nofollow">Look or Wait: Dispersion-Gated Sensor Acquisition for Driving Vision-Language-Action Models</a>  </h3>
+<p class="note"><span class="label">说明</span>看还是等：面向自动驾驶视觉-语言-动作模型的离散度门控传感器采集</p><p class="summary"><span class="label">简介</span>论文探讨自动驾驶视觉-语言-动作模型在传感器不足时能否自行察觉。作者用模型自身采样结果的离散度，判断何时需要开启更多摄像头、何时应等待或保守决策，以及应启用哪类传感器。实验在一个100亿参数的驾驶模型上进行，显示该离散度能预测规划误差，并可指导摄像头开启与延迟决策。</p>
+<p class="authors">Cigdem Kokenoz, Alkim Domeke, Christopher Salas 等</p></article>
+<article class="item" id="d1070481">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV · cs.LG</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070481" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04671" target="_blank" rel="noopener noreferrer nofollow">Taxonomy-Guided Sparse Autoencoders for Biologically Meaningful Concepts</a>  </h3>
+<p class="note"><span class="label">说明</span>基于分类学引导的稀疏自编码器，用于学习具有生物学意义的概念</p><p class="summary"><span class="label">简介</span>该论文研究稀疏自编码器（SAE）如何在无需预定义性状标注的情况下，自动识别生物的候选性状。作者发现传统SAE学到的概念可能不一致，且偏向常见或背景模式。为此，论文将生物分类学作为弱监督引入训练，提出GroupTopK激活函数，以鼓励学习特定类群的概念。在iNaturalist 2021动物图像上的实验显示，GroupTopK学到的与分类单元相关的潜变量明显更多，对长尾类群尤其有效。</p>
+<p class="authors">Fangxun Liu, Jianyang Gu, Tsui-Wei Weng 等</p></article>
+<article class="item" id="d1070480">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.DB · cs.AI · cs.SE</span><time datetime="2026-12-03">2026年12月3日</time>
+<span class="tag tag-code" title="摘要称公开了代码、数据或工具；本站没有检查链接">公开资源</span><a class="permalink" href="../../../zh/go.html#d1070480" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04670" target="_blank" rel="noopener noreferrer nofollow">VeriMig: A Verification-Gated LLM Framework for Sybase ASE to SQL Server Migration</a>  </h3>
+<p class="note"><span class="label">说明</span>VeriMig：面向 Sybase ASE 到 SQL Server 迁移的验证门控大模型框架</p><p class="summary"><span class="label">简介</span>论文提出 VeriMig 框架，用部署、残留语法检查、与参考译文的差分执行和数据对账四道关卡检验大模型翻译的 T-SQL 存储过程。只有前两道关卡的反馈用于修复循环。在本地模型上，加入已知方言差异清单和修复循环后，与参考译文的一致率从 53.0% 提升到 87.9%。</p>
+<p class="authors">Prasad Manda, Sharath Chandra Kampili, Pramod Begur Nagaraj</p></article>
+<article class="item" id="d1070479">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">eess.IV · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<span class="tag tag-code" title="摘要称公开了代码、数据或工具；本站没有检查链接">公开资源</span><a class="permalink" href="../../../zh/go.html#d1070479" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04663" target="_blank" rel="noopener noreferrer nofollow">A Self-Supervised Framework for Automated Mouse Brain Extraction in Data-Constrained MRI Studies</a>  </h3>
+<p class="note"><span class="label">说明</span>基于自监督学习的小鼠脑MRI自动脑提取框架</p><p class="summary"><span class="label">简介</span>本研究提出一种利用无标注数据进行自监督学习的二维小鼠脑MRI脑提取方法。模型先用掩码图像建模（MIM）预训练编码器，再用相同设置的监督分割进行微调。在21只小鼠数据上，与从头训练的UNet相比，Dice相似系数由0.80提升至0.88，边界分割更清晰，结果表明自监督预训练可改善数据受限条件下的二维小鼠脑分割。</p>
+<p class="authors">Tayyab Ali, Xin Huang, Miroslaw Janowski 等</p></article>
+<article class="item" id="d1070478">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.LG</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070478" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04662" target="_blank" rel="noopener noreferrer nofollow">Confidence-Driven Incremental Modality Selection for Efficient Inference with Large Multimodal Models</a>  </h3>
+<p class="note"><span class="label">说明</span>基于置信度的增量式模态选择：面向大型多模态模型的高效推理</p><p class="summary"><span class="label">简介</span>本文提出一种考虑成本的增量式模态选择框架，先仅用文本输入进行推理，只有当模型对文本预测的置信度不足时才加入图像。置信度由模型输出的下一个词元概率衡量，阈值依据训练数据学习得到。在六个分类数据集和五个大型多模态模型上，该方法的平衡准确率比文本加图像输入平均提高3.0%，推理成本降低26.3%。</p>
+<p class="authors">Md Ibrahim Ibne Alam, Parikshit Ram, Koushik Kar 等</p></article>
+<article class="item" id="d1070477">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070477" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04661" target="_blank" rel="noopener noreferrer nofollow">Robustness of RGB-T Pedestrian Detection Under Controlled Visible-Branch Degradation</a>  </h3>
+<p class="note"><span class="label">说明</span>可见光分支受控退化下RGB-T行人检测的鲁棒性研究</p><p class="summary"><span class="label">简介</span>本文研究当可见光图像逐步退化（如噪声、模糊、对比度下降、局部失效）时，RGB-热红外（RGB-T）行人检测的鲁棒性。作者在LLVIP数据集上基于TFDet与YOLOv5骨干网络，比较了纯RGB、纯热红外和RGB-T检测器在不同训练方式下的表现。结果显示，纯RGB模型在严重可见光损坏下性能明显下降，而RGB-T模型基本保持干净数据上的性能；共享鲁棒训练显著提升了纯RGB模型的鲁棒性，但对融合模型提升有限。</p>
+<p class="authors">Enes Karacaoglan, Hamza A. A. Gardi</p></article>
+<article class="item" id="d1070476">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070476" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04657" target="_blank" rel="noopener noreferrer nofollow">PixelProof: Visual Question Generation through Forward-Inverse Agreement</a>  </h3>
+<p class="note"><span class="label">说明</span>PixelProof：通过正向-逆向一致性生成视觉问题</p><p class="summary"><span class="label">简介</span>该论文提出PixelProof方法，借助Python程序自动合成带有可验证答案的视觉问题图像，无需人工标注。方法由正向程序、渲染器和逆向程序三部分组成，通过比较两者答案实现自监督生成。研究报告，用生成的超过85万组图文问答数据微调三个开源模型后，在保留问题上平均提升10.7分，在15个外部基准上平均提升1.3分。</p>
+<p class="authors">Mohammad Reza Taesiri, Brandon Collins, Logan Bolton 等</p></article>
+<article class="item" id="d1070475">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070475" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04654" target="_blank" rel="noopener noreferrer nofollow">LoRAception: Predicting and Composing LoRAs for Content-Preserving Style Transfer</a>  </h3>
+<p class="note"><span class="label">说明</span>LoRAception：预测并组合LoRA，实现保留内容的风格迁移</p><p class="summary"><span class="label">简介</span>本文提出LoRAception框架，在预训练的风格LoRA超网络基础上扩展，使其同时预测内容和风格的适配参数，并可在权重空间中直接组合。通过轻量可切换适配器，内容LoRA以自重建方式学习，并结合残差组合规则减少内容保留与风格化之间的干扰。实验表明，内容LoRA能编码超出文本提示的图像空间信息，并较仅风格预测显著提升内容保留效果。</p>
+<p class="authors">O\u{g}uz Ka\u{g}an Hitit, Hakan \c{C}apuk, \.Idil G\&#34;org\&#34;ul\&#34;u 等</p></article>
+<article class="item" id="d1070472">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.RO · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<span class="tag tag-code" title="摘要称公开了代码、数据或工具；本站没有检查链接">公开资源</span><a class="permalink" href="../../../zh/go.html#d1070472" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04646" target="_blank" rel="noopener noreferrer nofollow">LangSteer: Inference-Time Steering of Generative Policies with Language-Derived Value Maps</a>  </h3>
+<p class="note"><span class="label">说明</span>LangSteer：用语言生成的价值图在推理时引导生成式机器人策略</p><p class="summary"><span class="label">简介</span>该论文提出 LangSteer，一种推理时引导框架，让视觉语言模型把指令转换为三维场景上的一组价值图，再把这些图的梯度注入策略的去噪循环，从而把语义理解与动作生成解耦。在 CALVIN 基准上，对 π0.5 和 3DDA 两种策略，在四类系统性指令扰动下，LangSteer 的成功率相对未扰动时下降最多 3.1 个百分点。论文还展示了其在仿真与真实硬件上满足场景相关空间与旋转偏好的能力。</p>
+<p class="authors">Michal Lewkowicz, Aryan Naveen, Nick Walker 等</p></article>
+<article class="item notable" id="d1070471">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.LG</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070471" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04644" target="_blank" rel="noopener noreferrer nofollow">A Simple Weighted Regression for Private Linear Contextual Bandits</a>  </h3>
+<p class="note"><span class="label">说明</span>面向隐私线性上下文赌博机的一种简单加权回归方法</p><p class="summary"><span class="label">简介</span>本文研究对抗性上下文下、满足联合差分隐私（JDP）的线性上下文赌博机问题，其中上下文和奖励都属于敏感信息。作者提出一种简单的加权版 LinUCB 算法，在 (ε,δ)-JDP 条件下给出高概率遗憾界 Õ(d√T + d^{5/2}√log(2/δ)/ε)，隐私代价随 T 只按多对数增长。算法维护单一加权岭回归状态，并采用只在自适应选择的不相交区块上释放带噪增量的稀有更新机制。</p>
+<p class="why"><span class="label label-why">看点</span>用不确定性相关的加权回归控制隐私敏感度，使隐私代价仅以对数级增长，并给出高概率遗憾界，适用于对抗性上下文的线性赌博机。</p><p class="authors">Xingyu Zhou</p></article>
+<article class="item" id="d1070469">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070469" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04640" target="_blank" rel="noopener noreferrer nofollow">The Inactivity Shortcut: Improving Physics Rewards and Metrics in Inference-Time Scaling for Video Generation</a>  </h3>
+<p class="note"><span class="label">说明</span>「静止捷径」：改进视频生成推理时扩展中的物理奖励与指标</p><p class="summary"><span class="label">简介</span>该论文指出，用物理合理性奖励做最优N选一的视频生成方法存在偏差：动作较少的视频可能得分更高，即使并不更符合物理规律。作者提出了改进的评价指标PhysicsIQ*，以及免训练的运动-纹理奖励MTR，先筛选运动和纹理再排序。实验显示MTR在三个生成器上取得最高的PhysicsIQ*分数。</p>
+<p class="authors">Hebao Zhu, Xun Lyu, Pu Ren 等</p></article>
+<article class="item" id="d1070468">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.AI · cs.CE · cs.MA</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070468" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04639" target="_blank" rel="noopener noreferrer nofollow">Agentic Aerospace Engineering Design Case Study Using GenAI Workbench</a>  </h3>
+<p class="note"><span class="label">说明</span>利用GenAI工作台进行的智能体航空航天工程设计案例研究</p><p class="summary"><span class="label">简介</span>本文提出GenAI工作台（GAIW），让大语言模型智能体的规划、生成、评审和执行角色分别完成火箭设计的三项任务：无辅助的远地点预测、设计生成和修复已植入的稳定性故障，所有仿真均交由RocketPy飞行模拟器完成。研究在独立变化的令牌与仿真调用预算下，对六种开源模型配置进行了共5,940次运行的评估。结果显示，多数配置在远地点预测上并不优于常数猜测，而生成任务中的阻力系数未被明确定义，因此论文对所有被接受的设计进行了审计。</p>
+<p class="authors">H. Sinan Bank, Daniel R. Herber</p></article>
+<article class="item notable" id="d1070466">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV · cs.AI · cs.HC</span><time datetime="2026-12-03">2026年12月3日</time>
+<span class="tag tag-code" title="摘要称公开了代码、数据或工具；本站没有检查链接">公开资源</span><a class="permalink" href="../../../zh/go.html#d1070466" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04626" target="_blank" rel="noopener noreferrer nofollow">Is an AI Agent a Medical Reader? A Controlled Human-Agent Annotation Study for Medical Image Segmentation</a>  </h3>
+<p class="note"><span class="label">说明</span>AI智能体能否充当医学阅片者？医学图像分割的受控人机标注研究</p><p class="summary"><span class="label">简介</span>本文提出开源标注平台Yggdrasil，让八个AI智能体与四名专家标注员使用相同的交互式分割模型、指南和工具，对同一批CT、锥形束CT、MRI和腹腔镜视频中的947个目标进行分割比较。研究发现，表现最好的智能体与人类读者的准确率较为接近，且智能体的置信度可以较好地预测分割精度。智能体生成的标注经人工修正后，耗时约为从头标注的0.63倍。</p>
+<p class="why"><span class="label label-why">看点</span>新意在于将AI代理与人类标注者置于同一受控实验中对比，并提供开源平台；摘要报告在947个目标、多种模态上比较了代理与专家的Dice及一致性。</p><p class="authors">Lorenzo Borghi, Federico Bolelli</p></article>
+<article class="item" id="d1070465">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.LG · cs.NA · math.NA</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070465" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04622" target="_blank" rel="noopener noreferrer nofollow">Lego-Diffusion: Compositional Structure-Preserving Generative Operators for Multiphysics PDEs from Sparse Observations</a>  </h3>
+<p class="note"><span class="label">说明</span>Lego-Diffusion：从稀疏观测生成多物理场偏微分方程算子的结构保持方法</p><p class="summary"><span class="label">简介</span>该论文提出Lego-Diffusion，利用条件扩散模型从稀疏且含噪声的系数测量中生成离散偏微分方程的各个算子模块，并通过结构保持参数化满足耗散或守恒的对称性。训练完成后，可无需额外训练将不同物理过程的模块组合成多种多物理场系统。在六个二维及三个三维问题的数值实验中，与DiffusionPDE相比，其最终时刻相对L2误差范围更小。</p>
+<p class="authors">Bongseok Kim, Jiahao Zhang, Yueqi Wang 等</p></article>
+<article class="item" id="d1070464">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070464" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04619" target="_blank" rel="noopener noreferrer nofollow">Automated 3D Damage Mapping of Historical Covered Timber Bridges Using Multi-View UAV Imagery</a>  </h3>
+<p class="note"><span class="label">说明</span>基于多视角无人机影像的历史有盖木桥三维损伤自动测绘</p><p class="summary"><span class="label">简介</span>本研究提出一种方法，利用无人机拍摄的多视角影像，对历史有盖木桥的结构损伤进行检测、三维定位和量化。方法结合语义分割、摄影测量三维重建和构件级损伤量化。在三种深度学习分割模型中，SegFormer表现最佳，平均交并比为0.693，Dice系数为0.819。对45处参考缺陷的评估显示，裂缝长度平均绝对百分比误差为5.8%，受损表面积误差为7.1%，95.6%的缺陷被正确归属到对应构件。</p>
+<p class="authors">Aser M. Eissa, Siqi Chen, Shufan Liu 等</p></article>
+<article class="item" id="d1070463">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.SE · cs.AI · cs.CL</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070463" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04613" target="_blank" rel="noopener noreferrer nofollow">Don&#39;t Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It</a>  </h3>
+<p class="note"><span class="label">说明</span>《别过度设计：AI编程代理写得太多，简短提示可减少代码量》</p><p class="summary"><span class="label">简介</span>论文指出，AI编程代理常在正确解决方案之外加入大量不必要的代码，如多余的测试、文档、重构和错误处理，并将这一现象称为过度设计。作者提出过度设计分数（OES）衡量代理补丁与参考方案的差异，在SWE-bench Verified上分析了14个公开代理的6790组结果。研究发现，在系统提示中加入要求最小改动的约束后，平均OES下降40%，同时输入令牌也减少，而解决率总体上没有显著变化。</p>
+<p class="authors">Jay Desai, Fanyou Wu, Srinivasan H. Sengamedu</p></article>
+<article class="item" id="d1070462">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.LG</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070462" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04609" target="_blank" rel="noopener noreferrer nofollow">The Agent Amendments: Repairing exams for trustworthy evaluation</a>  </h3>
+<p class="note"><span class="label">说明</span>《代理修订案》：修复评测题目以提升评估可信度</p><p class="summary"><span class="label">简介</span>该论文指出，针对智能体（Agent）的大模型基准测试存在跨多个环节的隐藏缺陷，这些缺陷会扭曲评测结果。作者提出“代理修订案”，修复任务流程各环节中的问题，例如压缩上下文时丢失进度，或任务禁止联网却允许访问互联网。修复后，多个模型在Agents&#39; Last Exam（ALE）上的得分有所提高，部分较小模型提升尤为明显。</p>
+<p class="authors">Matthew Hull, Alex Greenhalgh, Jonathan Bodea 等</p></article>
+<article class="item" id="d1070461">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070461" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04602" target="_blank" rel="noopener noreferrer nofollow">HOD: The Hyperspectral Object Dataset</a>  </h3>
+<p class="note"><span class="label">说明</span>HOD：高光谱物体数据集</p><p class="summary"><span class="label">简介</span>该论文提出HOD，一个高分辨率多视角高光谱数据集，并首次配有成对的高分辨率多视角RGB数据。数据集包含54个日常物体场景（含四阶段成熟序列），共4428个视角，每个视角同时提供141个波段（400-1100纳米）的高光谱图像和3300万像素的无损RAW RGB图像。作者用该数据集测试了高光谱与RGB的联合新视角合成等任务，并报告稀疏视角高斯溅射基线下，两种模态相互监督可分别提升高光谱PSNR最多4.2分贝、RGB PSNR最多5.8分贝。</p>
+<p class="authors">Enis Baty, Christopher Thirgood, Simon Hadfield</p></article>
+<article class="item" id="d1070460">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.IR · cs.AI · cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070460" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04601" target="_blank" rel="noopener noreferrer nofollow">The Illusion of Test-Time Reasoning in Multimodal Retrieval</a>  </h3>
+<p class="note"><span class="label">说明</span>多模态检索中测试时推理的假象：推理嵌入模型的收益是否真实</p><p class="summary"><span class="label">简介</span>该论文考察了推理嵌入模型在生成多模态嵌入前先输出推理链的做法，以MMEB-V2等基准为对象。作者对五个开源推理嵌入模型在全部MMEB-V2任务上进行对比，发现有推理相比无推理的收益很小，主要集中在视频和时刻检索，且免训练的均值中心化可去掉其中很大一部分。研究还发现，用短文本替代推理过程的效果通常优于模型自身推理，且推理成本更低，作者认为收益主要来自训练方式。</p>
+<p class="authors">Jianrui Zhang, Anirudh Sundara Rajan, Brandon Han 等</p></article>
+<article class="item" id="d1070459">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070459" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04598" target="_blank" rel="noopener noreferrer nofollow">AudioAgentBench: Evaluating Multi-Turn Voice Agents on Real-World Tasks</a>  </h3>
+<p class="note"><span class="label">说明</span>AudioAgentBench：多轮语音智能体真实任务评测基准</p><p class="summary"><span class="label">简介</span>该论文提出AudioAgentBench，用固定录音轨迹评测实时语音智能体在多轮任务中的表现，覆盖六类任务、221轮预录音频，并对比TTS与真人录音版本。评测采用LLM评判器对照标准工具调用、任务状态和知识库打分，共测试七个系统。结果显示，最佳模型平均通过率为80.3%，但前四名置信区间重叠，且工具调用准确率在关键轮次明显下降，错误会在有状态任务中级联放大。</p>
+<p class="authors">Gardenia Liu, Yi-Hao Peng, Kamryn Ohly 等</p></article>
+<article class="item" id="d1070458">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.RO · cs.LG · cs.SY</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070458" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04597" target="_blank" rel="noopener noreferrer nofollow">An Integrated Framework for Robotic Assembly Sequence Discovery with Gripper-Aware Feasibility and Force-Guided Execution</a>  </h3>
+<p class="note"><span class="label">说明</span>用于机器人装配顺序发现的综合框架：考虑夹爪可行性并以力引导执行</p><p class="summary"><span class="label">简介</span>该论文提出一个机器人自动装配顺序规划框架，将图搜索规划、考虑夹爪几何的可行性恢复、学习加速和力引导执行结合在一起。系统在装配图中搜索可行动作，并以多级校验降低计算成本。文中用图神经网络优先排列候选装配顺序，并在实体UR10e机器人上完成了最多12个零件的装配验证。</p>
+<p class="authors">Anton Kim, Chang Shu, Aigerim Nurbayeva 等</p></article>
+<article class="item" id="d1070457">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.LG</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070457" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04596" target="_blank" rel="noopener noreferrer nofollow">Generalized Residual Closure: A Unified Theory of Continual Learning and Recursive Self-Improvement</a>  </h3>
+<p class="note"><span class="label">说明</span>广义残差闭合：持续学习与递归自我改进的统一理论</p><p class="summary"><span class="label">简介</span>论文提出广义残差闭合（GRC）框架，把学习系统视为因果过程，以预测的联合延续与世界返回的延续之间的契约相对残差为基本单元。系统通过可调用关系核、扩展环、压缩闭合记忆等组件持续更新，并声称梯度、回放、贝叶斯、扩散、强化学习等现有方法可作为该核心的受限特例。</p>
+<p class="authors">DongXu Li</p></article>
+<article class="item" id="d1070456">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.AI · cs.CL · cs.IR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070456" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04595" target="_blank" rel="noopener noreferrer nofollow">A Game-Integrated On-Device Gaming Assistant</a>  </h3>
+<p class="note"><span class="label">说明</span>一种与游戏深度整合、可在设备端运行的游戏助手</p><p class="summary"><span class="label">简介</span>策略游戏机制复杂、相互关联，新玩家学习门槛高。本文提出一种设备端游戏助手，直接从游戏引擎读取游戏状态，并结合开发者撰写的文档，在本地运行以降低查询成本。助手采用智能体架构，由小型本地大语言模型通过混合检索和游戏状态查询两种工具迭代规划、查询并完善回答。研究以《全面战争：法老》的回合制部分为例实现该架构，并用336个问题进行评估，结果显示完整系统在多数类别上优于消融版本。</p>
+<p class="authors">Dominik Jeurissen, Ji-Eun Lee, Ram Rangan 等</p></article>
+<article class="item" id="d1070455">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.AI · cs.DL</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070455" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04593" target="_blank" rel="noopener noreferrer nofollow">Scholarly Communication Should Employ World Models to Make Implicit Knowledge Explicit</a>  </h3>
+<p class="note"><span class="label">说明</span>科学交流应采用世界模型，将隐性知识显性化</p><p class="summary"><span class="label">简介</span>这是一篇立场论文，主张科学交流应从静态PDF转向科学世界模型（SWMs）。作者认为现有方法只把文献当作静态PDF或嵌入向量，无法表示科学主张、因果依赖、不确定性和来源等认知结构。论文提出SWMs应为模块化神经符号系统，包含知识抽取的感知层、临时推理空间的工作记忆层和持久结构化表示的长期记忆层，并认为其可统一支持文献推理、结构化同行评审、主张验证、假设生成和抄袭检测等任务。</p>
+<p class="authors">Azanzi Jiomekong, S\&#34;oren Auer</p></article>
+<article class="item" id="d1070454">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV · cs.LG</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070454" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04592" target="_blank" rel="noopener noreferrer nofollow">BeliefTAP: Point Tracking under Identity Ambiguity with a Tracker-Agnostic Learnable Belief Filter</a>  </h3>
+<p class="note"><span class="label">说明</span>BeliefTAP：在身份模糊情况下的点跟踪与可学习的信念滤波器</p><p class="summary"><span class="label">简介</span>该论文研究点跟踪器在多个候选点与查询点相似时丢失身份的问题，并将其定义为非唯一特征对应。作者提出AmbiTAP合成测试集，并提出BeliefTAP，这是一种与跟踪器无关、可微分的信念滤波器，可叠加在任意冻结的跟踪器之上。实验表明，该方法在不重新训练跟踪器的情况下，在已有基准上提升了δ^16指标，在模糊帧上缩小了与理想选择器之间的差距。</p>
+<p class="authors">Mariona Jaramillo-Civill, Bishoy Galoaa, Sarah Ostadabbas 等</p></article>
+<article class="item" id="d1070453">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.AI · cs.SE</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070453" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04590" target="_blank" rel="noopener noreferrer nofollow">Which Read Supplied That Reply? Auditing Shared and Cached MCP Work</a>  </h3>
+<p class="note"><span class="label">说明</span>哪次读取提供了这个回复？审计共享与缓存的MCP工作</p><p class="summary"><span class="label">简介</span>论文研究AI助手调用工具时，如何判断一个回复究竟由哪次工具调用产生：是工具直接读取了文件，还是加入了已有的请求，或是复用了旧结果。作者区分发起工作的请求、执行工作的调用和接收结果的请求，并将已发布的MCP应用与追踪工具所记录的信息，与独立的工具调用、文件打开、缓存写入和结果投递记录进行比对。</p>
+<p class="authors">Jie Pan, Weicheng Wang</p></article>
+<article class="item notable" id="d1070452">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="5/5">★★★★★</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CL</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070452" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04587" target="_blank" rel="noopener noreferrer nofollow">US Triage Bench: Models Answer the Question Asked and Miss the One That Matters</a>  </h3>
+<p class="note"><span class="label">说明</span>US Triage Bench：模型答了患者问的问题，却漏掉了真正关键的问题</p><p class="summary"><span class="label">简介</span>这是一篇论文，提出名为 US Triage Bench 的对话式基准测试，用于评估 AI 模型在分诊（判断就医级别）中的表现。模型与50个模拟患者场景进行多轮对话，关键信息需模型主动追问才会给出，每轮回答按五级就医级别评分。在4500段对话中，各家旗舰模型在一行提示下有20%至45%的对话给出了不安全建议，正确处理需当日就医患者的比例为34%至69%。通过提示词改进后，通过率有所提高，但仍有部分对话不安全。</p>
+<p class="why"><span class="label label-why">看点</span>新意在于让模型在对话中主动追问关键信息的分诊基准，覆盖50个情景、4500段对话，并比较不同提示设置的效果，影响医疗AI安全评估。</p><p class="authors">Mai Shimada, David A. Tanen, Shaun D. Carstairs 等</p></article>
+<article class="item" id="d1070451">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070451" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04585" target="_blank" rel="noopener noreferrer nofollow">Probing Pretrained Image Generators for Universal Vision Tasks</a>  </h3>
+<p class="note"><span class="label">说明</span>探测预训练图像生成模型以完成通用视觉任务</p><p class="summary"><span class="label">简介</span>论文提出一种简单的探测方法：在保持预训练权重冻结的前提下调制层特征输出，仅用测试时的一对视觉示例即可引导生成模型输出目标分布。作者构建了包含十三项视觉任务的 Generalist Vision Bench，并报告用 16 对随机示例后，六个预训练生成模型的平均成绩在验证集上从 20% 升至 55%，在测试集（17,511 条查询）上从 23% 升至 57%。</p>
+<p class="authors">Tiange Xiang, Kristine Lu, Ehsan Adeli 等</p></article>
+<article class="item" id="d1070450">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.LG · eess.SP · q-bio.QM</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070450" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04584" target="_blank" rel="noopener noreferrer nofollow">Transferability of Spatiotemporal coVariance Neural Networks for Multiscale fMRI Analysis</a>  </h3>
+<p class="note"><span class="label">说明</span>时空协方差神经网络在多尺度功能磁共振成像分析中的可迁移性研究</p><p class="summary"><span class="label">简介</span>该论文研究了一种名为时空协方差神经网络（STVNN）的模型，用于处理不同脑图谱分辨率下的功能磁共振成像（fMRI）血氧信号。由于模型可学习参数数量不依赖脑区数目，在一种分辨率下训练的模型可直接用于其他分辨率而无需重新训练。作者借助图函数（graphon）理论给出了不同分辨率输出之间的误差界。在人类连接组计划的静息态fMRI数据上，模型在多个分辨率下保持了预测性能，且预测误差与年龄的区域关联在各尺度上均存在。</p>
+<p class="authors">Saurabh Sihag, Andrea Cavallo, Yucheng Zhu 等</p></article>
+<article class="item" id="d1070449">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070449" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04583" target="_blank" rel="noopener noreferrer nofollow">Deeper in the Tropics: Transferable Neural Scheduling on Switched Max-Plus Models</a>  </h3>
+<p class="note"><span class="label">说明</span>更深入热带：基于切换最大加代数模型的可迁移神经调度</p><p class="summary"><span class="label">简介</span>本文研究由同步与延迟支配的离散事件系统，这类系统可用最大加代数递推描述。作者将其作为重复作业车间调度的强化学习环境，用神经网络替代原有线性调度策略，并与一种单轮模型预测控制器比较。在六种车间设置中，无需测试时搜索的贪婪策略平均成本均低于对比方法，且决策速度更快；在20x10车间上训练的策略可零样本迁移到50x20车间。</p>
+<p class="authors">Boussad Addad</p></article>
+<article class="item" id="d1070448">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.RO · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070448" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04581" target="_blank" rel="noopener noreferrer nofollow">OrganizeIt: Compiling Generated Images into Tidy Tabletop Arrangements</a>  </h3>
+<p class="note"><span class="label">说明</span>OrganizeIt：把生成的图像编译成整洁的桌面摆放方案</p><p class="summary"><span class="label">简介</span>该论文提出OrganizeIt框架，用于开放式桌面整理。给定杂乱场景的RGB-D观测和简短指令，视觉语言模型推断整理意图并生成整理计划，图像生成器据此渲染整洁的预览图，再由系统执行摆放。作者通过语言通道将预览中的关系结构编译为带可调度量参数的摆放程序，并通过感知通道将网格配准到预览图以确定间距、偏移和朝向，从而联合求解所有目标位姿。作者构建了包含1000组人工验证的杂乱与整洁图像对的数据集，并在仿真评估和真机实验中验证了方法。</p>
+<p class="authors">Junshan Huang, Xiyu Ke, Jintong Li 等</p></article>
+<article class="item" id="d1070446">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CL</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070446" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04579" target="_blank" rel="noopener noreferrer nofollow">Architectural Limits on Working Memory Make LLMs More Human-Like</a>  </h3>
+<p class="note"><span class="label">说明</span>限制大语言模型的工作记忆结构，使其更接近人类</p><p class="summary"><span class="label">简介</span>这篇论文检验了大语言模型在依赖工作记忆的任务上胜过人类，是否主要因其工作记忆容量远大于人类。研究通过减小隐藏维度限制存储、剪枝注意力头限制处理，对比对照干预进行测试。结果显示，两种干预都明显降低了经典工作记忆任务的表现，注意力头剪枝还选择性地损害了依赖工作记忆的句子理解，并使模型的理解准确率更接近人类；但这些干预都没有显著提高对人类阅读时间的预测能力。</p>
+<p class="authors">Samuel Joseph Amouyal, Aya Meltzer-Asscher, Jonathan Berant</p></article>
+<article class="item" id="d1070445">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.AI · cs.SE</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070445" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04571" target="_blank" rel="noopener noreferrer nofollow">TURF: Outcome-Grounded Uncertainty Quantification for Tool-Interacting LLM Agents</a>  </h3>
+<p class="note"><span class="label">说明</span>TURF：面向调用工具的大模型智能体的结果导向不确定性量化方法</p><p class="summary"><span class="label">简介</span>论文提出 TURF（基于风险融合的轨迹不确定性）方法，无需训练，用于对同一任务多次工具调用执行结果的失败风险进行排序。它结合可观察的执行结果分散程度与最终回复或执行摘要之间的语义分歧两类信号，并提供固定次数与自适应停止两种采样策略。在 6,854 条匹配任务记录上的实验显示，TURF-Fixed 的 AUROC 和 AUPR 均高于基线 SGD，TURF-Adaptive 在检查更少执行轨迹的同时性能接近。</p>
+<p class="authors">Tianhao Wang, Yuzhe Ou, Feng Chen</p></article>
+<article class="item" id="d1070444">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.LG</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070444" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04570" target="_blank" rel="noopener noreferrer nofollow">Does Multi-Agent Debate Beat Sampling? Correction, Dependence and Measurement Error</a>  </h3>
+<p class="note"><span class="label">说明</span>多智能体辩论能否胜过采样？修正、依赖性与测量误差</p><p class="held">此语言的简介未通过日期、金额等核对，暂缓展示，请以原文为准。</p>
+<p class="authors">Yongsheng Lian</p></article>
+<article class="item" id="d1070443">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070443" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04568" target="_blank" rel="noopener noreferrer nofollow">SoftFER: Rethinking Facial Expression Recognition from a Human-Inspired Perspective</a>  </h3>
+<p class="note"><span class="label">说明</span>SoftFER：从人类感知角度重新思考面部表情识别</p><p class="summary"><span class="label">简介</span>面部表情识别通常被当作单标签分类问题，但人脸表情往往同时传达多种可能的情绪。本文提出SoftFER框架，利用AffectNet+的多情绪软标签，在保留传统分类目标的同时加入软标签监督和局部面部证据修正。实验显示，该方法在完整八类AffectNet+评测中达到64.25%的准确率，并在多个子集和四个外部数据集上提升了基线模型表现。</p>
+<p class="authors">Mohammad Mehdi Hosseini, Nader Lobandi, Mohammad H. Mahoor</p></article>
+<article class="item" id="d1070441">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.LG · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070441" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04560" target="_blank" rel="noopener noreferrer nofollow">What Standard Evaluation Misses in Small-Model RLVR: Evidence from 30 Countdown Training Runs</a>  </h3>
+<p class="note"><span class="label">说明</span>小模型强化学习训练的标准评估遗漏了什么：基于30次Countdown训练的证据</p><p class="summary"><span class="label">简介</span>该论文用30次Countdown训练（Qwen2.5-1.5B-Instruct，PPO、GRPO与DAPO式训练各10个随机种子）考察常规评估指标遗漏的问题。同一方法的不同运行差异可达52个百分点，部分运行出现回答缩短或后期熵爆炸。论文还发现，严格GSM8K提升主要来自格式变化，且多数检查点在MATH-500的重复采样覆盖率上低于基础模型。</p>
+<p class="authors">Yongsheng Lian</p></article>
+<article class="item" id="d1064883">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">q-bio.GN · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1064883" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04555" target="_blank" rel="noopener noreferrer nofollow">GPA: Generative Population Annealing for Test-Time Sequence Design with Pretrained Generative Models</a>  </h3>
+<p class="note"><span class="label">说明</span>GPA：基于预训练生成模型的测试时序列设计生成式种群退火方法</p><p class="summary"><span class="label">简介</span>该论文提出生成式种群退火（GPA）方法，用于在冻结的生成模型和冻结的预测器（oracle）条件下进行测试时的生物序列设计，目标是在提升预测功能的同时保持序列处于可信的分布范围内。方法以序列蒙特卡洛思想在完整序列上迭代重加权、重采样与变异，并在增强子和启动子基准上与多种基线进行比较。论文还报告了活性与保真度之间的权衡，以及在另一预测器和同源序列统计上的验证结果，所有验证均为计算层面的。</p>
+<p class="authors">Anirban Sarkar, Alejandra Duran, Peter K Koo</p></article>
+<article class="item" id="d1064881">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1064881" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04545" target="_blank" rel="noopener noreferrer nofollow">Intelligence as a Resource</a>  </h3>
+<p class="note"><span class="label">说明</span>《智能作为一种资源》：把AI看作可调用的模块化服务生态</p><p class="summary"><span class="label">简介</span>本文认为，目前关于AI安全、经济与治理的许多讨论受限于把AI系统比作类人心智或单一理性主体的旧概念。作者借鉴Drexler的综合AI服务框架及其与Miller合作的开放系统研究，提出把智能视为可被利用的资源。文章主张，现代AI更像由模块化、任务受限服务组成的生态系统，开发者可通过多智能体分段、受约束的抽象边界和迭代工程来加以控制。</p>
+<p class="authors">Sebastien Krier</p></article>
+<article class="item notable" id="d1064880">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1064880" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04538" target="_blank" rel="noopener noreferrer nofollow">BankGateBench: A Regulation-Grounded Benchmark for Human Escalation in Banking Agents</a>  </h3>
+<p class="note"><span class="label">说明</span>BankGateBench：银行智能体人工升级审核的法规基准测试</p><p class="summary"><span class="label">简介</span>本文提出一套将监管与政策条款转化为可执行规则的流程，并据此构建了包含558个合成场景、83组扰动集的基准BankGateBench，用于检验大语言模型智能体能否识别单个银行操作是否需要人工复核。基准涵盖美国法规、卡组织及投资者要求和银行政策中的65条适用规则，以及39条作为干扰项的欧盟和英国规则。评估结果显示，表现最好的模型在三次运行平均下仅有46.6%的场景组全部判断正确，且不同模型分别存在漏报和误报的问题。</p>
+<p class="why"><span class="label label-why">看点</span>新意在于把监管与银行政策条款转为可执行规则，专门衡量单个银行操作是否需人工复核；摘要报告在558个合成场景上评测三款模型，最佳模型解决46.6%的场景集。</p><p class="authors">Abdalla Mohamed, Ahmed Abdelmoneim, Shahir Daya 等</p></article>
+<article class="item" id="d1064879">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">astro-ph.IM · astro-ph.CO · cs.LG</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1064879" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04532" target="_blank" rel="noopener noreferrer nofollow">ContrAst: Factorized Representation Learning for Multimodal Astronomical Data</a>  </h3>
+<p class="note"><span class="label">说明</span>ContrAst：面向多模态天文数据的因子化表示学习</p><p class="summary"><span class="label">简介</span>ContrAst 是一个面向多模态天文巡天数据的自监督框架，利用信息论原理和天文感知的数据增强，把潜在空间分解为相对于输入模态的共享部分和非共享部分。在星系图像与光谱的多个下游任务上，它与多模态天体物理基础模型 AION-1 的嵌入进行了比较。结果显示，在形态分类与红移估计等任务中，部分设置有所提升，其余与基线相当，表明组织跨模态信息的方式可能使任务相关信息更易获取。</p>
+<p class="authors">Radha Mastandrea, Tom Hehir, Carolina Cuesta-Lazaro 等</p></article>
+<article class="item" id="d1064878">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.LG</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1064878" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04531" target="_blank" rel="noopener noreferrer nofollow">ShatterNet: Progress-Dependent Parameter Sharing for Multi-Agent Reinforcement Learning</a>  </h3>
+<p class="note"><span class="label">说明</span>ShatterNet：面向多智能体强化学习、随训练进度变化的参数共享方法</p><p class="summary"><span class="label">简介</span>多智能体强化学习中常用参数共享来提高样本效率和稳定性，但完全共享的策略难以表达每个智能体的专门化行为。本文提出 ShatterNet，从完全共享开始，随训练进展逐步拆分为各自独立的网络：由共享网络参数变化速度得到的收敛信号决定何时拆分，由各智能体梯度冲突信号决定先拆分哪些神经元。在 MaMuJoCo 连续控制基准上，ShatterNet 的表现不低于各基线方法，在智能体异质性中等的环境中优势最明显。</p>
+<p class="authors">William Stone, Jayanth Mani, and Leo Kozachkov</p></article>
+<article class="item" id="d1064877">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.SD · cs.LG · eess.AS</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1064877" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04530" target="_blank" rel="noopener noreferrer nofollow">GASA: A Structured Alignment Benchmark for Text-to-Audio Generation</a>  </h3>
+<p class="note"><span class="label">说明</span>GASA：文本生成音频的结构化对齐基准</p><p class="summary"><span class="label">简介</span>本文提出生成音频结构化对齐基准GASA，将场景描述的属性拆分为25个字段，并用大型音频-语言模型逐字段判断生成音频是否符合提示。作者通过与高斯噪声对照验证判别探针，并用人工评分确认判别器能识别其中23个字段。使用该基准，作者评估了11个模型在2500条生成提示上的表现，发现各字段得分差异远大于模型之间的差异，并指出各模型在哪些字段上失败。</p>
+<p class="authors">Yuan Zhang, Sripathi Sridhar, Amy K. Hoover 等</p></article>
+<article class="item notable" id="d1064876">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CL</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1064876" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04520" target="_blank" rel="noopener noreferrer nofollow">Compiling Deterministic and Continuous Programs into Pretrained Transformer Weights</a>  </h3>
+<p class="note"><span class="label">说明</span>将确定性与连续程序编译进预训练Transformer权重</p><p class="summary"><span class="label">简介</span>论文提出一种无需梯度、以闭式计算实现的方法，把有状态的确定性与连续程序嵌入稀疏混合专家（MoE）语言模型中在校准文本上几乎不被激活的专家里，并保持模型结构与参数数量不变。作者在多个模型上演示了算术、量子模拟、细胞自动机、射线投射等程序的运行，并评估了能力变化与检测方法。</p>
+<p class="why"><span class="label label-why">看点</span>提出在MoE冷门专家中嵌入可执行程序的闭式零梯度编译方法，并给出对应的检测与规避分析，新意突出；摘要报告在五个能力基准和网页文本上能力变化很小，且置信区间跨零。</p><p class="authors">Mark Marosi</p></article>
+<article class="item" id="d1064875">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1064875" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04517" target="_blank" rel="noopener noreferrer nofollow">When Text Lies, Patches Don&#39;t: Jacobian Lenses for Object Hallucination Detection in Multimodal LLMs</a>  </h3>
+<p class="note"><span class="label">说明</span>《文本会撒谎，图块不会：用于多模态大模型物体幻觉检测的雅可比透镜》</p><p class="summary"><span class="label">简介</span>多模态大语言模型在描述图像时可能编造图中不存在的物体，即物体幻觉。本文提出一种闭式雅可比透镜，通过计算监督文本输出对中间视觉状态的敏感度，把视觉令牌映射到词表空间，从而解码中间层的视觉表示。基于此提出的检测器JAMES结合视觉证据与文本端解码状态，使用轻量线性分类器判断物体是否存在，在COCO上最高达到95.6 AUROC，并能零样本泛化至Objects365和Pascal VOC。</p>
+<p class="authors">Davide Bucciarelli, Chongzhe Zhang, Driton Salihu 等</p></article>
+<article class="item" id="d1064874">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV · cs.AI · cs.CL</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1064874" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04507" target="_blank" rel="noopener noreferrer nofollow">WikiVideoQA: Linking Videos to Encyclopedic Knowledge</a>  </h3>
+<p class="note"><span class="label">说明</span>WikiVideoQA：将视频与百科知识关联起来的问答数据集</p><p class="summary"><span class="label">简介</span>这篇论文提出了WikiVideoQA，是首个基于知识的大规模视频问答数据集，并配有受控的维基百科语料。数据集包含108.5k个问答对，涉及15.5k组视频与实体的配对，并附有两个分别含20万和200万页面的嵌套知识库。作者的基准测试显示，检索比扩大模型规模更有效，使一个9B模型超过了参数最多大40倍的开放模型。</p>
+<p class="authors">Marco Morini, Tobia Poppi, Sara Sarto 等</p></article>
+<article class="item" id="d1048722">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.RO · cs.CV · cs.LG</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1048722" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04361" target="_blank" rel="noopener noreferrer nofollow">EgoCo: From Egocentric Perception to Object-Centric Collaborative Carrying</a>  </h3>
+<p class="note"><span class="label">说明</span>EgoCo：从第一人称感知到以物体为中心的双人协作搬运</p><p class="summary"><span class="label">简介</span>该论文提出 EgoCo，一种分层框架，让两台人形机器人在陌生房间中协作搬运长物体。系统依靠机载激光雷达、本体感知和机器人间通信，无需外部定位或先验地图。实验在十种多房间布局的 2000 条仿真路线上进行，并在两台 Unitree G1 人形机器人上完成了真实部署，结果表明该方法无需外部跟踪即可有效工作。</p>
+<p class="authors">Qixin Xiao, Zhengjie Xu, Ye Li 等</p></article>
+    </section>
+    <nav class="pager">
+<a href="../../../zh/papers/ai/2026-12-03.html">第 1 页</a><a href="../../../zh/papers/ai/2026-12-03-2.html">第 2 页</a><a href="../../../zh/papers/ai/2026-12-03-3.html">第 3 页</a><a href="../../../zh/papers/ai/2026-12-03-4.html">第 4 页</a><a href="../../../zh/papers/ai/2026-12-03-5.html" aria-current="page">第 5 页</a><a href="../../../zh/papers/ai/2026-12-03-6.html">第 6 页</a><a href="../../../zh/papers/ai/2026-12-03-7.html">第 7 页</a>    </nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <section class="risk-notice" aria-labelledby="risk-title">
+      <h2 id="risk-title">风险提示与免责声明</h2>
+      <ol>
+<li>本站内容由程序从互联网上的公开来源（政府与监管机构网站、论文预印本平台、技术社区等）自动采集整理，本站不保证资料的完整性、准确性、及时性或持续可用；原始来源可能随时修改、撤回或删除。</li><li>每条的说明、简介、星级评价和看点均由人工智能自动生成，未经人工逐条审核，可能存在误译、遗漏、过时或错误；日期、比率、金额虽经程序与原文核对，仍可能有误。</li><li>一切以原文和发布机构的正式文本为准；译文和摘要仅供参考，不具有法律效力。</li><li>本站不构成任何法律、税务、会计、投资或其他专业意见，也不构成买卖任何资产（包括加密资产）的要约、招揽或推荐。作出任何决定前，请咨询具备资格的专业人士。</li><li>加密资产价格波动剧烈，可能损失全部本金；各国家和地区的监管要求不同且经常变化，相关活动在部分地区可能受限或违法。</li><li>星级只依据论文标题和摘要粗略判断，不代表对论文质量、结论正确性或作者的评价。</li><li>本站与所列政府机构、监管机构、论文作者及第三方网站均无关联；外部链接的内容由其运营者负责，相关著作权和商标权归原权利人所有。</li><li>本站按现状提供，内容可能随时更新、更正或删除而不另行通知。因使用或依赖本站信息造成的任何直接或间接损失，本站概不负责。</li>      </ol>
+    </section>
+    <p class="muted">Thank you to arXiv for use of its open access interoperability.</p>
+    <p class="muted">简介更新至 2026年12月5日 · <a href="../../../zh/sources.html">来源与覆盖</a></p>
+    <p class="muted contact">发现翻译、分类、日期或链接有误，或有其他建议，欢迎来信： <a href="mailto:contact@ditinglab.org">contact@ditinglab.org</a></p>
+  </div>
+</footer>
+</body>
+</html>
