@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>密码学与安全 · 2026年12月3日（周四） · 諦聽 Diting Lab</title>
+<meta name="description" content="技术论文与全球加密监管速览">
+<link rel="alternate" hreflang="zh-Hans" href="../../../zh/papers/cryptography/2026-12-03.html">
+<link rel="alternate" hreflang="ja" href="../../../ja/papers/cryptography/2026-12-03.html">
+<link rel="alternate" hreflang="en" href="../../../en/papers/cryptography/2026-12-03.html">
+<link rel="alternate" hreflang="x-default" href="../../../index.html">
+<link rel="alternate" type="application/atom+xml" title="密码学与安全 · 2026年12月3日（周四） · 諦聽 Diting Lab" href="../../../zh/papers/cryptography/feed.xml"><link rel="icon" href="../../../assets/brand/favicon-32.png?v=8f6b178017" type="image/png" sizes="32x32">
+<link rel="icon" href="../../../assets/favicon.svg?v=8f6b178017" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png?v=8f6b178017">
+<link rel="stylesheet" href="../../../assets/style.css?v=8f6b178017">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css?v=8f6b178017"><link rel="stylesheet" href="../../../assets/themes/nightcity.css?v=8f6b178017"><script src="../../../assets/site.js?v=8f6b178017" defer></script>
+</head>
+<body class="theme-nightcity">
+<header class="site-header">
+  <div class="wrap header-grid">
+    <a class="brand" href="../../../zh/index.html">
+      <img class="brand-logo" src="../../../assets/brand/logo.svg?v=8f6b178017" alt="諦聽 Diting Lab" width="149" height="40">
+    </a>
+    <nav class="main-nav">
+      <a href="../../../zh/index.html">首页</a>
+      <a href="../../../zh/papers/index.html" aria-current="page">论文</a>
+      <a href="../../../zh/laws/index.html">法规与监管</a>
+      <a href="../../../zh/about.html">关于</a>
+    </nav>
+    <nav class="lang-switch" aria-label="选择语言">
+      <a href="../../../zh/papers/cryptography/2026-12-03.html" data-lang="zh" lang="zh-Hans" aria-current="true">中文</a>
+      <a href="../../../ja/papers/cryptography/2026-12-03.html" data-lang="ja" lang="ja">日本語</a>
+      <a href="../../../en/papers/cryptography/2026-12-03.html" data-lang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<p class="stale-note" hidden data-src="../../../assets/built.json">本站已超过 12 小时没有更新（正常每 3 小时更新一次），下面的内容可能不是最新的。</p><div class="page-head">
+  <h1 class="page-title">密码学与安全 · 2026年12月3日（周四）</h1>
+<p class="lede">arXiv 安全与密码类（cs.CR）和 IACR 密码学预印本。</p><a class="feed-link" href="../../../zh/papers/cryptography/feed.xml">RSS 订阅</a></div>
+<div class="layout">
+  <aside class="side">
+    <nav class="chips">
+      <a href="../../../zh/papers/crypto/index.html"><span>加密货币与区块链</span> <span class="count">289</span></a>
+      <a href="../../../zh/papers/cryptography/index.html" aria-current="page"><span>密码学与安全</span> <span class="count">3874</span></a>
+      <a href="../../../zh/papers/quantum/index.html"><span>量子计算</span> <span class="count">5715</span></a>
+      <a href="../../../zh/papers/finance/index.html"><span>量化金融</span> <span class="count">505</span></a>
+      <a href="../../../zh/papers/ai/index.html"><span>AI 算法</span> <span class="count">37124</span></a>
+      <a href="../../../zh/papers/other/index.html"><span>其它计算机科学</span> <span class="count">2230</span></a>
+      <a href="../../../zh/papers/community/index.html"><span>技术社区讨论</span> <span class="count">197</span></a>
+    </nav>
+  </aside>
+  <div class="content">
+    <div class="filter-row">
+      <input class="filter" type="search" placeholder="筛选下方条目…" aria-label="筛选下方条目…">
+<label class="only-toggle"><input type="checkbox" data-only="notable"> 只看值得关注（4 星以上）</label>    </div>
+    <p class="alias-hint muted" hidden data-text="同时匹配：{terms}"></p>
+    <p class="filter-count muted" hidden data-text="本页匹配 {n} 条"></p>
+    <p class="filter-empty muted" hidden>本页没有符合条件的条目（筛选只在本页内进行）。 <button type="button" class="filter-clear">清除筛选</button></p>
+    <section class="day">
+<article class="item" id="d1071300">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.NI · cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071300" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05843" target="_blank" rel="noopener noreferrer nofollow">Unified Remote Lifecycle Management of Kernel-Level Network Programs</a>  </h3>
+<p class="note"><span class="label">说明</span>内核级网络程序的统一远程生命周期管理：面向 eBPF 网络程序的 OpenC2 管理方案</p><p class="summary"><span class="label">简介</span>本文提出一个 OpenC2 执行器配置文件及原型消费者，用于远程管理 eBPF 网络程序的生命周期，涵盖能力发现、程序文件传输、挂载、查看和卸载。原型支持 Linux 流量控制（TC）挂载点，并通过令牌验证、白名单命令和无 shell 进程调用来约束特权命令执行。端到端实验显示所有测试操作均成功完成，平均延迟从查询操作的 17.7 毫秒到文件传输的 135.4 毫秒不等。</p>
+<p class="authors">Abdeljabbar Ennajadi, Daniele Canavese, Matteo Repetto</p></article>
+<article class="item" id="d1168736">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Foundations</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1168736" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3191" target="_blank" rel="noopener noreferrer nofollow">Note on reprogramming techniques with application to hash-based signatures</a>  </h3>
+<p class="note"><span class="label">说明</span>关于哈希签名中重编程技术的注记</p><p class="summary"><span class="label">简介</span>本文讨论量子随机预言机模型下基于哈希的签名安全性证明中所用的重编程技术。作者给出一个更紧的双预言机 O2H 引理的直接证明，并据此得到常数为 2 的自适应重编程定理。文中还说明了该技术在哈希签名重编程实验中的具体应用方式。</p>
+<p class="authors">Mikhail Kudinov</p></article>
+<article class="item" id="d1071277">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.AI · cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071277" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05774" target="_blank" rel="noopener noreferrer nofollow">A Traceable, Machine-Checkable RACI Matrix for the Lifecycle of Predictive, Generative and Agentic AI Systems</a>  </h3>
+<p class="note"><span class="label">说明</span>面向预测式、生成式与智能体式AI系统全生命周期的可追溯、可机器校验RACI矩阵</p><p class="summary"><span class="label">简介</span>本文提出一份可追溯、可由机器校验的RACI（负责、问责、咨询、知会）工作簿，适用于预测式、生成式和智能体式AI。它将27项企业级治理职责与158项项目及流程活动分开，覆盖从商业论证到退役的十个生命周期阶段，共使用18个角色，并为每项活动指定一个负责角色和一个不同的问责角色。工作簿还附带五条结构规则以检查分配完整性，并将38项ISO/IEC 42001附录A控制措施与矩阵记录对应，作为起点而非控制有效性的证明。</p>
+<p class="authors">Hernan Huwyler</p></article>
+<article class="item" id="d1168737">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Applications</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1168737" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3190" target="_blank" rel="noopener noreferrer nofollow">Optimal Bootstrap Placement for CKKS Neural-Network Inference</a>  </h3>
+<p class="note"><span class="label">说明</span>CKKS神经网络推理中的最优自举放置</p><p class="summary"><span class="label">简介</span>本文针对全同态加密（CKKS方案）下的神经网络推理，提出一种调度算法，在给定网络操作轨迹和预算状态模型下，跨所有分支求出最小成本的自举（bootstrap）放置方案。自举是决定推理开销的主要因素。文中报告，在BERT-base上，该方法使MOAI手工放置方案的建模密文自举成本降低54.2%；在CIFAR-10 ResNet系列网络上，每次放置计算耗时为6到44毫秒。</p>
+<p class="authors">Burak Kucuktopal, Gareth T. Davies, Joppe W. Bos</p></article>
+<article class="item" id="d1071261">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CL · cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071261" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05728" target="_blank" rel="noopener noreferrer nofollow">Enhanced Two-Phase Membership Inference Attacks on Large Language Models</a>  </h3>
+<p class="note"><span class="label">说明</span>针对大语言模型的增强两阶段成员推断攻击</p><p class="summary"><span class="label">简介</span>该论文提出ETP-MIA方法，用于判断某条数据是否曾被用于训练大语言模型。研究显示，即使目标文本较短，该方法也明显优于现有技术。作者还用它对LLaMA3-70B进行审计，识别出若干疑似包含在预训练数据中的受版权保护书籍，并通过对照实验排除了文本年代等无关因素的解释。</p>
+<p class="authors">Ahmad Mohammadi, Ivan Habernal</p></article>
+<article class="item" id="d1168740">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Secret-key cryptography</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1168740" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3189" target="_blank" rel="noopener noreferrer nofollow">Draco V1 is less secure than Draco</a>  </h3>
+<p class="note"><span class="label">说明</span>Draco V1 的安全性低于 Draco</p><p class="summary"><span class="label">简介</span>本文分析了 Draco V1（Draco 的后继版本，发表于 IACR ToSC 2026）的安全性。Draco V1 引入了一种随机化的密钥-IV 调度。作者提出两种时间-内存-数据折中（TMDTO）攻击，计算量均低于穷举搜索，结论是 Draco V1 实际上比 Draco 更不安全。</p>
+<p class="authors">Gaëtan Leurent, Florent Mazelet</p></article>
+<article class="item" id="d1071247">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071247" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05693" target="_blank" rel="noopener noreferrer nofollow">Safety-Critical Parameters in LLMs and MLLMs: Identification, Characterization, and Intervention</a>  </h3>
+<p class="note"><span class="label">说明</span>大语言模型与多模态模型中的安全关键参数：识别、刻画与干预</p><p class="summary"><span class="label">简介</span>本文针对大语言模型（LLM）和多模态大语言模型（MLLM）中的安全关键参数展开研究。作者提出多模态安全指数（MSI）及其邻域共识版本（NC-MSI），用于衡量参数的重要性。基于此提出安全增强微调（SET）和安全保持适应（SPA）两种干预策略。实验显示，SET仅更新1%参数、100步即可使欠对齐模型的攻击成功率降低超过70%；SPA在1000步微调后将已对齐模型的安全性下降控制在平均0.5%以内。</p>
+<p class="authors">Zefeng Wu, Weiwei Qi, Wei Gu 等</p></article>
+<article class="item" id="d1071244">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.SE · cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071244" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05686" target="_blank" rel="noopener noreferrer nofollow">Uncovering Device-Effect Authorization Inconsistencies in MCP-Based IoT Systems</a>  </h3>
+<p class="note"><span class="label">说明</span>揭示基于MCP的物联网系统中设备效果授权不一致问题</p><p class="summary"><span class="label">简介</span>该论文指出，大模型智能体通过模型上下文协议（MCP）调用物联网设备时，工具调用获得授权并不等于其导致的设备效果也获得授权，并将这类问题称为设备效果授权不一致。作者提出自动化检测框架MICE，用于恢复工具到设备的执行路径并构造测试场景，检测设备效果是否违反授权策略。在98个基准样本上，MICE检测出全部48个缺陷且无误报；研究还分析了1524个GitHub仓库，识别出349个潜在有漏洞仓库，并对真实BLE与MQTT实现做了案例研究。</p>
+<p class="authors">Boyang Ma, Jinku Li, Ming Li 等</p></article>
+<article class="item" id="d1071213">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071213" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05620" target="_blank" rel="noopener noreferrer nofollow">The Binary Speaks: Fine-Tuning a Vision-Language Model to Identify and Describe Malware from its Bytes</a>  </h3>
+<p class="note"><span class="label">说明</span>《二进制会说话》：微调视觉-语言模型，从恶意软件字节识别并描述其家族与行为</p><p class="summary"><span class="label">简介</span>本文提出一种智能体流水线：两个大语言模型智能体分别分析VirusTotal与FLARE CAPA数据，再由裁判智能体整合为取证报告，共生成覆盖十个恶意软件家族的4000份报告，每份均配有一张灰度字节图像。研究用这些数据以LoRA方法微调OpenFlamingo-3B，使模型仅凭图像即可识别样本家族并描述其行为。在800个留出样本上，模型识别家族的准确率为91.3±0.6%，校准良好（ECE 0.019），且能为每个样本生成报告；未经微调的现有视觉-语言模型则处于随机水平。</p>
+<p class="authors">Saraga Sakthidharan, Naveen P J, Nandakrishna Giri 等</p></article>
+<article class="item" id="d1071211">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.DB</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071211" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05609" target="_blank" rel="noopener noreferrer nofollow">SPHENE: Rethinking Oblivious ANN Indexes with Differential Privacy</a>  </h3>
+<p class="note"><span class="label">说明</span>SPHENE：用差分隐私重新思考保密近似最近邻索引</p><p class="summary"><span class="label">简介</span>该论文提出SPHENE，一种面向服务器端可信执行环境（TEE）的近似最近邻（ANN）索引，用于在云端安全处理敏感向量数据。它在有差分隐私保证的元数据发布基础上，结合保密的记录处理，以降低完全保密方案的开销。在Intel SGX上的实验表明，相比完全保密基线，静态和动态版本的平均搜索速度分别提升94.9倍和89.9倍，摊销写入成本至少降低三个数量级。</p>
+<p class="authors">Xiaoyu Han, Ke Yi</p></article>
+<article class="item" id="d1071205">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071205" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05593" target="_blank" rel="noopener noreferrer nofollow">PvP: Intent-Conditioned Anomaly Detection Against Tool Poisoning Attacks in Agentic AI</a>  </h3>
+<p class="note"><span class="label">说明</span>PvP：面向智能体AI工具投毒攻击的意图条件异常检测</p><p class="summary"><span class="label">简介</span>本文针对智能体AI在规划阶段遭受的工具投毒攻击，提出首个基于上下文的异常检测方法。该方法建立在“先规划后执行”模式之上，利用句子嵌入和k-NN聚类刻画用户意图，并评估工具名语义、工具相关性、连贯性和工具使用频率等特征。作者还基于现有基准并嵌入MITRE ATLAS框架的攻击构建了带异常的工具计划数据集。所选检测方法的真正例率为91.7%，假正例率为5.1%，并能较好地泛化到新提示。</p>
+<p class="authors">Max de Leeuw, Cristoffer Leite, Indika Kumara</p></article>
+<article class="item" id="d1071200">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.CL</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071200" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05583" target="_blank" rel="noopener noreferrer nofollow">SoK: Understanding the Gap Between Jailbreak Evaluation Scores and Attack Effectiveness</a>  </h3>
+<p class="note"><span class="label">说明</span>越狱攻击评估分数与攻击实际效果之间的差距：系统化综述</p><p class="summary"><span class="label">简介</span>本文系统梳理了100篇关于大语言模型越狱攻击评估方法与指标的论文，提出统一框架，说明评估考察什么、如何作出判断以及判断如何转化为报告结果。作者通过诊断案例和实验发现，评估标准不完整以及对无关文本改动的敏感，可能使现有评估器在攻击并未真正提升的情况下给出较好的判断和分数。作者据此提出评估要求，并设计了将成功判断与任务相关证据相联系的混合评估流程。</p>
+<p class="authors">Yuanwei Wu, Kanye Ye Wang, Yicheng Li 等</p></article>
+<article class="item notable" id="d1071186">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071186" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05556" target="_blank" rel="noopener noreferrer nofollow">DP-Bits: Bounding the Influence of Untrusted Data on AI Agent Planners with Priced Guidance</a>  </h3>
+<p class="note"><span class="label">说明</span>DP-Bits：用付费指导为AI智能体规划器限定不可信数据的影响</p><p class="summary"><span class="label">简介</span>该论文针对AI智能体可能被隐藏在不可信数据中的提示注入攻击所利用的问题，提出DP-Bits方法。它为每个不可信数据来源设定以比特计量的预算，通过付费指导协议限制规划器从数据中获得提示的影响。实验表明，该方法在AgentDojo和AgentDyn上保留了较多效用，能够对所有答案的影响给出可证明的界限，并且随模型能力提升而扩展。</p>
+<p class="why"><span class="label label-why">看点</span>新意在于以信息比特预算和定价引导协议为不可信数据的影响提供可证明的上界；摘要在AgentDojo和AgentDyn上报告了效用与自适应攻击的对比结果。</p><p class="authors">Nils Lukas, Tameem Bakr</p></article>
+<article class="item" id="d1071174">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071174" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05531" target="_blank" rel="noopener noreferrer nofollow">SteelYourHeart: Catching LLMs Taking Shortcuts in Vulnerability Detection</a>  </h3>
+<p class="note"><span class="label">说明</span>SteelYourHeart：检测大语言模型在漏洞检测中走捷径的基准</p><p class="summary"><span class="label">简介</span>本文提出 SteelYourHeart 基准，包含来自 136 个代码仓库的 195 个不完整安全修复案例。每个案例以已记录的、后续补丁封堵的绕过方式作为参照，用于评估模型解释是否正确说明安全防护的有效性。研究评估了四个大语言模型，结果显示它们并不能可靠地验证安全防护是否完备，且仅看判定结论会高估检测能力。</p>
+<p class="authors">Run Hao, Zhuoran Tan</p></article>
+<article class="item" id="d1071170">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">quant-ph · cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071170" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05522" target="_blank" rel="noopener noreferrer nofollow">Quantum Private Queries in Entanglement Routing Protocols</a>  </h3>
+<p class="note"><span class="label">说明</span>纠缠路由协议中的量子私有查询</p><p class="summary"><span class="label">简介</span>量子网络可以借助中间节点分发纠缠，使没有直接连接的用户之间建立联系。但中间节点在请求连接时可能获知目标用户。该论文提出一种量子私有查询协议，通过不可信的路由器或中继器与选定客户端建立Bell对，并使节点试图获取目标的行为可被检测。协议中包含两次普通查询和一次叠加查询，顺序保密。</p>
+<p class="authors">Salvatore F. E. Oliviero, Silvia Onofri, Vittorio Giovannetti</p></article>
+<article class="item" id="d1127913">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1127913" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.06380" target="_blank" rel="noopener noreferrer nofollow">Robust Post-Quantum Watermarking for Diffusion Models Using Tree-Ring Latent Embedding</a>  </h3>
+<p class="note"><span class="label">说明</span>基于树环潜在嵌入的抗后量子扩散模型水印方法</p><p class="summary"><span class="label">简介</span>本文提出一种用于扩散模型图像生成的后量子安全生成过程水印框架，将水印直接嵌入生成过程而非生成后修改图像。水印载荷使用ML-KEM-768加密，并借助离散余弦变换与Reed-Solomon纠错编码进行表示和冗余保护，再以差分树环策略嵌入扩散模型潜变量的傅里叶域。实验显示峰值PSNR为41.67 dB，SSIM为0.97，并在多种信号处理和几何攻击下保持较低误码率和一致的纠错验证结果。</p>
+<p class="authors">Khushi Dixit, Siba Sundar Panda, Vishakha Bhandari 等</p></article>
+<article class="item" id="d1071143">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071143" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05468" target="_blank" rel="noopener noreferrer nofollow">Generation of Cryptography Algorithms Using AI Agents</a>  </h3>
+<p class="note"><span class="label">说明</span>利用AI智能体生成密码算法：一种概念性框架</p><p class="summary"><span class="label">简介</span>本文提出“生成式密码学”概念，即根据安全目标、所需的困难性假设以及支撑这些假设的数学难题，自动或半自动地生成候选密码算法，其中AI可作为人类团队的协作工具。论文描述了由多智能体系统完成的生成、测试验证与修补流程，并讨论了量子安全和AI安全等需求以及幻觉与偏见等风险。论文属于概念性工作，未报告具体实现。</p>
+<p class="authors">Ashish Kundu, Ramana Kompella</p></article>
+<article class="item" id="d1071141">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.NI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071141" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05462" target="_blank" rel="noopener noreferrer nofollow">A Ground-Truth Lab Dataset for Testing How TLS Scanners Report ML-KEM Key Exchange</a>  </h3>
+<p class="note"><span class="label">说明</span>用于检验 TLS 扫描器如何报告 ML-KEM 密钥交换的实验室真值数据集</p><p class="summary"><span class="label">简介</span>本文提出一个小型回归数据集，包含12个实验室端点（nginx 搭配 OpenSSL 3.5），以及1764次握手的记录与行为标签。作者用该数据集测试了四款开源 TLS 扫描器的默认调用结果，并公开了代码与证据以便复现。结果显示，sslscan 与 testssl.sh 在能力与版本相关问题上没有给出错误答案，SSLyze 6.x 不检测 ML-KEM 组，pqaudit 0.2.0 无法完成对实验室私有证书颁发机构的证书验证。</p>
+<p class="authors">Georgios Feretzakis, Alexandros Papaspyridis</p></article>
+<article class="item" id="d1071136">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.NI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071136" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05449" target="_blank" rel="noopener noreferrer nofollow">NASReplayLab: An Experimental Analysis of Downlink NAS Replay Protection in the srsRAN 4G UE</a>  </h3>
+<p class="note"><span class="label">说明</span>NASReplayLab：srsRAN 4G 用户设备下行 NAS 重放保护的实验分析</p><p class="summary"><span class="label">简介</span>本文在 srsRAN 4G 开源协议栈的 srsUE 上测试下行 NAS 消息是否拒绝重放。作者在本机通过 ZeroMQ 回环运行 UE、基站和核心网，并修改核心网以重发已记录的 NAS 消息，比较了四种情形。结果显示，UE 能拒绝来自其他会话的消息，却接受重复的受完整性保护消息，并使接收 COUNT 从 3 退回到 2。作者将原因定位到 nas_base::integrity_check 函数，并指出其 5G 版本也存在同样问题。</p>
+<p class="authors">Saad Kabir Uddin, Raihan Islam Arnob</p></article>
+<article class="item" id="d1071126">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071126" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05430" target="_blank" rel="noopener noreferrer nofollow">A Secure, End-to-End Encrypted Protocol for Item Tracking via BLE Beacons</a>  </h3>
+<p class="note"><span class="label">说明</span>基于蓝牙低功耗信标的端到端加密物品追踪安全协议</p><p class="summary"><span class="label">简介</span>本文提出Eddystone-E2EE-EID，这是对Eddystone-EID的密码学扩展，用于众包蓝牙低功耗信标网络中的物品定位。该协议利用公钥机制，使任意未配对的观察设备能够端到端加密位置报告，无需信任中心中介，同时通过对称密钥轮换防止对静态标识符的持续追踪。云服务仅索引截断的EID哈希和临时密文。该设计保证了端到端机密性、所有者与观察者之间的相互匿名性，以及严格的云端数据最小化。</p>
+<p class="authors">Avinatan Hassidim, David Lazarov, Yossi Matias 等</p></article>
+<article class="item" id="d1071112">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071112" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05409" target="_blank" rel="noopener noreferrer nofollow">Homogeneous control of security functions via cross-domain delegation</a>  </h3>
+<p class="note"><span class="label">说明</span>通过跨域委托实现安全功能的统一控制</p><p class="summary"><span class="label">简介</span>本文针对开放式命令与控制（OpenC2）标准缺少统一身份与访问管理机制的问题，提出基于OAuth2的IAM框架。论文设计了无头用户代理组件，无需浏览器即可管理凭证，并加入遵循最小权限原则的细粒度访问控制。该方案以模块化扩展形式实现于otupy库，支持HTTP和MQTT两种传输方式。实验验证了身份管理与访问控制功能的正确性，并测得每次请求的令牌内省开销约为14.5毫秒。</p>
+<p class="authors">Nicola Poidomani, Daniele Canavese, Daniele Bringhenti 等</p></article>
+<article class="item" id="d1071107">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV · cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071107" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05397" target="_blank" rel="noopener noreferrer nofollow">Native Evasion Is Not Removal: Recovery-Aware Evaluation and Pathway-Restricted Regeneration for Latent Watermarks</a>  </h3>
+<p class="note"><span class="label">说明</span>原生规避不等于移除：面向潜空间水印的恢复感知评估与路径受限再生</p><p class="summary"><span class="label">简介</span>该论文指出，扩散模型的潜空间水印常被视为已被攻击移除，但验证者可通过换步数反演、符号翻转噪声、重新压缩等方式重新检测到水印，因此现有评估高估了移除效果。作者提出路径受限再生（PRR）方法：从不含水印的新噪声出发，仅通过DINOv2特征传递图像内容，在干净图像设定的检测阈值下保留主体并通过所有测试。</p>
+<p class="authors">Hon Ming Yam, Chun Pong Lau</p></article>
+<article class="item notable" id="d1071093">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.LG · cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071093" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05369" target="_blank" rel="noopener noreferrer nofollow">Move and Reweight: Robust Accuracy under Joint Distribution Shifts Reduces to Margins</a>  </h3>
+<p class="note"><span class="label">说明</span>移动与重加权：联合分布偏移下的鲁棒准确率可归结为间隔</p><p class="summary"><span class="label">简介</span>该论文研究图像分类器在同时发生的两类分布偏移下的鲁棒性：每张图像被轻微扰动，同时各类图像出现的频率也会改变。作者针对Hellinger-Kantorovich球和KL正则最优传输球两类分布集合，证明最坏情况误差只由每个样本的间隔（测试图像到决策边界的距离）决定，并可化为一维凸问题。基于此提出MR-Eval评估方法，在14个RobustBench网络上给出的Wasserstein上界低于WDA的官方结果。</p>
+<p class="why"><span class="label label-why">看点</span>新意在于证明联合分布偏移下的最坏误差仅依赖逐样本间隔，归结为一维凸问题；摘要报告在CIFAR-10与14个RobustBench网络上验证并优于WDA。</p><p class="authors">Hon Ming Yam, Chun Pong Lau</p></article>
+<article class="item" id="d1071090">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071090" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05365" target="_blank" rel="noopener noreferrer nofollow">Biometric Authentication Mechanisms</a>  </h3>
+<p class="note"><span class="label">说明</span>生物识别认证机制：面向指纹、人脸等生物特征的阈值优化与多凭证组合研究</p><p class="summary"><span class="label">简介</span>本文研究由指纹、人脸等生物特征与其他凭证组合而成的身份认证机制，关注传感器匹配阈值的设定。作者建立了同时包含生物特征凭证和原子式凭证的模型，证明将原子凭证与采用最优阈值的生物特征凭证组合，效果优于仅使用原子凭证。文中还指出，允许多次尝试时各次阈值应不同，并以公开数据集显示最优阈值可使成功概率提高约72个百分点。作者同时发现，多数商用传感器不支持设定具体阈值。</p>
+<p class="authors">Dor Malka, Ittay Eyal</p></article>
+<article class="item" id="d1071084">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.NI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071084" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05353" target="_blank" rel="noopener noreferrer nofollow">Context discovery for digital service chain with OpenC2</a>  </h3>
+<p class="note"><span class="label">说明</span>基于OpenC2的数字服务链上下文发现</p><p class="summary"><span class="label">简介</span>论文提出一种基于OpenC2语言的上下文发现协议，用于在软件定义的云、6G和物联网环境中管理网络安全功能。该协议递归查询描述服务、关系和安全功能的上下文提供方，构建覆盖多个网络和域的完整服务上下文图。作者实现了支持OpenStack和Kubernetes的原型，并在软件定义的5G测试平台上进行了验证。</p>
+<p class="authors">Silvio Tanzarella, Matteo Repetto</p></article>
+<article class="item" id="d1071080">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071080" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05336" target="_blank" rel="noopener noreferrer nofollow">SLAE: Sparse Locality-Aware Editing for Safety-Aligned MLLMs</a>  </h3>
+<p class="note"><span class="label">说明</span>SLAE：面向安全对齐多模态大模型的稀疏局部感知编辑方法</p><p class="summary"><span class="label">简介</span>多模态大模型加入视觉输入后，攻击面随之扩大：良性文字搭配有害图像时，模型可能服从有害请求。论文发现，负责视觉安全的稀疏MLP神经元与支持文本拒答的神经元重叠很少。作者提出SLAE方法，按神经元对不安全服从与安全拒答的贡献进行筛选，并对对应的下投影列学习稀疏偏移后合并回原权重。实验表明，该方法在提升对视觉隐蔽有害请求抵抗力的同时，保持了良性问答和通用能力。</p>
+<p class="authors">Jiaqing Li, Shide Zhou, Tianlong Yu 等</p></article>
+<article class="item" id="d1071054">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071054" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05276" target="_blank" rel="noopener noreferrer nofollow">SoK: Who Guarantees Uniqueness? Provenance and Trust Placement in Biometric Deduplication</a>  </h3>
+<p class="note"><span class="label">说明</span>SoK：谁来保证唯一性？生物识别去重中的溯源与信任配置</p><p class="summary"><span class="label">简介</span>本文是一篇系统化梳理（SoK）论文，探讨生物识别身份系统如何通过将新登记与已有记录比对来确保每人至多持有一个凭证。作者提出从采集到凭证接受的六项义务，并分析各义务的保证方是公开可验证、委员会、可证明硬件还是运营方。文章考察了23个系统与机制，并据此比较不同设计所覆盖的义务、保留的信任及泄露的信息。</p>
+<p class="authors">Zibin Lin, Taotao Wang, Shengli Zhang 等</p></article>
+<article class="item notable" id="d1162669">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Public-key cryptography</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1162669" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3185" target="_blank" rel="noopener noreferrer nofollow">Security of a Repaired SDitH v3 Family in the Quantum Random-Oracle and Ideal-Cipher Models</a>  </h3>
+<p class="note"><span class="label">说明</span>在量子随机预言机与理想密码模型下修复后的 SDitH v3 系列签名安全性</p><p class="summary"><span class="label">简介</span>本文研究基于编码的后量子签名方案 SDitH v3（NIST 第三轮附加签名征集入选方案），指出其量子随机预言机安全证明中的两处顺序问题并予以修复。作者通过压缩预言机数据库和在线提取技术分析种子打开信息，并通过延迟采样未揭示密钥的方法处理理想密码的查询。在此基础上，论文证明了修复后的 SDitH v3 系列在可编程量子随机预言机模型与量子理想密码模型下具有渐近的选择消息攻击下存在性不可伪造性（EUF-CMA），其依赖的假设是普通精确重量 PLANTED-SD 问题的量子平均情形困难性。</p>
+<p class="why"><span class="label label-why">看点</span>修复SDitH v3量子随机预言机证明中的两个排序问题，引入承诺交换界与延迟采样技术，给出基于PLANTED-SD的渐近EUF-CMA证明。</p><p class="authors">Xiangzheng Zhao, Yihang Cheng, Zhiyu Zhang 等</p></article>
+<article class="item notable" id="d1140721">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="5/5">★★★★★</span> 值得关注</div>  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Attacks and cryptanalysis</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1140721" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3184" target="_blank" rel="noopener noreferrer nofollow">LACUNA: Constraint-Guided Fuzzing for zkVM Soundness Bugs</a>  </h3>
+<p class="note"><span class="label">说明</span>LACUNA：面向零知识虚拟机（zkVM）可靠性漏洞的约束引导模糊测试</p><p class="summary"><span class="label">简介</span>零知识虚拟机（zkVM）把程序执行的合法性编码为代数约束，以证明执行结果。若约束缺失或不充分，恶意证明者可能让错误输出通过验证。本文提出一个约束引导的zkVM可靠性测试形式化模型，区分编码约束与绑定约束，并据此设计了 Lacuna 工具。在七个开源zkVM上，Lacuna 发现 24 个可靠性漏洞，其中 12 个已被 Pico 与 OpenVM 开发者确认。</p>
+<p class="why"><span class="label label-why">看点</span>提出约束引导的zkVM可靠性测试模型，区分编码与绑定约束并设计两类变异，在七个zkVM中发现24个漏洞，摘要报告其中12个已获开发者确认。</p><p class="authors">Yue Li, Lei Wang, Kaixuan Wang 等</p></article>
+<article class="item" id="d1140722">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Attacks and cryptanalysis</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1140722" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3183" target="_blank" rel="noopener noreferrer nofollow">ZKSCOPE: Detecting Private Input Leakage in Zero-Knowledge Circuits</a>  </h3>
+<p class="note"><span class="label">说明</span>ZKSCOPE：检测零知识电路中的私有输入泄露</p><p class="summary"><span class="label">简介</span>本文提出ZKSCOPE，一个用于检测Circom零知识电路中私有输入泄露的静态分析框架。作者定义了包含完全泄露与部分泄露的泄露概念，并利用组合电路交互图及两阶段推断模块，识别直接与级联泄露。在1,654个真实电路实例上，该工具报告225处泄露，经人工复核确认215处，精确率为95.6%，另发现42个电路实例中69处此前未知的隐私问题。</p>
+<p class="authors">Yue Li, Lei Wang, Kaixuan Wang 等</p></article>
+<article class="item" id="d1071028">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.AI · cs.MA</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071028" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05226" target="_blank" rel="noopener noreferrer nofollow">When the Price Matches but the Order Changes: How Purchase Agents Use Buyer Approval</a>  </h3>
+<p class="note"><span class="label">说明</span>价格相同但订单已变：购物代理如何利用买家确认信息</p><p class="summary"><span class="label">简介</span>本文研究一种结账界面：购物助手在请求付款前先调取买家的确认记录。研究在合成结账场景中记录调取过程，并比较固定规则守卫放行或拦截付款的结果。结果显示，部分模型在看不到完整确认信息时会错误放行被替换的商户或订单，而提供完整确认信息后，部分模型的错误得以消除。</p>
+<p class="authors">Shengwei You, Aditya Joshi, Andrey Kuehlkamp 等</p></article>
+<article class="item" id="d1071025">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.CV</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071025" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05222" target="_blank" rel="noopener noreferrer nofollow">PerturbationCity: Privacy-Preserving Synthetic Video</a>  </h3>
+<p class="note"><span class="label">说明</span>PerturbationCity：保护隐私的合成视频</p><p class="summary"><span class="label">简介</span>本文提出一种用于视频隐私保护的方法，将视频中每个人的骨架替换为从整段视频中随机抽取的另一人的骨架，并以固定概率进行。作者定义了视频专用的差分隐私概念 Video-Indistinguishability，并在合成视频系统 PerturbationCity 中实现该方法，证明其满足 ε-Video-Indistinguishability。在 PRW 数据集上的实验显示，人数统计的相对误差随 ε 增大而降低。</p>
+<p class="authors">Mebae Ushida, Yoshihiro Matsuyama, Hiroaki Kikuchi</p></article>
+<article class="item notable" id="d1140723">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Attacks and cryptanalysis</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1140723" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3182" target="_blank" rel="noopener noreferrer nofollow">Combining Securely Is Hard: Understanding Security Risks in Hybrid Post-Quantum KEM Implementations</a>  </h3>
+<p class="note"><span class="label">说明</span>安全地组合很难：混合后量子KEM实现中的安全风险研究</p><p class="summary"><span class="label">简介</span>本文系统研究了混合密钥封装机制（KEM）实现中的安全风险。作者依据三项标准，归纳出十类安全风险，并设计了静态分析框架PQLint，通过图查询检测风险。在28个开源项目中，共发现13个项目存在19个安全问题，其中10个已获相关开发者确认并修复。</p>
+<p class="why"><span class="label label-why">看点</span>首次系统研究混合KEM实现的安全风险，提出PQLint静态分析框架；在28个开源项目中发现19个问题，其中10个已被Mozilla、GnuTLS等确认修复。</p><p class="authors">Yue Li, Lei Wang, Kaixuan Wang 等</p></article>
+<article class="item" id="d1071023">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071023" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05213" target="_blank" rel="noopener noreferrer nofollow">From Binary to Source Code: Measuring LLMs Reverse Engineering Capabilities on Obfuscated Binaries</a>  </h3>
+<p class="note"><span class="label">说明</span>从二进制到源代码：衡量大语言模型对混淆二进制文件的逆向工程能力</p><p class="summary"><span class="label">简介</span>本文系统评估前沿大语言模型GPT 5.5还原混淆原生二进制程序的能力。研究构建了40个含后门功能的C程序基准数据集，应用18种Tigress混淆选项（单独及成对），并通过MCP接入Ghidra和Binary Ninja反编译器。结果显示，最高推理强度下模型可还原功能等价程序的比例达91.7%；虚拟化保护最强，使执行通过率降至78.8%。研究认为前沿大模型明显削弱了混淆的保护效果，但虚拟化及部分组合变换仍有可测量的抵抗作用。</p>
+<p class="authors">David Schmidt, Patrick Felbauer, Gabriel Gegenhuber 等</p></article>
+<article class="item" id="d1071016">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1071016" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05202" target="_blank" rel="noopener noreferrer nofollow">A General-Purpose Policy and Enforcement Layer for Secure Agent Tool Calls</a>  </h3>
+<p class="note"><span class="label">说明</span>面向智能体工具调用的通用策略与执行层</p><p class="summary"><span class="label">简介</span>本文提出一种通用的策略与执行层，部署在智能体通往环境的路径上，在工具调用改变环境之前作出拒绝、批准或脱敏的决定并予以执行。策略按工具的影响效果对工具分组，并为每类效果下的工具编写规则。作者在 AgentDojo 和 AgentThreatBench 两个现有基准上进行案例研究，比较执行开启与关闭时的效用和安全性，结果显示安全性在两个基准上均有提升。</p>
+<p class="authors">Shincheol Lee, Chansu Han, Takeshi Takahashi</p></article>
+<article class="item" id="d1070976">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.SE · cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070976" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05131" target="_blank" rel="noopener noreferrer nofollow">PathConFuzz: Constraint-Guided Fuzzing via Path Analysis for Web Applications</a>  </h3>
+<p class="note"><span class="label">说明</span>PathConFuzz：基于路径分析与约束引导的网络应用模糊测试</p><p class="summary"><span class="label">简介</span>本文提出PathConFuzz框架，将静态分析与大语言模型的语义推理结合，用于网络应用的漏洞检测。框架先生成CodeQL查询定位通向敏感操作的候选路径，再恢复路径约束并转换为可复用的模糊测试配置，发现的问题需经动态执行确认。作者构建了包含1802条标注路径的Java数据集，并在开源项目上进行评估。</p>
+<p class="authors">Xiarun Chen, Jiaxing Xu, Chenhui Cui 等</p></article>
+<article class="item" id="d1070972">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.AR · cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070972" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05126" target="_blank" rel="noopener noreferrer nofollow">Hardware and Software Implementation of Image Security Algorithms With AI-ML Integration : A Comprehensive Survey</a>  </h3>
+<p class="note"><span class="label">说明</span>图像安全算法的硬件与软件实现（结合AI-ML）：综述</p><p class="summary"><span class="label">简介</span>本文是一篇综述，梳理了图像安全领域的最新进展。文章比较了软件加密与基于FPGA加速的硬件实现，并探讨了将自适应加密、智能认证和异常检测等AI-ML技术融入图像保护的方向。</p>
+<p class="authors">Poulomi Ghosh, Sudip Ghosh, Hafizur Rahaman</p></article>
+<article class="item notable" id="d1070969">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070969" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05114" target="_blank" rel="noopener noreferrer nofollow">Typographic Response Jailbreak: A Safety Blind Spot in Image Editing Models</a>  </h3>
+<p class="note"><span class="label">说明</span>排版式响应越狱：图像编辑模型中的安全盲区</p><p class="summary"><span class="label">简介</span>这篇论文研究图像编辑模型的一种安全漏洞：模型可能理解有害请求、生成文字答案并直接渲染在输出图像中。作者提出了四格越狱方法（FPJ），通过关键词混淆、内容丰富化、并发任务条件设置和指定的文字回答区域进行攻击。实验显示该方法明显优于基础攻击，并指出现有输入过滤、提示防御和图像级审查效果有限，而直接评估图像中文字答案语义的防御能显著降低攻击成功率。</p>
+<p class="why"><span class="label label-why">看点</span>提出图像编辑模型中以排版文字输出有害答案的新型越狱威胁并给出攻击框架，在四个模型、三个数据集上实验并做消融，对安全防护有现实影响。</p><p class="authors">Wenzhuo Xu, Zonghao Ying, Deyue Zhang 等</p></article>
+<article class="item" id="d1127909">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1127909" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.06374" target="_blank" rel="noopener noreferrer nofollow">Keep This Secret: How Confidentiality Instructions Reshape In-Context Secret Leakage</a>  </h3>
+<p class="note"><span class="label">说明</span>《Keep This Secret》：保密指令如何改变上下文中的秘密泄露</p><p class="summary"><span class="label">简介</span>该论文研究语言模型助手在上下文中保存的秘密（如凭证、记忆、系统提示）如何通过无关回复泄露。作者用白盒信息度量和只能查询、只得文本输出的黑盒攻击进行测试，发现标准保密指令在七个开源模型中有的减少泄露、有的增加泄露，效果因模型而异。论文结论是保密指令并不可靠，没有任何单一措辞对所有模型都最安全。</p>
+<p class="authors">Md. Rafiur Rahman, Md. Ashiq Ul Islam Sajid, Rhythm Mondal</p></article>
+<article class="item notable" id="d1070945">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.LG · cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070945" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05070" target="_blank" rel="noopener noreferrer nofollow">System Prompt Extraction against Vision-Language Models</a>  </h3>
+<p class="note"><span class="label">说明</span>针对视觉-语言模型的系统提示词提取攻击</p><p class="summary"><span class="label">简介</span>论文提出首个完全通过图像模态对视觉-语言大模型（VLLM）进行系统提示词提取的攻击方法 DISPEL。该方法用强化学习微调扩散模型（LoRA），把对抗信号编码在图像语义中，使生成的图像能诱使模型泄露隐藏的系统提示词。论文称，在多个模型和数据集上，DISPEL 的精确匹配指标明显优于现有基于文本的基线方法。</p>
+<p class="why"><span class="label label-why">看点</span>首次提出完全通过图像模态提取视觉语言模型系统提示的攻击，用强化学习微调扩散模型生成对抗图像，摘要报告在多个模型与数据集上优于文本基线。</p><p class="authors">Khanh Nguyen, Raouf Kerkouche, Mario Fritz 等</p></article>
+<article class="item" id="d1070929">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070929" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05034" target="_blank" rel="noopener noreferrer nofollow">Enacting Authenticated-OCI in WPA2, can you KRACK?</a>  </h3>
+<p class="note"><span class="label">说明</span>在WPA2中实施带认证的操作信道信息以防御KRACK攻击</p><p class="summary"><span class="label">简介</span>论文针对WPA2中的密钥重装攻击（KRACK，CVE-2017-13077）提出解决方案，在四次握手中加入经过认证的操作信道信息（A-OCI），包括签名、信道频率和信道号，共23字节。作者在hostapd和wpa_supplicant v2.9中实现该方案，并用Tamarin形式化验证和Greyhound模糊测试进行验证。结果显示该方案满足信道、随机数和认证的完整性，且无需在旧设备上采用WPA3。</p>
+<p class="authors">Anand Agrawal, Ashlin Chirakkal, Urbi Chatterjee 等</p></article>
+<article class="item" id="d1070926">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070926" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.05028" target="_blank" rel="noopener noreferrer nofollow">Bit Accuracy is not Enough: Revisiting User Capacity of Multi-bit Watermarks</a>  </h3>
+<p class="note"><span class="label">说明</span>比特准确率不够：重新审视多比特水印的用户容量</p><p class="summary"><span class="label">简介</span>论文指出，随着生成式AI普及，多比特水印可用于数据集、模型和内容的身份溯源，但现有评估多只看比特级指标（如比特准确率），无法说明一套水印能可靠区分多少个身份。作者提出“身份容量”（IC）指标，并用基于搜索的方法，在目标传输条件下估计可靠支持的最大身份数，同时提出基于指标的初始化策略，使估计效率较枚举法提升100倍以上。研究用该指标重新评估了八种代表性音频与图像水印方法，结果显示平均比特准确率无法可靠反映多比特水印的实际容量。</p>
+<p class="authors">Xiao Ren, Zhikun Zhang, Linkang Du 等</p></article>
+<article class="item notable" id="d1127908">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1127908" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.06371" target="_blank" rel="noopener noreferrer nofollow">Cryptography for Secure Cooperation among AI Agents</a>  </h3>
+<p class="note"><span class="label">说明</span>AI智能体之间安全协作的密码学方法</p><p class="summary"><span class="label">简介</span>本文提出一种让AI智能体之间安全通信的方法，通过一个可检查的简单非AI程序转发所有消息，并用零知识证明证明回复遵循登记的计算，同时借助全同态加密让各方在加密数据上运行模型。作者据此将无共谋安全多方计算的定义改写为多智能体协议的安全定义。</p>
+<p class="why"><span class="label label-why">看点</span>将ZK-SNARG、全同态加密与连接器结合，给多智能体通信提供无串谋的安全协议并改编安全定义，构造新颖；摘要未报告实验，主要依靠理论构造。</p><p class="authors">Elette Boyle (NTT Research), Adam Tauman Kalai (RESI), Yael Tauman Kalai (MIT 等</p></article>
+<article class="item" id="d1070864">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070864" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04900" target="_blank" rel="noopener noreferrer nofollow">CROSS-TRACE: Adversarially Robust Security Risk Certification for Critical Infrastructure via Decomposable Verification Frontiers</a>  </h3>
+<p class="note"><span class="label">说明</span>CROSS-TRACE：不确定证据下异构安全告警的成本敏感关联审计</p><p class="summary"><span class="label">简介</span>论文研究两个安全监测器的告警可能无法确认是否指向同一事件时，检查这些关联所需的成本。作者基于HAI工业数据与CIC-IDS2017网络数据构造配对，在第二个监测器告警总数不确定且部分关联回复可能有误的情况下，给出有限总体的精确边界。实验中，400个构造的良性配对使合并误报率落在5.25%至10.25%之间；主动排序在多数情况下比随机检查减少核查工作量，但最便宜优先规则在某些场景下同样好或更好。</p>
+<p class="authors">Halil Dursunoglu, Kaan Sulkalar</p></article>
+<article class="item" id="d1070557">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.AI · cs.CL · cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070557" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04853" target="_blank" rel="noopener noreferrer nofollow">Beyond Artifact Fidelity: Measuring Epistemic Drift in LLM-Assisted Digital Forensics</a>  </h3>
+<p class="note"><span class="label">说明</span>超越证据还原：衡量大模型辅助数字取证中的认知漂移</p><p class="summary"><span class="label">简介</span>本文研究大语言模型在数字取证中可能把结论推得超出证据支持范围的现象，称为“认知漂移”。作者提出三层评估框架，并用 Gemini 3.6 Flash 在三个取证场景、四种提示条件下进行受控实验，共审核 1,256 条论断。结果显示模型能完整复现目标痕迹，但仍出现 26 条无依据论断和 21 次漂移事件，明确的认知状态标签并不能消除过度推论。</p>
+<p class="authors">Damodar Dhital, Himal Aryal, Abishek Pokhrel 等</p></article>
+<article class="item notable" id="d1070553">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070553" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04847" target="_blank" rel="noopener noreferrer nofollow">Prompt Injection as a Systemic Vulnerability in LLM-Based Tools: Threat Models, Empirical Analysis, and Mitigation Strategies</a>  </h3>
+<p class="note"><span class="label">说明</span>基于大语言模型工具的提示注入：系统性漏洞、威胁模型与缓解策略</p><p class="summary"><span class="label">简介</span>本文将提示注入视为一种系统层面的漏洞，源于大语言模型上下文中可信指令与不可信数据的混淆。作者构建了涵盖用户输入、检索管线、工具输出和持久记忆的威胁模型，并在三种系统架构和三个主流模型上进行了共2100次受控实验。结果显示，记忆投毒在自主配置中的攻击成功率达94%，而工具权限控制、记忆写入过滤和来源追踪等架构措施可将其降至11%。</p>
+<p class="why"><span class="label label-why">看点</span>将提示注入形式化为可信指令与不可信数据混淆导致的控制边界违规，并通过2100次试验与六种缓解策略消融，显示架构控制优于提示层防御。</p><p class="authors">Mukesh Mani Tripathi, Damodar Dhital, Himal Aryal</p></article>
+<article class="item" id="d1128944">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1128944" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3181" target="_blank" rel="noopener noreferrer nofollow">Circuit-Based Structure-Aware Private Set Intersection</a>  </h3>
+<p class="note"><span class="label">说明</span>基于电路的结构感知隐私集合求交</p><p class="summary"><span class="label">简介</span>结构感知隐私集合求交（SA-PSI）让一方持有球体或圆等结构、另一方持有点，双方在不泄露各自数据的前提下共同判断点是否落在结构之内。本文提出一种基于电路的新协议，在通信和运行时间上相比现有方案分别约优化4倍和6倍。此外，该协议还通过重新设计流程、采用线性复杂度的安全比较电路和网格映射技术，减少了子程序数量，并改进了安全比较的基础构件，64位比较仅需484比特的通信开销。</p>
+<p class="authors">Xin Kang</p></article>
+<article class="item notable" id="d1070543">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="5/5">★★★★★</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.AI · cs.SE</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070543" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04826" target="_blank" rel="noopener noreferrer nofollow">OverReach: Permitted MCP Tool Calls That Reach Beyond the Grant</a>  </h3>
+<p class="note"><span class="label">说明</span>OverReach：获准的MCP工具调用如何越出授权范围</p><p class="summary"><span class="label">简介</span>论文研究AI智能体通过MCP服务器访问问题跟踪等多用户系统时，网关仅按工具名称和参数检查调用的问题。作者提出OverReach方法，衡量一次获准调用实际返回或修改了哪些关联对象，并在四个后端上进行测试。结果显示，部分策略允许了越权访问，例如在Gitea上读取了其他用户的私有问题。</p>
+<p class="why"><span class="label label-why">看点</span>提出“许可但越界”的MCP工具调用概念并给出测量方法，在ToolHive和agentgateway上对四个后端进行实验，揭示网关策略的盲区，影响AI代理安全部署。</p><p class="authors">Nguyen Tran Thanh Lam</p></article>
+<article class="item" id="d1070514">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.LG · cs.CR · quant-ph</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070514" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04756" target="_blank" rel="noopener noreferrer nofollow">Shots Are Not Enough: Mask Coverage and Shot Precision in Adversarial Evaluation of Stochastic Quantum Neural Networks</a>  </h3>
+<p class="note"><span class="label">说明</span>样本数不够：随机量子神经网络对抗评估中的掩码覆盖与测量精度</p><p class="summary"><span class="label">简介</span>该论文研究随机量子神经网络在对抗评估中，有限线路测量精度与随机门掩码覆盖范围之间的相互作用。作者在两个数据集、两种网络结构和三种测量预算下进行了固定种子的理想线路评估。研究表明，掩码覆盖、测量精度、梯度估计方式与物理执行成本是随机量子神经网络鲁棒性评估中相互独立的几个维度。</p>
+<p class="authors">Pablo Rivas</p></article>
+<article class="item notable" id="d1128946">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Cryptographic protocols</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1128946" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3180" target="_blank" rel="noopener noreferrer nofollow">Multiparty Distributed Point Functions with o(√N) Keys from Black-Box Groups</a>  </h3>
+<p class="note"><span class="label">说明</span>基于黑盒群的多方分布式点函数：密钥小于 √N</p><p class="summary"><span class="label">简介</span>本文研究分布式点函数（DPF），即把一个点函数在 P 个参与方之间拆分，任意 P-1 方都无法获知其内容。作者在把群只当作黑盒使用的模型下，给出了密钥短于 √N 的首个满门限 DPF 方案。论文同时证明，在完美隐私要求下，即使采用随机化的种子分配，最坏情况下每行也需要 P! 个种子。</p>
+<p class="why"><span class="label label-why">看点</span>在黑盒群模型下首次给出低于√N密钥的全阈值分布式点函数，并证明随机化分配种子的下界。</p><p class="authors">Guy Zyskind</p></article>
+<article class="item" id="d1070508">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070508" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04733" target="_blank" rel="noopener noreferrer nofollow">PriVELA: Privacy-Preserving Vehicular Location Analytics with Secure Multi-Party Computation</a>  </h3>
+<p class="note"><span class="label">说明</span>PriVELA：基于安全多方计算的车辆位置隐私保护分析框架</p><p class="summary"><span class="label">简介</span>本文提出PriVELA框架，用于评估在保护隐私前提下处理车辆轨迹与位置数据的方法。研究比较了五类位置查询在三种轨迹表示方式下的安全多方计算表现。结果显示，表示方式的选择会改变决定计算与通信开销的主要安全原语。作者据此总结了选择表示方式、函数和MPC协议的设计指南。</p>
+<p class="authors">Nergiz Yuca, Nikolay Matyunin, Stefan Katzenbeisser</p></article>
+<article class="item" id="d1070491">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070491" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04690" target="_blank" rel="noopener noreferrer nofollow">FlowNet: A Verifiable, Population-Scale Liquid-Democracy Tally over an O(n) Byzantine-Fault-Tolerant Core</a>  </h3>
+<p class="note"><span class="label">说明</span>FlowNet：基于 O(n) 拜占庭容错核心、可验证的大规模流动民主计票协议</p><p class="summary"><span class="label">简介</span>该论文提出 FlowNet，一种许可型拜占庭容错（BFT）协议，用于对传递式委托投票进行可验证的计票。协议的法定人数只计算验证者人数、不读取委托权重，以避免权重左右共识。论文报告，在模拟中通信量接近 O(n)，并用 Nova 折叠证明系统完成了一百万选民计票的证明，验证约需 1 秒。</p>
+<p class="authors">Christopher J. Jackett</p></article>
+<article class="item notable" id="d1127907">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1127907" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.06370" target="_blank" rel="noopener noreferrer nofollow">WiREBench: Evaluating AI Agents&#39; Capabilities in Reverse-Engineering Black-Box Applications in the Real World</a>  </h3>
+<p class="note"><span class="label">说明</span>WiREBench：评估 AI 智能体在真实世界中对黑盒应用进行逆向工程的能力</p><p class="summary"><span class="label">简介</span>该论文提出 WiREBench，一个基于热门真实移动应用构建的动态基准，用于衡量 AI 智能体从发现到利用漏洞的端到端能力。基准包含 22 种协议和 61 个子任务，要求智能体通过黑盒逆向工程，识别并利用二进制文件专有网络加密中的历史漏洞。论文还在 628 个热门应用使用的 228 种协议上运行该基准，确认了其中 63 个协议漏洞。</p>
+<p class="why"><span class="label label-why">看点</span>新意在于构建基于真实移动应用的活体基准，衡量智能体黑盒逆向与漏洞发现能力；摘要报告在22个协议、61个子任务上评测，并在628个应用的228个协议上确认63个漏洞。</p><p class="authors">Alexandra Maxwell, Robin Rheem, Mona Wang 等</p></article>
+<article class="item" id="d1070473">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070473" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04649" target="_blank" rel="noopener noreferrer nofollow">Separating Injection Presence from Executor Compromise in Residual-Stream Probes of Multi-Agent LLM Pipelines</a>  </h3>
+<p class="note"><span class="label">说明</span>区分多智能体大语言模型流水线中注入的存在与执行者被攻陷：残差流探针研究</p><p class="summary"><span class="label">简介</span>本文研究间接提示注入在多智能体大语言模型流水线中的三个阶段：存在、传播与执行。作者以Qwen3-32B在规划者、工作者、执行者组成的流水线中进行因子分析，发现检测到注入的残差流探针并不能可靠预测其是否会被执行，设计因素对执行的预测效果更好。跨三个模型的压力测试显示，委派深度增加和移除权限线索都会降低执行率。</p>
+<p class="authors">Mariame Diabate, Oudoum Ali Houmed, Eyiara Oladipo 等</p></article>
+<article class="item notable" id="d1070470">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070470" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04641" target="_blank" rel="noopener noreferrer nofollow">GenWebSec: Adaptive Web Application Firewall Hardening with Co-Evolving LLM Attack and Defense Agents</a>  </h3>
+<p class="note"><span class="label">说明</span>GenWebSec：基于大语言模型攻防智能体协同演化的自适应Web应用防火墙加固框架</p><p class="summary"><span class="label">简介</span>论文提出GenWebSec框架，让大语言模型攻击智能体与防御智能体在闭环中对抗：生成的攻击载荷经实际应用和WAF回放验证，防御方据此合成规则并设定误报上限。在六个SQL注入与跨站脚本目标上，78.0%至99.6%的有效载荷可绕过ModSecurity与OWASP CRS 4.29.0，分组合成的规则将每页规则数降至1至3条，并拦截99.6%至100%的绕过请求。冻结规则还可迁移至其他攻击模型及bWAPP、OWASP Juice Shop等未见应用。</p>
+<p class="why"><span class="label label-why">看点</span>新意在于将LLM攻击与防御智能体放入闭环共同进化的WAF加固框架；在六个SQLi/XSS目标及ModSecurity+CRS上做了执行验证和多轮对抗实验，并考察规则迁移。</p><p class="authors">Vahid Babaey, Arun Ravindran</p></article>
+<article class="item notable" id="d1070467">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.DC · cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070467" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04637" target="_blank" rel="noopener noreferrer nofollow">Private and Fast Distributed MIS</a>  </h3>
+<p class="note"><span class="label">说明</span>私密且快速的分布式最大独立集算法</p><p class="summary"><span class="label">简介</span>本文研究能保护隐私的分布式网络算法，聚焦于最大独立集（MIS）问题。作者指出，包括Luby经典算法在内的已知分布式MIS算法都会让节点获得超出自身初始信息和最终结果的知识。作者提出“局部隐私”概念，并给出一种局部私密的分布式MIS算法，使每个节点只知道自己的MIS状态，代价是运行时间略有增加，在LOCAL模型中运行时间为多对数轮次。</p>
+<p class="why"><span class="label label-why">看点</span>提出分布式网络中的局部隐私概念，并给出在LOCAL模型中多项式对数轮的局部隐私MIS算法，新意明确。</p><p class="authors">Fabien Dufoulon, Juan Garay, Connor Neibert 等</p></article>
+<article class="item notable" id="d1070447">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070447" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04580" target="_blank" rel="noopener noreferrer nofollow">Re-Grading Prompt-Injection Benchmarks by Replay: Check Defects, Grader Choice, and the Decisions Built on Them</a>  </h3>
+<p class="note"><span class="label">说明</span>通过回放重新评定提示注入基准：检查缺陷、评分器选择及基于其上的决策</p><p class="summary"><span class="label">简介</span>该论文研究AI智能体安全基准中的评分器是否可靠。作者将两个不同团队编写的提示注入基准的已发布运行记录在各自模拟器中重放，并依据对攻击者目标的独立规范审核其判定。结果显示，多数基于状态的判定经得起检验，但部分原生检查测试的内容不足以覆盖目标；在基于状态和轨迹的评分器下，预先声明的决策变化均不稳固。</p>
+<p class="why"><span class="label label-why">看点</span>新意在于把提示注入基准的评分结果放回独立的攻击目标规范中重放复核，并检验评分标准变化是否改变防御决策；摘要报告在两个基准的已发布回放数据上进行审计，结论是基于状态的判定大多成立，而多数所谓决策改变并不稳健。</p><p class="authors">Jie Pan, Weicheng Wang</p></article>
+<article class="item notable" id="d1128948">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Foundations</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1128948" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3179" target="_blank" rel="noopener noreferrer nofollow">Nearly Optimal Information-Theoretic PIR with Client Preprocessing</a>  </h3>
+<p class="note"><span class="label">说明</span>接近最优、具有客户端预处理的信息论私有信息检索</p><p class="summary"><span class="label">简介</span>本文提出一种接近最优的单服务器私有信息检索方案，客户端预处理阶段获得数据库的小型私有提示，服务器只存储原始数据库，且具有完美的信息论隐私性。对于 n 比特数据库，客户端存储、计算和每次检索的通信量均为 n^{1/2+o(1)}，在线通信仅为 n^{o(1)}。该方案基于匹配向量（matching vectors），并给出一种基于多数（majorities）的替代构造。</p>
+<p class="why"><span class="label label-why">看点</span>提出信息论安全的单服务器PIR客户端预处理方案，通信与存储近似最优n^{1/2+o(1)}，显著改进此前n^{2/3}的结果，并以匹配向量实现。</p><p class="authors">Jesko Dujmovic, Zhengnan Lai, Daniel Wichs</p></article>
+<article class="item" id="d1070442">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.DB</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1070442" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04567" target="_blank" rel="noopener noreferrer nofollow">SPRINT: Scalable Private Retrieval with Indexed Neighbor Trees</a>  </h3>
+<p class="note"><span class="label">说明</span>SPRINT：基于索引邻居树的可扩展私有检索</p><p class="summary"><span class="label">简介</span>该论文提出SPRINT，一种私有向量搜索框架，把搜索拆成若干固定大小的检索步骤：服务器通过私有信息检索（PIR）返回候选向量，客户端在本地打分并决定下一步探索的方向，从而避免向服务器暴露查询相关的搜索路径。实验表明，在真实数据集上，该方法比现有方法在准确性与效率的权衡上有明显改进，且批量处理查询时收益显著。</p>
+<p class="authors">Xuefeng Xu, Graham Cormode, Hakan Ferhatosmanoglu</p></article>
+<article class="item notable" id="d1064882">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.AI</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1064882" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04546" target="_blank" rel="noopener noreferrer nofollow">Hyenas: Scalable Repository-Wide Vulnerability Discovery with Coordinated Agents</a>  </h3>
+<p class="note"><span class="label">说明</span>Hyenas：基于协同智能体的可扩展仓库级漏洞发现系统</p><p class="summary"><span class="label">简介</span>本文提出Hyenas，一个基于大语言模型智能体的仓库级漏洞发现系统，包含准备、扫描、静态验证和动态证明四个阶段。系统为每个函数选择互补的审计器，并共享跨函数上下文，同时按优先级平衡审计代码与验证候选漏洞的资源。论文称其在Windows CI/CD流水线和包括Linux内核在内的开源项目中发现了此前未知的漏洞，已分配266个CVE编号，其中73.7%被评为严重或高危，并在CyberGym上取得91%的成功率。</p>
+<p class="why"><span class="label label-why">看点</span>新意在于将多安全视角审计器协同、共享跨函数上下文与Scan-Validate-Prove优先级调度结合；摘要报告发现266个CVE并在CyberGym上达到91%成功率。</p><p class="authors">HyungSeok Han, Dongkwan Kim, Eunsoo Kim 等</p></article>
+<article class="item" id="d1128950">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Applications</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1128950" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3178" target="_blank" rel="noopener noreferrer nofollow">Palette: Scalable and Accurate Private Vector Search</a>  </h3>
+<p class="note"><span class="label">说明</span>Palette：可扩展且精确的隐私向量检索</p><p class="summary"><span class="label">简介</span>Palette 是一种面向私有信息检索（PIR）的倒排文件索引，让客户端在不泄露查询内容的前提下，从服务器的向量集合中找到相似项。它把聚类分成颜色，使一次扫描即可取回大部分相关聚类，并用乘积量化压缩向量以降低服务器计算和通信开销。文中在 1 亿条 SIFT 向量上，两种设计均在约 0.6 秒的广域网延迟下达到 90% Recall@10，速度超过所有基线 5 倍以上，通信量减少 2.6 倍以上，客户端状态远小于基线。</p>
+<p class="authors">Abdulrahman Diaa, Rasoul Akhavan Mahdavi, Sarvar Patel 等</p></article>
+<article class="item" id="d1048698">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.AI · cs.CL</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1048698" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04309" target="_blank" rel="noopener noreferrer nofollow">Multi Surface Attack: An Agent Is Only as Safe as Its Weakest Surface</a>  </h3>
+<p class="note"><span class="label">说明</span>多表面攻击：智能体的安全性取决于其最薄弱的攻击面</p><p class="summary"><span class="label">简介</span>该论文研究大语言模型智能体的多种攻击面（如用户消息、系统提示、工具输出、环境状态等）对攻击成功率的影响。作者在五个大模型和四个现有基准上评估了九种常见攻击面，发现通过更脆弱的攻击面投递相同恶意提示，攻击成功率最多可提高100%。论文还提出了多表面攻击方法，并发布了由四个现有基准改编而来的多表面攻击基准。</p>
+<p class="authors">Md Touhidul Islam, Khan Thamid Hasan, Md Shah Imran Shovon 等</p></article>
+<article class="item" id="d1128951">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Attacks and cryptanalysis</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1128951" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3177" target="_blank" rel="noopener noreferrer nofollow">A New Algebraic Attack on a Family of RSA-type Systems</a>  </h3>
+<p class="note"><span class="label">说明</span>针对一类 RSA 类密码体制的新代数攻击</p><p class="summary"><span class="label">简介</span>本文提出一种高效方法，用于求解形如 t1·Sn(t2) ≡ t3 (mod e) 的多项式同余方程，其中未知数均较小。方法结合格基约化与改进的 Coppersmith 方法。作为应用，文章说明该方法可用于分析 RSA 及满足 e·x − k(p^n−1)(q^n−1) = y 的一类 RSA 类体制，在 x、y、k 适当小时，可在多项式时间内由接近某一素因子的值恢复 RSA 素数。文中还给出数值例子。</p>
+<p class="authors">Mohammed Rahmani, Abderrahmane Nitaj, Mhammed Ziane</p></article>
+<article class="item notable" id="d1128952">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Foundations</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1128952" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3176" target="_blank" rel="noopener noreferrer nofollow">Succinct Interactive Commitments and Arguments for NP from Exponentially Hard Regular One-Way Functions</a>  </h3>
+<p class="note"><span class="label">说明</span>基于指数困难正则单向函数的简洁交互承诺与NP简洁交互论证</p><p class="summary"><span class="label">简介</span>本文利用指数困难的正则单向函数构造了面向NP的简洁公开币交互论证（interactive arguments）。对于输入x上T步的非确定性多带图灵机计算，论证的通信量和轮数为Õ(T^θ)，验证者运行时间为Õ(|x|+T^θ)，其中θ&lt;1为某个常数。作者提出了新的交互式向量承诺，用以替代Kilian协议中的Merkle树，并通过递归承诺协议自身消息来实现进一步压缩。</p>
+<p class="why"><span class="label label-why">看点</span>用指数难解的正则单向函数构造NP的简洁公共币交互论证，以交互承诺替代Merkle树，新意突出，证明属理论性质。</p><p class="authors">Jesko Dujmovic, Daniel Wichs</p></article>
+<article class="item" id="d1128953">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Cryptographic protocols</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1128953" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3175" target="_blank" rel="noopener noreferrer nofollow">Accountable Threshold Signatures with Proactive Refresh featuring Constant Size Public Keys</a>  </h3>
+<p class="note"><span class="label">说明</span>具有恒定大小公钥与主动刷新的可追责门限签名</p><p class="summary"><span class="label">简介</span>本文提出两种门限签名方案，分别基于 BLS 签名和 Schnorr 签名。方案支持可追踪性（能识别生成签名的签名者群体）、主动刷新（不改变公钥和门限即可更新私钥份额）以及恒定大小的公钥。作者利用 Shamir 秘密共享分发签名密钥，并修改签名等算法，在保持可追踪性的同时使公钥保持紧凑。</p>
+<p class="authors">MARIA LESLIE, Ratna Dutta</p></article>
+<article class="item" id="d1064865">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.LG · cs.AI · cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1064865" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04458" target="_blank" rel="noopener noreferrer nofollow">Causally aware reinforcement learning agents for autonomous cyber defence</a>  </h3>
+<p class="note"><span class="label">说明</span>具备因果感知能力的强化学习智能体用于自主网络防御</p><p class="summary"><span class="label">简介</span>本文提出将因果奖励模型与改进的近端策略优化（PPO）智能体结合，在Meta的MBRL-Lib框架中训练网络防御智能体，并在Dstl YAWNING-TITAN环境的多种网络场景中进行测试。作者设计了两类奖励函数，其中高价值目标（HVT）奖励函数旨在避免干扰HVT节点。实验显示，在各场景中，该因果感知智能体在防御方获胜次数、回合长度、健康节点和隔离节点等指标上优于因果无关的先进基线方法。</p>
+<p class="authors">Tom Purves, Konstantinos G. Kyriakopoulos, Si\^an Jenkins 等</p></article>
+<article class="item" id="d1048642">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV · cs.CR · cs.LG</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1048642" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04135" target="_blank" rel="noopener noreferrer nofollow">Behavioral Hijacking of World Models</a>  </h3>
+<p class="note"><span class="label">说明</span>世界模型的行为劫持：通过微小扰动诱导指定行为的攻击研究</p><p class="summary"><span class="label">简介</span>该论文研究视频生成式世界模型的安全漏洞：攻击者仅对初始观测加入难以察觉的扰动，即可在模型权重和原始指令或动作序列不变的情况下，诱导模型生成攻击者指定的行为。作者提出两阶段攻击框架SPiCA，并构建了包含78组源行为与目标行为配对的基准BHBench。实验显示该方法在ViDAR和ForgeWM上分别达到76.9%和89.7%的定向成功率，表明初始观测是世界模型需要保护的安全关键接口。</p>
+<p class="authors">Shaoyang Zhang, Haoran Dai, Zhixin Liu 等</p></article>
+<article class="item" id="d1048610">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1048610" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04026" target="_blank" rel="noopener noreferrer nofollow">Partial Parameter Recovery from Gemma-Style Architectures via Black-Box Queries: Identifiability and Limits</a>  </h3>
+<p class="note"><span class="label">说明</span>通过黑盒查询对Gemma类架构进行部分参数恢复：可辨识性与局限</p><p class="summary"><span class="label">简介</span>本文研究在仅能通过推理API获取离散词元输出的情况下，能否对Gemma类模型进行部分参数恢复。作者在九个缩小规模的原型模型上进行研究，并在预训练的gemma-3-270m检查点上验证了词表输出头的恢复。结果显示，绑定的输出层会泄露词表头的子空间，且恢复效果取决于读出变换和查询接口。此外，部分单层通道和循环衰减谱也可被恢复，而混合专家超平面则无法通过离散探测恢复。</p>
+<p class="authors">Ruijie Ma, Yi Chen, Hongbo Yu 等</p></article>
+<article class="item notable" id="d1048608">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-03">2026年12月3日</time>
+<a class="permalink" href="../../../zh/go.html#d1048608" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.04023" target="_blank" rel="noopener noreferrer nofollow">Computational Bernoulli Smoothing and Worst-Case Errors in LPN Reductions</a>  </h3>
+<p class="note"><span class="label">说明</span>计算型伯努利平滑与LPN归约中的最坏情况误差</p><p class="summary"><span class="label">简介</span>本文讨论后量子密码中的学习带噪奇偶校验（LPN）问题，改进了Aggarwal等人（TCC 2026）在低噪声情形下的最坏情况归约。作者提出新的分析技术，去除了原结果对解码端伯努利误差和对偶端定权噪声的限制。核心工具是针对有限群的计算型伯努利扰动界：若以概率β&lt;1/2乘以固定元素后的分布为ε-伪随机，则原分布为ε/(1-2β)-伪随机，且该界是紧的。</p>
+<p class="why"><span class="label label-why">看点</span>提出有限群上的计算性伯努利扰动界，把已有结果推广到伯努利噪声，并给出紧界，可用于LPN归约。</p><p class="authors">Nathan Geier, Prashant Nalini Vasudevan</p></article>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <section class="risk-notice" aria-labelledby="risk-title">
+      <h2 id="risk-title">风险提示与免责声明</h2>
+      <ol>
+<li>本站内容由程序从互联网上的公开来源（政府与监管机构网站、论文预印本平台、技术社区等）自动采集整理，本站不保证资料的完整性、准确性、及时性或持续可用；原始来源可能随时修改、撤回或删除。</li><li>每条的说明、简介、星级评价和看点均由人工智能自动生成，未经人工逐条审核，可能存在误译、遗漏、过时或错误；日期、比率、金额虽经程序与原文核对，仍可能有误。</li><li>一切以原文和发布机构的正式文本为准；译文和摘要仅供参考，不具有法律效力。</li><li>本站不构成任何法律、税务、会计、投资或其他专业意见，也不构成买卖任何资产（包括加密资产）的要约、招揽或推荐。作出任何决定前，请咨询具备资格的专业人士。</li><li>加密资产价格波动剧烈，可能损失全部本金；各国家和地区的监管要求不同且经常变化，相关活动在部分地区可能受限或违法。</li><li>星级只依据论文标题和摘要粗略判断，不代表对论文质量、结论正确性或作者的评价。</li><li>本站与所列政府机构、监管机构、论文作者及第三方网站均无关联；外部链接的内容由其运营者负责，相关著作权和商标权归原权利人所有。</li><li>本站按现状提供，内容可能随时更新、更正或删除而不另行通知。因使用或依赖本站信息造成的任何直接或间接损失，本站概不负责。</li>      </ol>
+    </section>
+    <p class="muted">Thank you to arXiv for use of its open access interoperability.</p>
+    <p class="muted">简介更新至 2026年12月13日 · <a href="../../../zh/sources.html">来源与覆盖</a></p>
+    <p class="muted contact">发现翻译、分类、日期或链接有误，或有其他建议，欢迎来信： <a href="mailto:contact@ditinglab.org">contact@ditinglab.org</a></p>
+  </div>
+</footer>
+</body>
+</html>

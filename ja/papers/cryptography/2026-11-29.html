@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暗号・セキュリティ · 2026年11月29日（日） · 諦聽 Diting Lab</title>
+<meta name="description" content="技術論文と世界の暗号資産規制をひと目で">
+<link rel="alternate" hreflang="zh-Hans" href="../../../zh/papers/cryptography/2026-11-29.html">
+<link rel="alternate" hreflang="ja" href="../../../ja/papers/cryptography/2026-11-29.html">
+<link rel="alternate" hreflang="en" href="../../../en/papers/cryptography/2026-11-29.html">
+<link rel="alternate" hreflang="x-default" href="../../../index.html">
+<link rel="alternate" type="application/atom+xml" title="暗号・セキュリティ · 2026年11月29日（日） · 諦聽 Diting Lab" href="../../../ja/papers/cryptography/feed.xml"><link rel="icon" href="../../../assets/brand/favicon-32.png?v=8f6b178017" type="image/png" sizes="32x32">
+<link rel="icon" href="../../../assets/favicon.svg?v=8f6b178017" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png?v=8f6b178017">
+<link rel="stylesheet" href="../../../assets/style.css?v=8f6b178017">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css?v=8f6b178017"><link rel="stylesheet" href="../../../assets/themes/nightcity.css?v=8f6b178017"><script src="../../../assets/site.js?v=8f6b178017" defer></script>
+</head>
+<body class="theme-nightcity">
+<header class="site-header">
+  <div class="wrap header-grid">
+    <a class="brand" href="../../../ja/index.html">
+      <img class="brand-logo" src="../../../assets/brand/logo.svg?v=8f6b178017" alt="諦聽 Diting Lab" width="149" height="40">
+    </a>
+    <nav class="main-nav">
+      <a href="../../../ja/index.html">ホーム</a>
+      <a href="../../../ja/papers/index.html" aria-current="page">論文</a>
+      <a href="../../../ja/laws/index.html">法令・規制</a>
+      <a href="../../../ja/about.html">このサイトについて</a>
+    </nav>
+    <nav class="lang-switch" aria-label="言語を選択">
+      <a href="../../../zh/papers/cryptography/2026-11-29.html" data-lang="zh" lang="zh-Hans">中文</a>
+      <a href="../../../ja/papers/cryptography/2026-11-29.html" data-lang="ja" lang="ja" aria-current="true">日本語</a>
+      <a href="../../../en/papers/cryptography/2026-11-29.html" data-lang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<p class="stale-note" hidden data-src="../../../assets/built.json">本サイトは 12 時間以上更新されていません（通常は 3 時間ごと）。以下の内容は最新でない可能性があります。</p><div class="page-head">
+  <h1 class="page-title">暗号・セキュリティ · 2026年11月29日（日）</h1>
+<p class="lede">arXiv のセキュリティ・暗号分野（cs.CR）と IACR 暗号学プレプリント。</p><a class="feed-link" href="../../../ja/papers/cryptography/feed.xml">RSS で購読</a></div>
+<div class="layout">
+  <aside class="side">
+    <nav class="chips">
+      <a href="../../../ja/papers/crypto/index.html"><span>暗号資産・ブロックチェーン</span> <span class="count">289</span></a>
+      <a href="../../../ja/papers/cryptography/index.html" aria-current="page"><span>暗号・セキュリティ</span> <span class="count">3874</span></a>
+      <a href="../../../ja/papers/quantum/index.html"><span>量子コンピューティング</span> <span class="count">5715</span></a>
+      <a href="../../../ja/papers/finance/index.html"><span>計量ファイナンス</span> <span class="count">505</span></a>
+      <a href="../../../ja/papers/ai/index.html"><span>AI アルゴリズム</span> <span class="count">37124</span></a>
+      <a href="../../../ja/papers/other/index.html"><span>その他の計算機科学</span> <span class="count">2230</span></a>
+      <a href="../../../ja/papers/community/index.html"><span>技術コミュニティの議論</span> <span class="count">197</span></a>
+    </nav>
+  </aside>
+  <div class="content">
+    <div class="filter-row">
+      <input class="filter" type="search" placeholder="下の項目を絞り込み…" aria-label="下の項目を絞り込み…">
+<label class="only-toggle"><input type="checkbox" data-only="notable"> 注目論文（★4 以上）のみ表示</label>    </div>
+    <p class="alias-hint muted" hidden data-text="次の表記も検索：{terms}"></p>
+    <p class="filter-count muted" hidden data-text="このページで {n} 件が該当"></p>
+    <p class="filter-empty muted" hidden>このページに条件に合う項目はありません（絞り込みはこのページ内のみ）。 <button type="button" class="filter-clear">絞り込みを解除</button></p>
+    <section class="day">
+<article class="item notable" id="d981355">
+<div class="pick-badge" title="星は AI がタイトルと要旨から付けた大まかな評価です。新規性・根拠の強さ・影響範囲を採点し、1〜5 の星に換算しています。換算の基準は 2026 年 10 月に約 2 万本の論文で調整して固定し、毎月見直しています（比率を割り当てる方式ではありません）。調整時点では約 2% が 5 つ星、12% が 4 つ星でした。サイトでは 4〜5 つ星の論文だけを「注目」として示し、注目点を一言添えています。印がないことは論文の質が低いことを意味しません。全文は読んでおらず、注目点は著者が要旨で述べている内容を伝えるだけで、証明や実験が厳密・十分かどうかは評価しておらず、本サイトは検証していません。星は論文を選ぶ際の目安であり、質の評価として確定したものではありません。「公開リソース」は要旨にコード・データ・ツールの公開が明記されていることを示し、リンクが有効かどうかは確認していません。"><span class="stars" aria-label="4/5">★★★★☆</span> 注目</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.DS</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d981355" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2611.39725" target="_blank" rel="noopener noreferrer nofollow">Continual Differential Privacy versus Retroactivity</a>  </h3>
+<p class="note"><span class="label">説明</span>継続的差分プライバシーと遡及性の分離</p><p class="summary"><span class="label">要約</span>本論文は、継続的観測下の差分プライバシーと、機械的忘却の一形式である「遡及性」との関係を扱う。遡及性とは、削除されたレコードが挿入されなかった場合と将来の出力の同時分布がほぼ同じであることを要求する性質である。時間範囲 T に対し、継続的差分プライバシー下では同時誤差 O(polylog(T)) で近似できる一方、継続的差分プライバシーと遡及性を同時に満たすアルゴリズムはすべて Ω(poly(T)) の誤差を必要とすることを示す。これは Kaplan ら（2026）の未解決問題を解決し、分析者モデルのプライバシーにも示唆を与える。</p>
+<p class="why"><span class="label label-why">注目点</span>継続的差分プライバシーと遡及性の間の分離を示し、多項式対数誤差と多項式誤差の下限を比較して、Kaplan等の未解決問題に答えたと報告。</p><p class="authors">Edith Cohen, Travis Dick, Haim Kaplan ほか</p></article>
+<article class="item" id="d981349">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.AR · cs.CR · cs.LG</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d981349" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2611.39711" target="_blank" rel="noopener noreferrer nofollow">Efficient Scheduling Exploration for Secure DNN Accelerators</a>  </h3>
+<p class="note"><span class="label">説明</span>安全なDNNアクセラレータ向け効率的なスケジューリング探索：セキュリティ処理の負荷を抑える調度フレームワーク</p><p class="summary"><span class="label">要約</span>本論文は、安全なDNNアクセラレータのための調度フレームワーク「Seculor」を提案しています。融合を考慮したチャンク分割により、タイルの重なりによって生じる冗長なセキュリティ計算とデータアクセスを削減し、二段階の階層的認証によってオフチップの認証メタデータへのアクセスを抑えます。著者らは、大きなハードウェア変更なしに既存のアーキテクチャに統合できるとし、代表的なワークロードと構成において、既存の安全なDNN実行手法と比べて平均50.2%の性能向上と、セキュリティメタデータのメモリトラフィック91.2%の削減を報告しています。</p>
+<p class="authors">Wei Xuan, Rongliang Fu, Zihao Xuan ほか</p></article>
+<article class="item" id="d998489">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Public-key cryptography</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d998489" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3112" target="_blank" rel="noopener noreferrer nofollow">Fixed-Point Antrag Signatures and Their Application to Compact Identity-Based Signatures</a>  </h3>
+<p class="note"><span class="label">説明</span>固定小数点 Antrag 署名とコンパクトな ID ベース署名への応用</p><p class="summary"><span class="label">要約</span>本論文は、環状トラップドアを用いたコンパクトな NTRU 署名方式 Antrag の具体的な安全性境界と、完全な固定小数点実装を示します。実装は次数 512、768、1024 の鍵生成、鍵準備、通常署名およびメッセージ回復型署名を含みます。古典的ランダムオラクルモデルで偽造不可能性を証明し、二種類の署名器の性能と資源使用を比較しています。さらに、メッセージ回復を用いた証明書ベースの ID ベース署名方式の署名サイズも報告しています。</p>
+<p class="authors">Zhaohui Cheng, Bo Dan, Kaixin Xiong</p></article>
+<article class="item" id="d981339">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.IT · math.IT</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d981339" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2611.39688" target="_blank" rel="noopener noreferrer nofollow">Concrete Cryptanalysis of the Permuted Reed--Solomon Pseudorandom Code for LLM Watermarking</a>  </h3>
+<p class="note"><span class="label">説明</span>大規模言語モデルの透かし用に置換されたリード・ソロモン擬似乱数符号に対する具体的な暗号解析</p><p class="summary"><span class="label">要約</span>本論文は、大規模言語モデルの透かしに用いられる置換リード・ソロモン擬似乱数符号（PRSC）の安全性を検討しています。二つの応答が同じ位置で一致する記号数を数える、鍵を必要としない識別器を提案し、その一致数の厳密な分布と必要なサンプル数を導出しています。必要なサンプル数はメッセージ次元に対して超多項式的に増加し、既存の漸近的予想とは矛盾しないと述べています。GPT-2とLlama-2-7Bでの実験結果は、予測とおおむね一致しています。</p>
+<p class="authors">Shuiyin Liu, Amin Sakzad</p></article>
+<article class="item notable" id="d998490">
+<div class="pick-badge" title="星は AI がタイトルと要旨から付けた大まかな評価です。新規性・根拠の強さ・影響範囲を採点し、1〜5 の星に換算しています。換算の基準は 2026 年 10 月に約 2 万本の論文で調整して固定し、毎月見直しています（比率を割り当てる方式ではありません）。調整時点では約 2% が 5 つ星、12% が 4 つ星でした。サイトでは 4〜5 つ星の論文だけを「注目」として示し、注目点を一言添えています。印がないことは論文の質が低いことを意味しません。全文は読んでおらず、注目点は著者が要旨で述べている内容を伝えるだけで、証明や実験が厳密・十分かどうかは評価しておらず、本サイトは検証していません。星は論文を選ぶ際の目安であり、質の評価として確定したものではありません。「公開リソース」は要旨にコード・データ・ツールの公開が明記されていることを示し、リンクが有効かどうかは確認していません。"><span class="stars" aria-label="4/5">★★★★☆</span> 注目</div>  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Public-key cryptography</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d998490" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3111" target="_blank" rel="noopener noreferrer nofollow">Breaking the Fukuoka MQ Challenge Type III (n=39, m=78) Record on Commodity GPUs</a>  </h3>
+<p class="note"><span class="label">説明</span>一般的なGPUで福岡MQチャレンジ第III類（n=39, m=78）の記録を更新</p><p class="summary"><span class="label">要約</span>福岡MQチャレンジは、有限体上のランダムな二次方程式を実機がどれだけ速く解けるかを測る競技で、多変数後量子署名の安全性の前提にかかわります。本論文では、INT8テンソルコアを使う暗黙的Krylovサンプラー、ホストメモリでタイル分割するGPU多項式行列ソルバー、高速な根の抽出を組み合わせ、31個の推測候補のうち8個を約96時間で評価して、検証済みの78/78の根を得たと報告しています。解は公式ランキングによる確認待ちで、ソースコードと独立した検証プログラムも公開されています。</p>
+<p class="why"><span class="label label-why">注目点</span>新規性は暗黙的INT8テンソルコアKrylovサンプラーとホストメモリ分割ソルバーにあり、実GPU上でMQ記録の78/78解を検証したと報告している。</p><p class="authors">Raullen Chai, Xinxin Fan</p></article>
+<article class="item notable" id="d981307">
+<div class="pick-badge" title="星は AI がタイトルと要旨から付けた大まかな評価です。新規性・根拠の強さ・影響範囲を採点し、1〜5 の星に換算しています。換算の基準は 2026 年 10 月に約 2 万本の論文で調整して固定し、毎月見直しています（比率を割り当てる方式ではありません）。調整時点では約 2% が 5 つ星、12% が 4 つ星でした。サイトでは 4〜5 つ星の論文だけを「注目」として示し、注目点を一言添えています。印がないことは論文の質が低いことを意味しません。全文は読んでおらず、注目点は著者が要旨で述べている内容を伝えるだけで、証明や実験が厳密・十分かどうかは評価しておらず、本サイトは検証していません。星は論文を選ぶ際の目安であり、質の評価として確定したものではありません。「公開リソース」は要旨にコード・データ・ツールの公開が明記されていることを示し、リンクが有効かどうかは確認していません。"><span class="stars" aria-label="5/5">★★★★★</span> 注目</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.CV</span><time datetime="2026-11-29">2026年11月29日</time>
+<span class="tag tag-code" title="要旨にコード・データ・ツールの公開が記載されています（リンクは未確認）">公開リソース</span><a class="permalink" href="../../../ja/go.html#d981307" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2611.39624" target="_blank" rel="noopener noreferrer nofollow">Sparse Evidence, Decoupled Decisions: Task-Completion Attacks and Decision-Aligned Defenses for Video LLMs</a>  </h3>
+<p class="note"><span class="label">説明</span>わずかな証拠、切り離された判断：動画LLMへのタスク補完攻撃と判断整合型防御</p><p class="summary"><span class="label">要約</span>本論文は、テキストLLMの「内部安全性崩壊」の問題を動画領域へ移し、有害な問い合わせを良性なレコードのデータフィールドとして埋め込み、モデルにそのレコードの補完を求めるISC-G攻撃を提案している。モデル内部には有害性を判別する表現があるが、その表現を最初の生成トークンへ対応づける判断部分に欠陥があると分析している。著者らは少数のラベル付き例で学習する小型LoRAアダプタDTTを提案し、複数の試験で有害な応答を大幅に減らしつつ、良性の補完能力を保つことを示している。</p>
+<p class="why"><span class="label label-why">注目点</span>新規性は、動画LLMでは有害表現は保たれる一方で最初のトークンの決定が失敗することを示し、その決定だけを学習する軽量LoRA防御を提案した点にある。五つのモデルで対照実験を報告。</p><p class="authors">Chao Pan, Hongrui Wang, Jiaqi Zhu ほか</p></article>
+<article class="item notable" id="d981302">
+<div class="pick-badge" title="星は AI がタイトルと要旨から付けた大まかな評価です。新規性・根拠の強さ・影響範囲を採点し、1〜5 の星に換算しています。換算の基準は 2026 年 10 月に約 2 万本の論文で調整して固定し、毎月見直しています（比率を割り当てる方式ではありません）。調整時点では約 2% が 5 つ星、12% が 4 つ星でした。サイトでは 4〜5 つ星の論文だけを「注目」として示し、注目点を一言添えています。印がないことは論文の質が低いことを意味しません。全文は読んでおらず、注目点は著者が要旨で述べている内容を伝えるだけで、証明や実験が厳密・十分かどうかは評価しておらず、本サイトは検証していません。星は論文を選ぶ際の目安であり、質の評価として確定したものではありません。「公開リソース」は要旨にコード・データ・ツールの公開が明記されていることを示し、リンクが有効かどうかは確認していません。"><span class="stars" aria-label="4/5">★★★★☆</span> 注目</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d981302" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2611.39602" target="_blank" rel="noopener noreferrer nofollow">ZKCache: Cache Side-Channel Attacks on Zero-Knowledge Machine Learning Systems</a>  </h3>
+<p class="note"><span class="label">説明</span>ZKCache：ゼロ知識機械学習システムへのキャッシュサイドチャネル攻撃</p><p class="summary"><span class="label">要約</span>本論文は、ゼロ知識機械学習（ZKML）システムが証明生成中のキャッシュ競合を通じてモデルのアーキテクチャを漏らすことを示すZKCache攻撃を提案しています。攻撃者は特権なしに証明プロセスとCPUを共有するだけで、キャッシュ測定とネットワーク形状のモデルを組み合わせて演算子の種類、ハイパーパラメータ、計算グラフを復元します。EZKLとTeleSparse（いずれもHalo2ベース）でVGG16とResNet-18を評価し、形状の互換性がある層を開発者が指定した予算内でグループ化するコンパイラ防御も示しています。</p>
+<p class="why"><span class="label label-why">注目点</span>証明生成中のキャッシュ競合から ZKML モデルのアーキテクチャを復元する手法を示し、2 つのオープンソースシステムで検証したと報告。</p><p class="authors">Sen Deng, Zhibo Liu, Yuanyuan Yuan ほか</p></article>
+<article class="item" id="d981264">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d981264" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2611.39511" target="_blank" rel="noopener noreferrer nofollow">Securing Enterprise Email Against Quantum Threats: A Ten-Layer Hybrid Architecture and Its Operational Costs</a>  </h3>
+<p class="note"><span class="label">説明</span>量子脅威から企業メールを守る：10層のハイブリッド構成と運用コスト</p><p class="summary"><span class="label">要約</span>本論文は、公開鍵暗号を使うすべての層にNIST標準化のML-KEM-768およびML-DSA-65を追加し、古典アルゴリズムと併用するハイブリッド型耐量子メール構成を提案しています。Pythonで実装した試作機を136件の自動テストで検証し、古典方式の基準と比較しました。模擬量子攻撃者に対し、混合方式は三つの攻撃シナリオすべてに耐えた一方、古典方式はすべて失敗しました。主なコストは計算よりもメッセージとDNSレコードのサイズ増加です。</p>
+<p class="authors">Akshaya C, Prathiksha R, Vasanthi B ほか</p></article>
+<article class="item" id="d998494">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Attacks and cryptanalysis</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d998494" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3110" target="_blank" rel="noopener noreferrer nofollow">SPEAR: End-to-End Exact Extraction of Deep Convolutional Neural Networks Assisted by Distillation</a>  </h3>
+<p class="note"><span class="label">説明</span>SPEAR：蒸留を活用した深層畳み込みニューラルネットワークの端から端までの厳密な抽出</p><p class="summary"><span class="label">要約</span>本論文は、ブラックボックス観測からニューラルネットワークのパラメータを復元する暗号解析的手法SPEARを提案している。データを用いない蒸留と代理モデルに基づく臨界点探索により、層ごとのチャネル対応付けと臨界点の特定を改善し、スパースに活性化するチャネルにも対応する。実験では、6層CNNで既存手法より抽出クエリを29.68倍削減し、蒸留を含めても7.99倍の優位を示した。8層の畳み込みネットワークも2^26.31回の標的クエリで端から端まで復元できたと報告されている。</p>
+<p class="authors">Yijie Liu, Fengwei Wang, Hui Zhu ほか</p></article>
+<article class="item" id="d998495">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Cryptographic protocols</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d998495" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3109" target="_blank" rel="noopener noreferrer nofollow">Locality Bounds for Stabilizer Authentication with Key Recycling</a>  </h3>
+<p class="note"><span class="label">説明</span>鍵リサイクルを伴うスタビライザー認証における局所性の下界</p><p class="summary"><span class="label">要約</span>本論文は、局所性制約のもとで鍵リサイクル（受理後に元の符号選択鍵を返却する方式）を用いたスタビライザーベースの量子認証を研究している。各スタビライザー生成子が N 個の物理量子ビットのうち高々 w 個に作用する場合について、合成可能な識別誤差の下界を示し、固定符号レートに対して指数部分で緊密であることを証明している。また、多項式時間で構成できる方式や、同時暗号文認証に関するランク依存の界も述べられている。</p>
+<p class="authors">Xiang Wang, Ji Xiang</p></article>
+<article class="item" id="d998496">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Public-key cryptography</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d998496" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3108" target="_blank" rel="noopener noreferrer nofollow">qt-KLPT²: Shorter Isogeny Chains in Dimension Two from Qlapoti-type Norm Equations</a>  </h3>
+<p class="note"><span class="label">説明</span>qt-KLPT²：Qlapoti型ノルム方程式による次元2のより短い同種写像鎖</p><p class="summary"><span class="label">要約</span>本論文は、主偏極された超特異アーベル曲面間のℓべき次数の偏極同種写像を構成するqt-KLPT²アルゴリズムを提案します。著者らは、KLPT²の三つのステップをいずれもQlapotiに似たノルム方程式へ帰着させ、分解ステップと中間ステップを改良しています。その結果、出力される同種写像の被約次数は約p⁴（一方の曲面がE₀×E₀の場合は約p³）になり、同種写像の鎖は従来の三分の一以下に短縮されます。本アルゴリズムはSageMathで実装されています。</p>
+<p class="authors">Jonathan Komada Eriksen, Riccardo Invernizzi, Frederik Vercauteren</p></article>
+<article class="item notable" id="d981228">
+<div class="pick-badge" title="星は AI がタイトルと要旨から付けた大まかな評価です。新規性・根拠の強さ・影響範囲を採点し、1〜5 の星に換算しています。換算の基準は 2026 年 10 月に約 2 万本の論文で調整して固定し、毎月見直しています（比率を割り当てる方式ではありません）。調整時点では約 2% が 5 つ星、12% が 4 つ星でした。サイトでは 4〜5 つ星の論文だけを「注目」として示し、注目点を一言添えています。印がないことは論文の質が低いことを意味しません。全文は読んでおらず、注目点は著者が要旨で述べている内容を伝えるだけで、証明や実験が厳密・十分かどうかは評価しておらず、本サイトは検証していません。星は論文を選ぶ際の目安であり、質の評価として確定したものではありません。「公開リソース」は要旨にコード・データ・ツールの公開が明記されていることを示し、リンクが有効かどうかは確認していません。"><span class="stars" aria-label="4/5">★★★★☆</span> 注目</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.AI · cs.CR · cs.LG</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d981228" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2611.39420" target="_blank" rel="noopener noreferrer nofollow">Explicit authorization scope improves LLM-based permission checking in coding agents</a>  </h3>
+<p class="note"><span class="label">説明</span>コーディングエージェントにおけるLLMベースの権限チェックを、明示的な認可範囲で改善する研究</p><p class="summary"><span class="label">要約</span>論文は、コーディングエージェント（Claude Code、Codex、Qwen Code）が操作を自動承認する際の権限チェックを、DevOpsおよびプロンプトインジェクションのベンチマークで検証しています。元のユーザー要求のもとでは、3つの権限チェッカーが認可範囲外の操作の54%から93%を誤って承認しました。より強力なモデルや追加のコンテキストでも、見逃し率は一貫して下がりませんでした。認可ルールを明示的にユーザー要求に加えると、見逃し率が下がり、認可された操作の誤ブロック率も低下しました。</p>
+<p class="why"><span class="label label-why">注目点</span>新規性は認可範囲の明示化が自動承認の信頼性に重要だと示し、モデル能力・情報・規則の影響を分離した点にある。三つのコーディングエージェントと二種のベンチマークで評価し、実運用への示唆がある。</p><p class="authors">Shimeng Yang, Changjian Zhou, Chuan Qin ほか</p></article>
+<article class="item notable" id="d981227">
+<div class="pick-badge" title="星は AI がタイトルと要旨から付けた大まかな評価です。新規性・根拠の強さ・影響範囲を採点し、1〜5 の星に換算しています。換算の基準は 2026 年 10 月に約 2 万本の論文で調整して固定し、毎月見直しています（比率を割り当てる方式ではありません）。調整時点では約 2% が 5 つ星、12% が 4 つ星でした。サイトでは 4〜5 つ星の論文だけを「注目」として示し、注目点を一言添えています。印がないことは論文の質が低いことを意味しません。全文は読んでおらず、注目点は著者が要旨で述べている内容を伝えるだけで、証明や実験が厳密・十分かどうかは評価しておらず、本サイトは検証していません。星は論文を選ぶ際の目安であり、質の評価として確定したものではありません。「公開リソース」は要旨にコード・データ・ツールの公開が明記されていることを示し、リンクが有効かどうかは確認していません。"><span class="stars" aria-label="4/5">★★★★☆</span> 注目</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">math.AC · cs.CR · cs.SC</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d981227" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2611.39419" target="_blank" rel="noopener noreferrer nofollow">Specialization of Gröbner Bases and a Criterion for Moreno-Socías&#39; Conjecture</a>  </h3>
+<p class="note"><span class="label">説明</span>グレブナー基底の特殊化とモレノ・ソシアスの予想の判定基準（固定変数数・指定次数の齊次多項式列についての論文）</p><p class="summary"><span class="label">要約</span>本論文は、任意標数の無限体上の固定された多項式環において、指定された次数をもつ斉次多項式列を扱う。主結果は、ネーター局所整域上で、指定次数までの被約グレブナー基底に関する特殊化定理である。generic fiber と special fiber が指定次数までHilbert関数を共有し、special fiber の先頭単項式が条件を満たすとき、その次数までの被約グレブナー基底は特殊化の下で一致する。これにより、モレノ・ソシアスの予想は、generic Hilbert級数をもち初期イデアルが弱逆辞書式順序を満たす一つの特殊化を見つければ検証できる。</p>
+<p class="why"><span class="label label-why">注目点</span>単一の特殊化例によりMoreno-Socíasの予想を判定する基準と、Gröbner基の特殊化定理を提示しており、理論的な前進が大きい。</p><p class="authors">Momonari Kudo, Kazuhiro Yokoyama</p></article>
+<article class="item" id="d981222">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d981222" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2611.39406" target="_blank" rel="noopener noreferrer nofollow">OpenRansom: A Configurable Lifecycle-Aware Ransomware Emulator</a>  </h3>
+<p class="note"><span class="label">説明</span>OpenRansom：設定可能でライフサイクルを再現するランサムウェア・エミュレータ</p><p class="summary"><span class="label">要約</span>本論文は、侵入後のランサムウェアのライフサイクルの各段階を研究するための、設定可能なエミュレータOpenRansomを提案している。2017年から2024年までの18のファミリーに関する調査をもとに、偵察、任意の圧縮と情報持ち出し、防御回避の制御、暗号化という段階に分解している。研究者は対象範囲、暗号方式、ファイル更新の動作、遅延を変更でき、ネットワーク、システムコール、ハードウェアカウンタの観測データを収集できる。段階ラベル付きのデータセットとその収集コストも報告されており、監視対象の作業負荷の平均低下率は4.5%とされている。</p>
+<p class="authors">Prateek Sahu, Alexander Cathis, Jessica Tseng ほか</p></article>
+<article class="item" id="d981216">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.AI · cs.IR</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d981216" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2611.39386" target="_blank" rel="noopener noreferrer nofollow">The Revision Is the Evidence: Evolution-Aware Retrieval for Auditing 5G Security Standards</a>  </h3>
+<p class="note"><span class="label">説明</span>改訂履歴こそが証拠：5G セキュリティ標準の監査に向けた進化を考慮した検索</p><p class="summary"><span class="label">要約</span>本論文は3GPP仕様の版の進化に着目し、19万8千件を超える変更要求を整理した協議進化グラフ（Protocol Evolutionary Graph）を構築しています。提案手法SpecGuardは、問い合わせ日時に固定したスナップショット上で検索と走査を行い、各主張を変更要求または条項の版に紐付けて監査結果を作成します。39の構成と4つのバックボーンでの評価では、最強のベースラインと比べ構造的完全一致が0.672から0.752に向上し、根拠のない主張は9.4%から6.2%に減少しました。</p>
+<p class="authors">Guangyuan Dong, Zidong Yu, Guohao Qi ほか</p></article>
+<article class="item" id="d981202">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.LG · cs.AI · cs.CR</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d981202" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2611.39359" target="_blank" rel="noopener noreferrer nofollow">VoteAlign: SVM-Confirmed Mean Fusion for Low-False-Positive Adversarial Detection</a>  </h3>
+<p class="note"><span class="label">説明</span>VoteAlign：SVMで再確認する平均融合による低誤検知の敵対的検出</p><p class="summary"><span class="label">要約</span>本論文は、視覚・言語モデルを狙う敵対的画像を検出する手法VoteAlignを提案している。複数のCLIP層のヘッド スコアを平均し、正常画像上で閾値を設定する。固定された線形サポートベクターマシンが同じ符号化を用いて警報を再確認し、その閾値で高得点となった正常画像を除外できる。同一条件下で、VoteAlignは検出率で最強のベースラインを8.64%上回り、誤警報は4件から3件に減ったとしている。</p>
+<p class="authors">Jie Wan, Ziqi Yang</p></article>
+<article class="item notable" id="d981195">
+<div class="pick-badge" title="星は AI がタイトルと要旨から付けた大まかな評価です。新規性・根拠の強さ・影響範囲を採点し、1〜5 の星に換算しています。換算の基準は 2026 年 10 月に約 2 万本の論文で調整して固定し、毎月見直しています（比率を割り当てる方式ではありません）。調整時点では約 2% が 5 つ星、12% が 4 つ星でした。サイトでは 4〜5 つ星の論文だけを「注目」として示し、注目点を一言添えています。印がないことは論文の質が低いことを意味しません。全文は読んでおらず、注目点は著者が要旨で述べている内容を伝えるだけで、証明や実験が厳密・十分かどうかは評価しておらず、本サイトは検証していません。星は論文を選ぶ際の目安であり、質の評価として確定したものではありません。「公開リソース」は要旨にコード・データ・ツールの公開が明記されていることを示し、リンクが有効かどうかは確認していません。"><span class="stars" aria-label="4/5">★★★★☆</span> 注目</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d981195" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2611.39341" target="_blank" rel="noopener noreferrer nofollow">Cryptanalytic Extraction on a Single Full Transformer Block with Arbitrary Precision</a>  </h3>
+<p class="note"><span class="label">説明</span>任意精度での単一の完全なTransformerブロックに対する暗号解析的抽出攻撃</p><p class="summary"><span class="label">要約</span>本論文は、完全な単一のデュアル事前RMSNorm残差型Transformerブロックに対する初のエンドツーエンドの暗号解析的抽出攻撃を提案し、ブラックボックスの入出力クエリのみから隠れたパラメータを復元します。攻撃は四段階で構成され、バイアス付きReLUと無バイアスのSwiGLUフィードフォワード網の両方を扱い、FP64、FP32、FP16、BF16で評価されています。最大規模（d=256、8ヘッド、FFN幅1024、100万超のパラメータ）では、パラメータあたり約0.26〜0.47クエリで、各形式の丸め誤差の下限に達する相対誤差が得られたと報告されています。</p>
+<p class="why"><span class="label label-why">注目点</span>完全な双RMSNorm残差Transformerブロックに対する初のエンドツーエンドのパラメータ抽出攻撃を提示し、ReLUとSwiGLUの両FFNを統一的に扱う。摘要はFP64からBF16までの精度で、約百万パラメータ規模のブロックでの結果を報告している。</p><p class="authors">Jiaqi Zheng, Zirui Chen, Xiaoyang Dong</p></article>
+<article class="item notable" id="d981179">
+<div class="pick-badge" title="星は AI がタイトルと要旨から付けた大まかな評価です。新規性・根拠の強さ・影響範囲を採点し、1〜5 の星に換算しています。換算の基準は 2026 年 10 月に約 2 万本の論文で調整して固定し、毎月見直しています（比率を割り当てる方式ではありません）。調整時点では約 2% が 5 つ星、12% が 4 つ星でした。サイトでは 4〜5 つ星の論文だけを「注目」として示し、注目点を一言添えています。印がないことは論文の質が低いことを意味しません。全文は読んでおらず、注目点は著者が要旨で述べている内容を伝えるだけで、証明や実験が厳密・十分かどうかは評価しておらず、本サイトは検証していません。星は論文を選ぶ際の目安であり、質の評価として確定したものではありません。「公開リソース」は要旨にコード・データ・ツールの公開が明記されていることを示し、リンクが有効かどうかは確認していません。"><span class="stars" aria-label="4/5">★★★★☆</span> 注目</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.IT · math.IT</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d981179" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2611.39309" target="_blank" rel="noopener noreferrer nofollow">Fast-Encodable Locally Testable Codes for Collective Data Availability Sampling</a>  </h3>
+<p class="note"><span class="label">説明</span>集合的データ可用性サンプリングのための高速符号化可能な局所検査可能符号</p><p class="summary"><span class="label">要約</span>本論文は、集合的データ可用性サンプリング（DAS）の方式を提案します。各クライアントは少量のシンボルを抽出して整合性を検証し、観測結果を集めて復元を試みます。単一のマークル commitment を用い、局所パリティ方程式を検査と復元の両方に再利用するため、信頼できるセットアップは不要です。ランダムオラクルモデルで完全性、健全性、一貫性を証明し、符号の構成と符号化・復元の計算量も示しています。</p>
+<p class="why"><span class="label label-why">注目点</span>同一の局所パリティ方程式を検査と復元の両方に用い、信頼できるセットアップなしで単一のMerkleコミットメントを使う方式。作者は完全性、健全性、一貫性の証明と、クライアント数と通信量の境界を示す。</p><p class="authors">Zihao Zhang, Kexi Huang, Jiaheng Zhang ほか</p></article>
+<article class="item notable" id="d974908">
+<div class="pick-badge" title="星は AI がタイトルと要旨から付けた大まかな評価です。新規性・根拠の強さ・影響範囲を採点し、1〜5 の星に換算しています。換算の基準は 2026 年 10 月に約 2 万本の論文で調整して固定し、毎月見直しています（比率を割り当てる方式ではありません）。調整時点では約 2% が 5 つ星、12% が 4 つ星でした。サイトでは 4〜5 つ星の論文だけを「注目」として示し、注目点を一言添えています。印がないことは論文の質が低いことを意味しません。全文は読んでおらず、注目点は著者が要旨で述べている内容を伝えるだけで、証明や実験が厳密・十分かどうかは評価しておらず、本サイトは検証していません。星は論文を選ぶ際の目安であり、質の評価として確定したものではありません。「公開リソース」は要旨にコード・データ・ツールの公開が明記されていることを示し、リンクが有効かどうかは確認していません。"><span class="stars" aria-label="4/5">★★★★☆</span> 注目</div>  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Attacks and cryptanalysis</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d974908" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3107" target="_blank" rel="noopener noreferrer nofollow">Cryptanalytic Extraction of a Single Full Transformer Block under Finite Precision</a>  </h3>
+<p class="note"><span class="label">説明</span>任意精度での単一の完全なTransformerブロックに対する暗号解析的パラメータ抽出</p><p class="summary"><span class="label">要約</span>本論文は、二重のpre-RMSNorm層、残差接続、多頭Softmaxアテンション、バイアス付きReLUまたはSwiGLUのFFNから成る完全な単一Transformerブロックを対象に、黒箱の入出力クエリのみから隠れたパラメータを復元する、初のエンドツーエンドの暗号解析的抽出攻撃を提案している。精度に依存しない単一のパイプラインを用い、4段階でブロックを分解して抽出を行う。FP64、FP32、FP16、BF16で評価され、トークン次元d=256、H=8、FFN幅m=1024（100万パラメータ超）の規模で、パラメータあたり0.26〜0.47クエリで抽出でき、相対L2誤差は各形式のハードウェア丸め誤差の下限に達したと報告している。</p>
+<p class="why"><span class="label label-why">注目点</span>新規性は、双RMSNormと残差接続を持つTransformerブロック全体への初のエンドツーエンドの暗号解析的抽出にあり、ReLUとSwiGLUの両方を扱う。作者は、FP64からBF16、百万パラメータ規模で各精度の丸め誤差下限に達したと報告。</p><p class="authors">Jiaqi Zheng, Zirui Chen, Xiaoyang Dong</p></article>
+<article class="item" id="d981163">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.SE</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d981163" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2611.39270" target="_blank" rel="noopener noreferrer nofollow">SA-UML: Modeling Integrated Security Architectures in UML</a>  </h3>
+<p class="note"><span class="label">説明</span>SA-UML：UMLにおける統合セキュリティアーキテクチャのモデリング</p><p class="summary"><span class="label">要約</span>本論文は、セキュリティアーキテクチャ記述をアーキテクチャ全体の記述から分けて管理することによる重複や不整合の問題に対し、SA-UML（セキュリティアーキテクチャUMLプロファイル）を提案している。SA-UMLは、全体のアーキテクチャ記述の中にセキュリティの要素を統合して表現する。架空の文書ポータルを事例に構造ビューと振る舞いビューをモデル化して示した。27名を対象とした探索的アンケートでは、SA-UML条件のページ完了時間が短く、参加者は有用だと感じたが、回答精度の比較は結論が出ていない。</p>
+<p class="authors">Leon-Pascal Vidur Gawdi, Alex R. Mattukat</p></article>
+<article class="item" id="d981146">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.DS · cs.CR</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d981146" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2611.39229" target="_blank" rel="noopener noreferrer nofollow">A Simple Black-Box Framework for Differentially Private Continual Release on Data Streams</a>  </h3>
+<p class="note"><span class="label">説明</span>データストリームの継続的公開に対する差分プライバシーのためのシンプルなブラックボックス枠組み</p><p class="summary"><span class="label">要約</span>本論文は、ストリーミング統計量を差分プライバシーの下で継続的に公開するための、シンプルなブラックボックス変換を提案している。単一の基盤ストリーミングアルゴリズムのインスタンスを実行し、疎ベクトル（sparse vector）技術により幾何学的に間隔を置いた閾値の交差を私的に検出する。得られる仕組みは出力列全体に対して差分プライバシーを満たし、基盤アルゴリズムに加えて O(log m/γ) の追加空間しか必要としない。距離の数え上げ、頻度ノルム、最長増加部分列、聚類コストなど複数の問題に適用されている。</p>
+<p class="authors">Neeraj Gogate, Katherine Tomashevsky, Samson Zhou</p></article>
+<article class="item" id="d981145">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d981145" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2611.39226" target="_blank" rel="noopener noreferrer nofollow">Confetti Magic: A Case Study of a China-Nexus Operational Relay Box (ORB) Network</a>  </h3>
+<p class="note"><span class="label">説明</span>「Confetti Magic」：中国関連の運用中継ボックス（ORB）ネットワークの事例研究</p><p class="summary"><span class="label">要約</span>本論文は、シスコTalosが追跡するAPTグループUAT-7810の技術的能力とインフラのパターンを分析した定性的な観察事例研究である。アーティファクトの再利用の追跡、行動パターンの検討、オープンソースインテリジェンスツールの活用により、再編された新たなORBホップポイントを特定している。著者らは、同グループが中国国家安全部の江蘇省国家安全庁に関連する民間の請負業者である可能性が高いと結論づけている。</p>
+<p class="authors">Adam Dorian Wong, Cody Welu</p></article>
+<article class="item" id="d981103">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d981103" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2611.39112" target="_blank" rel="noopener noreferrer nofollow">Aligning Tool Descriptions and Implementations to Detect Prompt Injections in LLM Agents</a>  </h3>
+<p class="note"><span class="label">説明</span>LLMエージェントにおけるプロンプトインジェクション検出のためのツール記述と実装の整合</p><p class="summary"><span class="label">要約</span>本論文は、ツールの記述と対応するコードの要約を比較することで、プロンプトインジェクション攻撃を検出する防御手法を提案しています。503件のツール例（攻撃あり377件、良性126件）からなるデータセットを構築し、5種類のLLMで評価しました。その結果、全体の検出精度は93.8%でした。</p>
+<p class="authors">Johnny Song, Shih-Chieh Dai, Guanhong Tao</p></article>
+<article class="item notable" id="d974910">
+<div class="pick-badge" title="星は AI がタイトルと要旨から付けた大まかな評価です。新規性・根拠の強さ・影響範囲を採点し、1〜5 の星に換算しています。換算の基準は 2026 年 10 月に約 2 万本の論文で調整して固定し、毎月見直しています（比率を割り当てる方式ではありません）。調整時点では約 2% が 5 つ星、12% が 4 つ星でした。サイトでは 4〜5 つ星の論文だけを「注目」として示し、注目点を一言添えています。印がないことは論文の質が低いことを意味しません。全文は読んでおらず、注目点は著者が要旨で述べている内容を伝えるだけで、証明や実験が厳密・十分かどうかは評価しておらず、本サイトは検証していません。星は論文を選ぶ際の目安であり、質の評価として確定したものではありません。「公開リソース」は要旨にコード・データ・ツールの公開が明記されていることを示し、リンクが有効かどうかは確認していません。"><span class="stars" aria-label="4/5">★★★★☆</span> 注目</div>  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Foundations</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d974910" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3106" target="_blank" rel="noopener noreferrer nofollow">How many quadratic APN functions are there in dimension eight?</a>  </h3>
+<p class="note"><span class="label">説明</span>8次元における二次APN関数は何個あるか？</p><p class="summary"><span class="label">要約</span>本論文はF_2^8上の二次APN（almost perfect nonlinear）関数の同値類の個数を調べている。各アフィン同値類が、そのサイズに比例した確率で抽出されるよう設計された「一様サンプラー」を提案し、CPUとGPUで実装した。104,176,566回の抽出により2,000,780個の新しい類を見つけ、既知の3,812,868個と合わせて約5,813,648個と推定している。</p>
+<p class="why"><span class="label label-why">注目点</span>各APN類が大きさに比例して抽出される均一サンプラーを提案し、104M回の抽出と不変量により約580万類と推定。</p><p class="authors">Emanuele Bellini</p></article>
+<article class="item" id="d974911">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Foundations</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d974911" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3105" target="_blank" rel="noopener noreferrer nofollow">Towards Asymptotically Optimal Pseudorandom Functions: Linear-Size Circuits with Exponentially Small Bias</a>  </h3>
+<p class="note"><span class="label">説明</span>漸近的に最適な擬似乱数関数へ：指数的に小さいバイアスを持つ線形サイズ回路</p><p class="summary"><span class="label">要約</span>本論文は、鍵長 O(n) の鍵付き関数 F_K の族を提案し、多項式時間アルゴリズムによって O(n) サイズのブール回路に写像できることを示す。真理値表分布の空でないパリティのバイアスは高々 2^(-2n) であると証明され、「線形攻撃」に対する証明可能な指数的安全性が得られる。その他の既知の解読技法に対する指数的安全性についても、ヒューリスティックな根拠が示されている。</p>
+<p class="authors">Itai Dinur, Yuval Ishai</p></article>
+<article class="item" id="d981075">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.AI · cs.LG</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d981075" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2611.39045" target="_blank" rel="noopener noreferrer nofollow">GapAttack: Beyond Target Alignment in Multi-Modal Adversarial Attacks</a>  </h3>
+<p class="note"><span class="label">説明</span>GapAttack：ターゲット整合を超えたマルチモーダル敵対的攻撃</p><p class="summary"><span class="label">要約</span>本論文は、マルチモーダルエンコーダに対する敵対的攻撃を扱い、ターゲットへの整合を強めても下流タスクでの攻撃成功率が必ず上がるわけではないと指摘しています。画像と文章の埋め込み重心で定義されるモダリティ軸に沿って、ターゲット整合と敵対的埋め込みの配置を同時に最適化するGapAttackを提案しています。実験では、キャプション生成でベースラインを最大9.2ポイント上回り、定向分類の成功率はほぼ完璧に保たれたと報告されています。</p>
+<p class="authors">Maitreya Sawai, Xugui Zhou</p></article>
+<article class="item notable" id="d974912">
+<div class="pick-badge" title="星は AI がタイトルと要旨から付けた大まかな評価です。新規性・根拠の強さ・影響範囲を採点し、1〜5 の星に換算しています。換算の基準は 2026 年 10 月に約 2 万本の論文で調整して固定し、毎月見直しています（比率を割り当てる方式ではありません）。調整時点では約 2% が 5 つ星、12% が 4 つ星でした。サイトでは 4〜5 つ星の論文だけを「注目」として示し、注目点を一言添えています。印がないことは論文の質が低いことを意味しません。全文は読んでおらず、注目点は著者が要旨で述べている内容を伝えるだけで、証明や実験が厳密・十分かどうかは評価しておらず、本サイトは検証していません。星は論文を選ぶ際の目安であり、質の評価として確定したものではありません。「公開リソース」は要旨にコード・データ・ツールの公開が明記されていることを示し、リンクが有効かどうかは確認していません。"><span class="stars" aria-label="5/5">★★★★★</span> 注目</div>  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Public-key cryptography</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d974912" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3104" target="_blank" rel="noopener noreferrer nofollow">ML-KEM’s Failure Probability is Tiny, Provably</a>  </h3>
+<p class="note"><span class="label">説明</span>ML-KEMの復号失敗確率が極めて小さいことの厳密な証明</p><p class="summary"><span class="label">要約</span>本論文は、ML-KEM（FIPS 203）について従来ヒューリスティックに示されていた復号失敗確率を、厳密に証明したものである。量子ランダムオラクルモデルで、計算論的仮定なしに、ML-KEM-512・-768・-1024 それぞれの失敗確率上限と暗号方式のδ正確性を示している。得られた値はヒューリスティック値と1ビット以内で一致する。証明はパラメータセットに共通で、Lean 4 で形式検証されている。</p>
+<p class="why"><span class="label label-why">注目点</span>新規性は稀な暗号化乱数の簡潔な扱いにあり、ML-KEM-512と-1024に対して発見的値に近い失敗確率の上界を初めて示し、Lean 4で形式検証している。</p><p class="authors">Damien Stehlé</p></article>
+<article class="item" id="d974913">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Public-key cryptography</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d974913" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3103" target="_blank" rel="noopener noreferrer nofollow">Generic Post-Quantum Anamorphic Signatures: Private, Broadcast, and Threshold Channels from Multi-Round Proofs</a>  </h3>
+<p class="note"><span class="label">説明</span>汎用ポスト量子アナモルフィック署名：多ラウンド証明に基づくプライベート・ブロードキャスト・閾値チャネル</p><p class="summary"><span class="label">要約</span>本論文は、署名者が通常のメッセージへの署名の中に秘密データを埋め込み、二重鍵を持つ受信者はそれを取り出せる一方、署名鍵を持つ中央機関はその存在を検出できない汎用的なアナモルフィック署名方式を提案します。方式は、特定の構造性とゼロ知識性を満たす多ラウンドの公開コイン証明系と、著者が導入する鍵付き消去符号化に基づきます。MPC-in-the-Headを具体例とし、ランダムオラクルモデルの一方向関数のみに依存するためポスト量子安全性が期待でき、チャネル効率はほぼ最適です。さらに、複数チャネルへのブロードキャストや、1つの署名で全N個の秘密分散シェアを運ぶ方式へと拡張しています。</p>
+<p class="authors">Dung Bui, Francesco Migliaro</p></article>
+<article class="item" id="d974914">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Attacks and cryptanalysis</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d974914" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3102" target="_blank" rel="noopener noreferrer nofollow">Low-Data-Complexity Linked Fault Analysis of BAKSHEESH with RARS-Based RISC-V Instruction-Set Validation</a>  </h3>
+<p class="note"><span class="label">説明</span>BAKSHEESH軽量ブロック暗号に対するRARS基盤RISC-V命令セット検証を伴う低データ量のリンク故障解析</p><p class="summary"><span class="label">要約</span>2024年発表の軽量ブロック暗号BAKSHEESHについて、最終ラウンドを対象に連結故障解析（LFA）を検討した論文です。命令スキップ故障モデルで連結差分故障解析（LDFA）と連結無効故障解析（LIFA）を行い、シミュレーションでは31個の単一故障暗号文により鍵候補を2^4個まで絞り込み、成功率は100%と報告されています。RARSシミュレータ上でRV32I命令セットによる検証も行われ、4種類の軽量対策が提案・評価されています。</p>
+<p class="authors">Milkuri Raja Reddy, Dharavath Vikas, Bodhisatwa Mazumdar</p></article>
+<article class="item notable" id="d973849">
+<div class="pick-badge" title="星は AI がタイトルと要旨から付けた大まかな評価です。新規性・根拠の強さ・影響範囲を採点し、1〜5 の星に換算しています。換算の基準は 2026 年 10 月に約 2 万本の論文で調整して固定し、毎月見直しています（比率を割り当てる方式ではありません）。調整時点では約 2% が 5 つ星、12% が 4 つ星でした。サイトでは 4〜5 つ星の論文だけを「注目」として示し、注目点を一言添えています。印がないことは論文の質が低いことを意味しません。全文は読んでおらず、注目点は著者が要旨で述べている内容を伝えるだけで、証明や実験が厳密・十分かどうかは評価しておらず、本サイトは検証していません。星は論文を選ぶ際の目安であり、質の評価として確定したものではありません。「公開リソース」は要旨にコード・データ・ツールの公開が明記されていることを示し、リンクが有効かどうかは確認していません。"><span class="stars" aria-label="4/5">★★★★☆</span> 注目</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CL · cs.AI · cs.CR</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d973849" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2611.38925" target="_blank" rel="noopener noreferrer nofollow">Recoverable but Unused: Cross-Script Jailbreaks Are a Failure to Act on Meaning the Model Can Recover</a>  </h3>
+<p class="note"><span class="label">説明</span>復元可能だが使われていない：文字体系をまたぐジェイルブレイクはモデルが復元できる意味に基づいて行動しない失敗である</p><p class="summary"><span class="label">要約</span>指示チューニングされた言語モデルが、アラビア文字やデーヴァナーガリー文字で書かれた有害な依頼は拒否する一方で、ラテン文字で書き換えた同じ依頼には応じてしまう現象を分析した論文です。回答を生成させない2つのテストで、モデルが書き換えられた依頼の意味をどれだけ復元できるかを測定し、復元率が実際の応答率を大きく上回ることを示しています。さらに、先に依頼を解読してから回答させると拒否率が上がることも報告し、テストと解読後回答用のラッパーを公開しています。</p>
+<p class="why"><span class="label label-why">注目点</span>新規性は、文字体系をまたぐジェイルブレイクを、意味は復元できるのに行動に使われない問題として捉え直し、応答を生成しない二種類の復元テストを設計した点にある。作者は十モデル三種の書き換えで検証し、テストと包装器を公開したと報告している。</p><p class="authors">Ruqiya Bin Safi</p></article>
+<article class="item notable" id="d973848">
+<div class="pick-badge" title="星は AI がタイトルと要旨から付けた大まかな評価です。新規性・根拠の強さ・影響範囲を採点し、1〜5 の星に換算しています。換算の基準は 2026 年 10 月に約 2 万本の論文で調整して固定し、毎月見直しています（比率を割り当てる方式ではありません）。調整時点では約 2% が 5 つ星、12% が 4 つ星でした。サイトでは 4〜5 つ星の論文だけを「注目」として示し、注目点を一言添えています。印がないことは論文の質が低いことを意味しません。全文は読んでおらず、注目点は著者が要旨で述べている内容を伝えるだけで、証明や実験が厳密・十分かどうかは評価しておらず、本サイトは検証していません。星は論文を選ぶ際の目安であり、質の評価として確定したものではありません。「公開リソース」は要旨にコード・データ・ツールの公開が明記されていることを示し、リンクが有効かどうかは確認していません。"><span class="stars" aria-label="5/5">★★★★★</span> 注目</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CV · cs.CR</span><time datetime="2026-11-29">2026年11月29日</time>
+<span class="tag tag-code" title="要旨にコード・データ・ツールの公開が記載されています（リンクは未確認）">公開リソース</span><a class="permalink" href="../../../ja/go.html#d973848" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2611.38924" target="_blank" rel="noopener noreferrer nofollow">Where or Who? Photographer Leakage Flips Visual Geolocation Rankings</a>  </h3>
+<p class="note"><span class="label">説明</span>場所か撮影者か？撮影者情報の漏えいが視覚的ジオロケーションの順位を逆転させる</p><p class="summary"><span class="label">要約</span>本論文は、一般的な視覚的ジオロケーションのベンチマークでは、テスト画像の55.95%から98.24%が参照データにも登場する撮影者によるものであり、モデルが撮影者を識別することで高い成績を得ている可能性を指摘している。著者らはOSV-5MとYFCC4kについて撮影者が重複しない参照データと同サイズのランダム対照を構築し、一部手法の国別精度が大きく低下して順位が入れ替わることを示した。そのうえで、撮影者分離済みのベンチマーク分割WoW-PDを公開している。</p>
+<p class="why"><span class="label label-why">注目点</span>視覚的位置推定ベンチマークで撮影者の漏洩により順位が逆転することを示し、撮影者非重複の分割と対照実験をOSV-5MとYFCC4kで報告。</p><p class="authors">Yukun Jiang, Yage Zhang, Mingjie Li ほか</p></article>
+<article class="item" id="d973839">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d973839" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2611.38903" target="_blank" rel="noopener noreferrer nofollow">Free State Words, Claws and Lists: A Collision Attack on 39-Step SHA-256 in One MiB</a>  </h3>
+<p class="note"><span class="label">説明</span>39ステップSHA-256の衝突攻撃：1 MiBメモリでの新手法</p><p class="summary"><span class="label">要約</span>本論文は39ステップSHA-256に対する2ブロック衝突攻撃を提案し、1 MiBのメモリで期待される衝突1件あたり約2^98.7回の圧縮相当演算で済むと見積もっている。自由な状態語を用いてclaw問題を構成し、リスト探索と組み合わせる手法である。攻撃は実規模では実行されておらず、衝突も見つかっていない。</p>
+<p class="authors">Dariia Porechna, Jeremy Benisek, Mitchell Travers ほか</p></article>
+<article class="item" id="d973836">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.IT · math.IT</span><time datetime="2026-11-29">2026年11月29日</time>
+<a class="permalink" href="../../../ja/go.html#d973836" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2611.38899" target="_blank" rel="noopener noreferrer nofollow">MegaBight: : GPV Signatures from Binary Codes</a>  </h3>
+<p class="note"><span class="label">説明</span>MegaBight：二元符号に基づく GPV 署名方式</p><p class="summary"><span class="label">要約</span>本論文は、二元符号に基づき GPV（Gentry・Peikert・Vaikuntanathan）の枠組みに従う全域ハッシュ（FDH）署名方式 MegaBight を提案する。3 つの二元符号から一般化された (U,U+V,U+V+W) 符号を構成し、以前の SURF 方式を破った hull 攻撃を回避する。128 ビット安全性を目標としたパラメータでは、署名は約 676 バイト、公開鍵は約 7.35 MB で、検証は非常に高速とされる。</p>
+<p class="authors">K\&#39;evin Carrier, Sana Challi, Thomas Debris-Alazard</p></article>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <section class="risk-notice" aria-labelledby="risk-title">
+      <h2 id="risk-title">リスクに関する注意事項・免責事項</h2>
+      <ol>
+<li>本サイトの内容は、インターネット上の公開情報源（政府・規制当局のウェブサイト、論文プレプリントサーバー、技術コミュニティなど）からプログラムが自動で収集・整理したものです。情報の完全性、正確性、適時性および継続的な利用可能性は保証しません。元の情報源は予告なく変更・撤回・削除されることがあります。</li><li>各項目の説明、要約、星の評価および注目点は人工知能が自動生成したもので、人による個別の確認は行っていません。誤訳、欠落、古い情報や誤りを含む可能性があります。日付・比率・金額はプログラムで原文と照合していますが、誤りが残る可能性があります。</li><li>すべて原文および発行機関の正式な文書が優先します。翻訳と要約は参考情報であり、法的効力はありません。</li><li>本サイトは法律、税務、会計、投資その他の専門的助言ではなく、暗号資産を含むいかなる資産の売買の申込み、勧誘または推奨でもありません。判断の前に必ず資格のある専門家にご相談ください。</li><li>暗号資産は価格変動が非常に大きく、元本のすべてを失うおそれがあります。規制は国・地域によって異なり頻繁に変わるため、関連する行為が一部の地域で制限または違法となる場合があります。</li><li>星の評価は論文のタイトルと要旨のみに基づく大まかな判断であり、論文の質、結論の正しさまたは著者を評価するものではありません。</li><li>本サイトは掲載している政府機関、規制当局、論文の著者および第三者のウェブサイトとは一切関係がありません。外部リンク先の内容はその運営者の責任であり、著作権・商標権は各権利者に帰属します。</li><li>本サイトは現状のまま提供され、内容は予告なく更新・訂正・削除されることがあります。本サイトの情報の利用または依拠により生じたいかなる直接的・間接的損害についても、一切の責任を負いません。</li>      </ol>
+    </section>
+    <p class="muted">Thank you to arXiv for use of its open access interoperability.</p>
+    <p class="muted">要約の更新 2026年12月13日 · <a href="../../../ja/sources.html">情報源と収録範囲</a></p>
+    <p class="muted contact">翻訳・分類・日付・リンクの誤りやご意見は、こちらまでお知らせください： <a href="mailto:contact@ditinglab.org">contact@ditinglab.org</a></p>
+  </div>
+</footer>
+</body>
+</html>
