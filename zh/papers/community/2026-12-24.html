@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技术社区讨论 · 2026年12月24日（周四） · 諦聽 Diting Lab</title>
+<meta name="description" content="技术论文与全球加密监管速览">
+<link rel="alternate" hreflang="zh-Hans" href="../../../zh/papers/community/2026-12-24.html">
+<link rel="alternate" hreflang="ja" href="../../../ja/papers/community/2026-12-24.html">
+<link rel="alternate" hreflang="en" href="../../../en/papers/community/2026-12-24.html">
+<link rel="alternate" hreflang="x-default" href="../../../index.html">
+<link rel="alternate" type="application/atom+xml" title="技术社区讨论 · 2026年12月24日（周四） · 諦聽 Diting Lab" href="../../../zh/papers/community/feed.xml"><link rel="icon" href="../../../assets/brand/favicon-32.png?v=8f6b178017" type="image/png" sizes="32x32">
+<link rel="icon" href="../../../assets/favicon.svg?v=8f6b178017" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png?v=8f6b178017">
+<link rel="stylesheet" href="../../../assets/style.css?v=8f6b178017">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css?v=8f6b178017"><link rel="stylesheet" href="../../../assets/themes/nightcity.css?v=8f6b178017"><script src="../../../assets/site.js?v=8f6b178017" defer></script>
+</head>
+<body class="theme-nightcity">
+<header class="site-header">
+  <div class="wrap header-grid">
+    <a class="brand" href="../../../zh/index.html">
+      <img class="brand-logo" src="../../../assets/brand/logo.svg?v=8f6b178017" alt="諦聽 Diting Lab" width="149" height="40">
+    </a>
+    <nav class="main-nav">
+      <a href="../../../zh/index.html">首页</a>
+      <a href="../../../zh/papers/index.html" aria-current="page">论文</a>
+      <a href="../../../zh/laws/index.html">法规与监管</a>
+      <a href="../../../zh/about.html">关于</a>
+    </nav>
+    <nav class="lang-switch" aria-label="选择语言">
+      <a href="../../../zh/papers/community/2026-12-24.html" data-lang="zh" lang="zh-Hans" aria-current="true">中文</a>
+      <a href="../../../ja/papers/community/2026-12-24.html" data-lang="ja" lang="ja">日本語</a>
+      <a href="../../../en/papers/community/2026-12-24.html" data-lang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<p class="stale-note" hidden data-src="../../../assets/built.json">本站已超过 12 小时没有更新（正常每 3 小时更新一次），下面的内容可能不是最新的。</p><div class="page-head">
+  <h1 class="page-title">技术社区讨论 · 2026年12月24日（周四）</h1>
+<p class="lede">ethresear.ch 与 Delving Bitcoin 上的研究讨论。</p><a class="feed-link" href="../../../zh/papers/community/feed.xml">RSS 订阅</a></div>
+<div class="layout">
+  <aside class="side">
+    <nav class="chips">
+      <a href="../../../zh/papers/crypto/index.html"><span>加密货币与区块链</span> <span class="count">358</span></a>
+      <a href="../../../zh/papers/cryptography/index.html"><span>密码学与安全</span> <span class="count">4748</span></a>
+      <a href="../../../zh/papers/quantum/index.html"><span>量子计算</span> <span class="count">7100</span></a>
+      <a href="../../../zh/papers/finance/index.html"><span>量化金融</span> <span class="count">604</span></a>
+      <a href="../../../zh/papers/ai/index.html"><span>AI 算法</span> <span class="count">43804</span></a>
+      <a href="../../../zh/papers/other/index.html"><span>其它计算机科学</span> <span class="count">2803</span></a>
+      <a href="../../../zh/papers/community/index.html" aria-current="page"><span>技术社区讨论</span> <span class="count">306</span></a>
+    </nav>
+  </aside>
+  <div class="content">
+    <div class="filter-row">
+      <input class="filter" type="search" placeholder="筛选下方条目…" aria-label="筛选下方条目…">
+<label class="only-toggle"><input type="checkbox" data-only="notable"> 只看值得关注（4 星以上）</label>    </div>
+    <p class="alias-hint muted" hidden data-text="同时匹配：{terms}"></p>
+    <p class="filter-count muted" hidden data-text="本页匹配 {n} 条"></p>
+    <p class="filter-empty muted" hidden>本页没有符合条件的条目（筛选只在本页内进行）。 <button type="button" class="filter-clear">清除筛选</button></p>
+    <section class="day">
+<article class="item" id="d1521675">
+  <div class="meta">
+    <span class="source">ethresear.ch</span>
+<time datetime="2026-12-24">2026年12月24日</time>
+<a class="permalink" href="../../../zh/go.html#d1521675" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://ethresear.ch/t/borrowing-code-for-one-transaction/26534" target="_blank" rel="noopener noreferrer nofollow">Borrowing code for one transaction</a>  </h3>
+<p class="note"><span class="label">说明</span>单笔交易内临时借用合约代码的以太坊账户方案</p><p class="summary"><span class="label">简介</span>该文是对此前关于默认账户方案的后续讨论，基于 EIP-8141 与 EIP-7851。文章提出，账户可在一笔交易中通过 SETSELFDELEGATE 临时切换委托代码，例如为 EOA 临时借用闪电贷回调功能，后续帧会运行新代码，失败时原委托将被恢复。文中还列出了切换成本约 18,200 gas 及相关限制。</p>
+</article>
+<article class="item" id="d1505900">
+  <div class="meta">
+    <span class="source">Delving Bitcoin</span>
+<time datetime="2026-12-24">2026年12月24日</time>
+<a class="permalink" href="../../../zh/go.html#d1505900" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://delvingbitcoin.org/t/satp521d1-a-transparently-generated-replacement-for-p-521-in-hashstone-and-waystone/3997" target="_blank" rel="noopener noreferrer nofollow">Satp521d1: a transparently generated replacement for P-521 in Hashstone and Waystone</a>  </h3>
+<p class="note"><span class="label">说明</span>satp521d1：在 Hashstone 与 Waystone 中替代 P-521 的透明生成曲线提案</p><p class="summary"><span class="label">简介</span>该帖子提议在 Hashstone 与 Waystone 的大型椭圆曲线后备方案中，用 satp521d1 替代 NIST P-521。satp521d1 与 P-521 使用相同素数域和相同的 a 值，参数 b 由可复现的最小搜索规则得出，并附有素性证明。作者同时比较了验证成本，并讨论了硬件支持与见证数据长度等取舍。</p>
+</article>
+<article class="item" id="d1504522">
+  <div class="meta">
+    <span class="source">Delving Bitcoin</span>
+<time datetime="2026-12-24">2026年12月24日</time>
+<a class="permalink" href="../../../zh/go.html#d1504522" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://delvingbitcoin.org/t/implementing-opt-in-tripwire-via-utxo-existence-op-utxoexists-canary-outpoints/3995" target="_blank" rel="noopener noreferrer nofollow">Implementing Opt-In Tripwire via UTXO Existence (`OP_UTXOEXISTS` / Canary Outpoints)</a>  </h3>
+<p class="note"><span class="label">说明</span>基于UTXO存在性的选择性加入式绊线（OP_UTXOEXISTS / 金丝雀输出）</p><p class="summary"><span class="label">简介</span>这篇比特币协议开发讨论提出用一个公开的金丝雀UTXO来实现可选的密码学“紧急开关”：只有当金丝雀UTXO仍未花费时，相关花费路径才有效。作者分析了这一设计在内存池失效、区块内排序（MEV）、验证成本以及输出哈希或原始形式等方面的权衡。</p>
+</article>
+<article class="item" id="d1504523">
+  <div class="meta">
+    <span class="source">Delving Bitcoin</span>
+<time datetime="2026-12-24">2026年12月24日</time>
+<a class="permalink" href="../../../zh/go.html#d1504523" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://delvingbitcoin.org/t/bitcoins-cryptographic-future-preserving-cypherpunk-principles-in-an-age-of-uncertainty-preparing-for-threats-without-sacrificing-privacy-sovereignty-or-independent-verification/3994" target="_blank" rel="noopener noreferrer nofollow">Bitcoin&#39;s Cryptographic Future: Preserving Cypherpunk Principles in an Age of Uncertainty Preparing for threats without sacrificing privacy, sovereignty or independent verification</a>  </h3>
+<p class="note"><span class="label">说明</span>比特币密码学的未来：在不确定时代保护密码朋克原则</p><p class="summary"><span class="label">简介</span>作者在比特币协议开发讨论区发文，比较了两项升级比特币密码学的提案 Waystone 与 Hashstone。文章认为 Hashstone 保留了用户选择的空间，保留独立的 secp256k1，而 Waystone 则倾向收窄可用的密码学假设。作者强调安全永远是管理不确定性，并以 Landauer 原理讨论翻转比特的物理成本。</p>
+</article>
+<article class="item" id="d1497540">
+  <div class="meta">
+    <span class="source">Delving Bitcoin</span>
+<time datetime="2026-12-24">2026年12月24日</time>
+<a class="permalink" href="../../../zh/go.html#d1497540" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://delvingbitcoin.org/t/jpeg-resistance-bounds-for-pq-witness-data-ml-dsa-65-slh-dsa-128f-and-shrincs-with-a-consensus-verifiable-ml-dsa-public-key-check/3992" target="_blank" rel="noopener noreferrer nofollow">JPEG-resistance bounds for PQ witness data: ML-DSA-65, SLH-DSA-128f and SHRINCS, with a consensus-verifiable ML-DSA public-key check</a>  </h3>
+<p class="note"><span class="label">说明</span>后量子见证数据的 JPEG 式容量上限：ML-DSA-65、SLH-DSA-128f 与 SHRINCS，并附一项可共识验证的 ML-DSA 公钥检查</p><p class="summary"><span class="label">简介</span>这是比特币协议开发讨论区的一篇技术帖，研究的问题是：如果后量子签名的见证数据享受折扣，合法签名能否廉价地携带任意数据。作者给出 ML-DSA-65、SLH-DSA-SHA2-128f 与 SHRINCS 三种方案在固定公钥下可隐藏的字节容量的已验证下界与解析上界，并提出三项缓解措施及其开销。其中 M-B 为可由任何验证者仅凭公钥执行的 ML-DSA 公钥 t1 检查，帖中报告其会标记全部 200 个 R_5 密钥、对 R_0 密钥无误报。</p>
+</article>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <section class="risk-notice" aria-labelledby="risk-title">
+      <h2 id="risk-title">风险提示与免责声明</h2>
+      <ol>
+<li>本站内容由程序从互联网上的公开来源（政府与监管机构网站、论文预印本平台、技术社区等）自动采集整理，本站不保证资料的完整性、准确性、及时性或持续可用；原始来源可能随时修改、撤回或删除。</li><li>每条的说明、简介、星级评价和看点均由人工智能自动生成，未经人工逐条审核，可能存在误译、遗漏、过时或错误；日期、比率、金额虽经程序与原文核对，仍可能有误。</li><li>一切以原文和发布机构的正式文本为准；译文和摘要仅供参考，不具有法律效力。</li><li>本站不构成任何法律、税务、会计、投资或其他专业意见，也不构成买卖任何资产（包括加密资产）的要约、招揽或推荐。作出任何决定前，请咨询具备资格的专业人士。</li><li>加密资产价格波动剧烈，可能损失全部本金；各国家和地区的监管要求不同且经常变化，相关活动在部分地区可能受限或违法。</li><li>星级只依据论文标题和摘要粗略判断，不代表对论文质量、结论正确性或作者的评价。</li><li>本站与所列政府机构、监管机构、论文作者及第三方网站均无关联；外部链接的内容由其运营者负责，相关著作权和商标权归原权利人所有。</li><li>本站按现状提供，内容可能随时更新、更正或删除而不另行通知。因使用或依赖本站信息造成的任何直接或间接损失，本站概不负责。</li>      </ol>
+    </section>
+    <p class="muted">Thank you to arXiv for use of its open access interoperability.</p>
+    <p class="muted">简介更新至 2026年12月27日 · <a href="../../../zh/sources.html">来源与覆盖</a></p>
+    <p class="muted contact">发现翻译、分类、日期或链接有误，或有其他建议，欢迎来信： <a href="mailto:contact@ditinglab.org">contact@ditinglab.org</a></p>
+  </div>
+</footer>
+</body>
+</html>

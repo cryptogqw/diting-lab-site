@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暗号・セキュリティ · 2026年12月25日（金） · 諦聽 Diting Lab</title>
+<meta name="description" content="技術論文と世界の暗号資産規制をひと目で">
+<link rel="alternate" hreflang="zh-Hans" href="../../../zh/papers/cryptography/2026-12-25.html">
+<link rel="alternate" hreflang="ja" href="../../../ja/papers/cryptography/2026-12-25.html">
+<link rel="alternate" hreflang="en" href="../../../en/papers/cryptography/2026-12-25.html">
+<link rel="alternate" hreflang="x-default" href="../../../index.html">
+<link rel="alternate" type="application/atom+xml" title="暗号・セキュリティ · 2026年12月25日（金） · 諦聽 Diting Lab" href="../../../ja/papers/cryptography/feed.xml"><link rel="icon" href="../../../assets/brand/favicon-32.png?v=8f6b178017" type="image/png" sizes="32x32">
+<link rel="icon" href="../../../assets/favicon.svg?v=8f6b178017" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png?v=8f6b178017">
+<link rel="stylesheet" href="../../../assets/style.css?v=8f6b178017">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css?v=8f6b178017"><link rel="stylesheet" href="../../../assets/themes/nightcity.css?v=8f6b178017"><script src="../../../assets/site.js?v=8f6b178017" defer></script>
+</head>
+<body class="theme-nightcity">
+<header class="site-header">
+  <div class="wrap header-grid">
+    <a class="brand" href="../../../ja/index.html">
+      <img class="brand-logo" src="../../../assets/brand/logo.svg?v=8f6b178017" alt="諦聽 Diting Lab" width="149" height="40">
+    </a>
+    <nav class="main-nav">
+      <a href="../../../ja/index.html">ホーム</a>
+      <a href="../../../ja/papers/index.html" aria-current="page">論文</a>
+      <a href="../../../ja/laws/index.html">法令・規制</a>
+      <a href="../../../ja/about.html">このサイトについて</a>
+    </nav>
+    <nav class="lang-switch" aria-label="言語を選択">
+      <a href="../../../zh/papers/cryptography/2026-12-25.html" data-lang="zh" lang="zh-Hans">中文</a>
+      <a href="../../../ja/papers/cryptography/2026-12-25.html" data-lang="ja" lang="ja" aria-current="true">日本語</a>
+      <a href="../../../en/papers/cryptography/2026-12-25.html" data-lang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<p class="stale-note" hidden data-src="../../../assets/built.json">本サイトは 12 時間以上更新されていません（通常は 3 時間ごと）。以下の内容は最新でない可能性があります。</p><div class="page-head">
+  <h1 class="page-title">暗号・セキュリティ · 2026年12月25日（金）</h1>
+<p class="lede">arXiv のセキュリティ・暗号分野（cs.CR）と IACR 暗号学プレプリント。</p><a class="feed-link" href="../../../ja/papers/cryptography/feed.xml">RSS で購読</a></div>
+<div class="layout">
+  <aside class="side">
+    <nav class="chips">
+      <a href="../../../ja/papers/crypto/index.html"><span>暗号資産・ブロックチェーン</span> <span class="count">358</span></a>
+      <a href="../../../ja/papers/cryptography/index.html" aria-current="page"><span>暗号・セキュリティ</span> <span class="count">4748</span></a>
+      <a href="../../../ja/papers/quantum/index.html"><span>量子コンピューティング</span> <span class="count">7100</span></a>
+      <a href="../../../ja/papers/finance/index.html"><span>計量ファイナンス</span> <span class="count">604</span></a>
+      <a href="../../../ja/papers/ai/index.html"><span>AI アルゴリズム</span> <span class="count">43804</span></a>
+      <a href="../../../ja/papers/other/index.html"><span>その他の計算機科学</span> <span class="count">2803</span></a>
+      <a href="../../../ja/papers/community/index.html"><span>技術コミュニティの議論</span> <span class="count">306</span></a>
+    </nav>
+  </aside>
+  <div class="content">
+    <div class="filter-row">
+      <input class="filter" type="search" placeholder="下の項目を絞り込み…" aria-label="下の項目を絞り込み…">
+<label class="only-toggle"><input type="checkbox" data-only="notable"> 注目論文（★4 以上）のみ表示</label>    </div>
+    <p class="alias-hint muted" hidden data-text="次の表記も検索：{terms}"></p>
+    <p class="filter-count muted" hidden data-text="このページで {n} 件が該当"></p>
+    <p class="filter-empty muted" hidden>このページに条件に合う項目はありません（絞り込みはこのページ内のみ）。 <button type="button" class="filter-clear">絞り込みを解除</button></p>
+    <section class="day">
+<article class="item notable" id="d1586437">
+<div class="pick-badge" title="星は AI がタイトルと要旨から付けた大まかな評価です。新規性・根拠の強さ・影響範囲を採点し、1〜5 の星に換算しています。換算の基準は 2026 年 10 月に約 2 万本の論文で調整して固定し、毎月見直しています（比率を割り当てる方式ではありません）。調整時点では約 2% が 5 つ星、12% が 4 つ星でした。サイトでは 4〜5 つ星の論文だけを「注目」として示し、注目点を一言添えています。印がないことは論文の質が低いことを意味しません。全文は読んでおらず、注目点は著者が要旨で述べている内容を伝えるだけで、証明や実験が厳密・十分かどうかは評価しておらず、本サイトは検証していません。星は論文を選ぶ際の目安であり、質の評価として確定したものではありません。「公開リソース」は要旨にコード・データ・ツールの公開が明記されていることを示し、リンクが有効かどうかは確認していません。"><span class="stars" aria-label="4/5">★★★★☆</span> 注目</div>  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Applications</span><time datetime="2026-12-25">2026年12月25日</time>
+<a class="permalink" href="../../../ja/go.html#d1586437" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3622" target="_blank" rel="noopener noreferrer nofollow">BORA: Bulk Zero-Knowledge Discharging of Regex Collections via Tiered Approximation (Extended Version)</a>  </h3>
+<p class="note"><span class="label">説明</span>BORA：段階的近似による正規表現ルール集合の一括ゼロ知識証明</p><p class="summary"><span class="label">要約</span>本論文は、コミットされた文書がルール集合内のどの正規表現にも一致しないことを、文書内容を明かさずに証明するゼロ知識証明システム BORA を提案する。段階的な過近似のカスケードと、関係式エンコーディングおよび FOLDPOT 折り畳みフレームワークを組み合わせ、ギガバイト規模のコーパスを一回の償却スキャンで処理する。CentOS の実行ファイルと ClamAV の署名に対する評価結果を報告し、定数サイズの証明を生成できることを示している。</p>
+<p class="why"><span class="label label-why">注目点</span>階層的過近似カスケードと畳み込みフレームワークにより、産業規模の正規表現規則集合に対する一括ゼロ知識非マッチ証明を提案し、CentOS実行ファイルとCLAMAV署名での結果を報告している。</p><p class="authors">Xiang Fu, Chengru Zhang</p></article>
+<article class="item" id="d1576100">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Secret-key cryptography</span><time datetime="2026-12-25">2026年12月25日</time>
+<a class="permalink" href="../../../ja/go.html#d1576100" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3621" target="_blank" rel="noopener noreferrer nofollow">PLAQUE-256: A Dual-Profile Authenticated Encryption Construction for Resource-Constrained Microcontrollers</a>  </h3>
+<p class="note"><span class="label">説明</span>PLAQUE-256：リソース制約のあるマイクロコントローラ向けの二重プロファイル認証付き暗号構成</p><p class="summary"><span class="label">要約</span>本論文は、実験的な置換ベースの認証付き暗号方式 PLAQUE-256 v0.4.0 を紹介します。鍵は256ビット、ノンスは96ビット、認証タグは256ビットで、通常（置換8ラウンド）と extra_safe（12ラウンド）の2つのパケットプロファイルが定義されています。v0.3.0 からの変更は、512ビット置換の行更新とドメイン定数のみです。著者が実施した試験では、新しい行方式が設定された基準をすべて満たし、RP2040 では処理サイクルが増加しました。著者は、これらの試験が安全性水準を立証するものではないと明記しています。</p>
+<p class="authors">Kai Plaketti</p></article>
+<article class="item" id="d1576104">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Cryptographic protocols</span><time datetime="2026-12-25">2026年12月25日</time>
+<a class="permalink" href="../../../ja/go.html#d1576104" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3620" target="_blank" rel="noopener noreferrer nofollow">zk8: Efficient zero-knowledge proofs for byte circuits</a>  </h3>
+<p class="note"><span class="label">説明</span>zk8：バイト回路向けの効率的なゼロ知識証明</p><p class="summary"><span class="label">要約</span>本論文は、バイト回路を対象とするゼロ知識証明プロトコル zk8 を提案している。バイト回路はブール回路を一般化したもので、ゲートはバイトに対する任意の関数であり、ビット単位演算、8 ビット浮動小数点（FP8）、機械整数演算、AES、正規表現マッチングなどを自然に表現できる。zk8 は従来の sum-check 系プロトコルを基にいくつかの新技術を導入している。実験では、自然なベースラインと比べてスループットが桁違いに高いと報告されている。</p>
+<p class="authors">Zile Huang, Zachary DeStefano, Michael Walfish</p></article>
+<article class="item notable" id="d1553150">
+<div class="pick-badge" title="星は AI がタイトルと要旨から付けた大まかな評価です。新規性・根拠の強さ・影響範囲を採点し、1〜5 の星に換算しています。換算の基準は 2026 年 10 月に約 2 万本の論文で調整して固定し、毎月見直しています（比率を割り当てる方式ではありません）。調整時点では約 2% が 5 つ星、12% が 4 つ星でした。サイトでは 4〜5 つ星の論文だけを「注目」として示し、注目点を一言添えています。印がないことは論文の質が低いことを意味しません。全文は読んでおらず、注目点は著者が要旨で述べている内容を伝えるだけで、証明や実験が厳密・十分かどうかは評価しておらず、本サイトは検証していません。星は論文を選ぶ際の目安であり、質の評価として確定したものではありません。「公開リソース」は要旨にコード・データ・ツールの公開が明記されていることを示し、リンクが有効かどうかは確認していません。"><span class="stars" aria-label="5/5">★★★★★</span> 注目</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">quant-ph · cs.CR</span><time datetime="2026-12-25">2026年12月25日</time>
+<a class="permalink" href="../../../ja/go.html#d1553150" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.41419" target="_blank" rel="noopener noreferrer nofollow">Classical Obfuscation of Quantum Channels</a>  </h3>
+<p class="note"><span class="label">説明</span>量子チャネルの古典的難読化</p><p class="summary"><span class="label">要約</span>本論文は、古典オラクルモデルにおいて、事後量子一方向関数を仮定し、多項式サイズのすべての量子回路に対応する再利用可能で非対話型の古典的難読化器を構成する。難読化されたプログラムは公開文字列と、重ね合わせで照会される隐された古典関数からなり、使用間に量子メモリを必要としない。安全性は、チャネルのランダムなStinespring拡張に対する理想化された機能に関して、シミュレーションベースで証明されている。</p>
+<p class="why"><span class="label label-why">注目点</span>古典オラクルモデルで任意の多項式サイズ量子回路を再利用可能に非対話的に難読化する手法を提案し、Bell対によるテレポーテーションで各ゲートを実装、シミュレーション型安全性を証明している。</p><p class="authors">Atul Mantri</p></article>
+<article class="item" id="d1553148">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.NI</span><time datetime="2026-12-25">2026年12月25日</time>
+<a class="permalink" href="../../../ja/go.html#d1553148" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.41413" target="_blank" rel="noopener noreferrer nofollow">A Privacy-Preserving Framework using Non-Interactive Proofs of Knowledge for End-to-End Secure Authentication in Open Banking</a>  </h3>
+<p class="note"><span class="label">説明</span>オープンバンキングにおけるエンドツーエンド安全認証のための、非対話型知識証明を用いたプライバシー保護フレームワーク</p><p class="summary"><span class="label">要約</span>本論文は、オープンバンキングでの顧客認証を行うNIPoK-SEフレームワークを提案します。顧客はedwards25519上のSchnorr非対話型知識証明（NIPoK）で長期秘密鍵の保持を証明し、銀行は公開鍵のみを保存するため、認証情報データベースが漏えいしてもなりすましはできません。OAuth 2.0フローに組み込まれ、EasyCrypt、CryptoVerif、ProVerifによる形式検証が行われています。テスト環境では検証に67.2マイクロ秒かかり、毎秒83〜87件の認証処理が可能でした。</p>
+<p class="authors">Dong Bui-Huu, Thang Trinh-Cao, Vinh Pham-An ほか</p></article>
+<article class="item notable" id="d1553139">
+<div class="pick-badge" title="星は AI がタイトルと要旨から付けた大まかな評価です。新規性・根拠の強さ・影響範囲を採点し、1〜5 の星に換算しています。換算の基準は 2026 年 10 月に約 2 万本の論文で調整して固定し、毎月見直しています（比率を割り当てる方式ではありません）。調整時点では約 2% が 5 つ星、12% が 4 つ星でした。サイトでは 4〜5 つ星の論文だけを「注目」として示し、注目点を一言添えています。印がないことは論文の質が低いことを意味しません。全文は読んでおらず、注目点は著者が要旨で述べている内容を伝えるだけで、証明や実験が厳密・十分かどうかは評価しておらず、本サイトは検証していません。星は論文を選ぶ際の目安であり、質の評価として確定したものではありません。「公開リソース」は要旨にコード・データ・ツールの公開が明記されていることを示し、リンクが有効かどうかは確認していません。"><span class="stars" aria-label="4/5">★★★★☆</span> 注目</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.AI · cs.CL</span><time datetime="2026-12-25">2026年12月25日</time>
+<a class="permalink" href="../../../ja/go.html#d1553139" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.41397" target="_blank" rel="noopener noreferrer nofollow">Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses</a>  </h3>
+<p class="note"><span class="label">説明</span>クロスキャリア合成攻撃：プラガブルなLLMエージェントハーネスにおける新たな攻撃面</p><p class="summary"><span class="label">要約</span>本論文は、スキル、メモリ、MCPツールなど異なるキャリアの第三者コンポーネントで拡張されるプラガブルなLLMエージェントハーネスを扱います。個別には各自のセキュリティ審査を通過する改変された2つのコンポーネントを、単一タスクで併用すると安全境界を侵害しうるクロスキャリア合成攻撃を提示します。これを体系的に研究するため、自動化されたレッドチーミングフレームワークCrossCraftを構築したとしています。著者らは、この新たな攻撃面を認識し、異なるキャリア間の有害な相互作用への防御を開発するよう呼びかけています。</p>
+<p class="why"><span class="label label-why">注目点</span>クロスキャリア合成攻撃という新たな攻撃面を提示し、自動化レッドチーム枠組みCrossCraftで3種の組み合わせにおいて50.8%の成功率を報告している。</p><p class="authors">Muchan Deng, Xiaoyu Zhang, Shuai Wang ほか</p></article>
+<article class="item" id="d1553107">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-25">2026年12月25日</time>
+<a class="permalink" href="../../../ja/go.html#d1553107" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.41280" target="_blank" rel="noopener noreferrer nofollow">Shrinking the Exposure Envelope: Headless Data Mediation for Agentic Access in the Post-Quantum Era</a>  </h3>
+<p class="note"><span class="label">説明</span>暴露範囲を縮小する：ポスト量子時代におけるエージェント型アクセスのためのヘッドレスなデータ仲介</p><p class="summary"><span class="label">要約</span>本論文は、AIエージェントによる企業データへのアクセスを制限する、ヘッドレスでオントロジー駆動型のデータ仲介手法を提案する。制御プレーンは各リクエストを身元と割り当てられた目的に結び付け、一つの業務課題のワークスペースが許可するエンティティとフィールドのみを公開し、レコードが移動する前に主体ごとの回答数と記録数の予算を適用する。合成データによるプロトタイプ評価で暴露量や遅延などを測定し、限界も明示している。</p>
+<p class="authors">Ravi Venugopal</p></article>
+<article class="item" id="d1576105">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Cryptographic protocols</span><time datetime="2026-12-25">2026年12月25日</time>
+<a class="permalink" href="../../../ja/go.html#d1576105" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3619" target="_blank" rel="noopener noreferrer nofollow">SPAE: Communication-Efficient Single-Server PIR with Sublinear Computation</a>  </h3>
+<p class="note"><span class="label">説明</span>SPAE：通信効率が高くサーバー計算量が準線形な単一サーバー型私的情報検索</p><p class="summary"><span class="label">要約</span>本論文は、定期的な前処理なしで低通信量と準線形の償却サーバー計算量を実現する単一サーバー型私的情報検索プロトコル SPAE を提案している。64 TiB・1 レコード 8 KiB のデータベースで、1 回の問い合わせのオンライン通信は 19 KiB、ヒント更新を含む償却通信は 43.94 KiB である。</p>
+<p class="authors">Xukun Wang, Hu Tan, Ying Zhang</p></article>
+<article class="item" id="d1553100">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.GT</span><time datetime="2026-12-25">2026年12月25日</time>
+<a class="permalink" href="../../../ja/go.html#d1553100" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.41260" target="_blank" rel="noopener noreferrer nofollow">Utility-Guided Knowledge Sharing for Efficient and Privacy-Preserving Edge-Cloud Collaboration</a>  </h3>
+<p class="note"><span class="label">説明</span>エッジ・クラウド協調のための効用誘導型知識共有：効率とプライバシーを両立する手法（DUPLEX）</p><p class="summary"><span class="label">要約</span>本論文は、エッジ機器とクラウドの大規模言語モデルの間で、差分プライバシーを保ちながら知識を共有するフレームワークDUPLEXを提案しています。各クライアントは動的部分空間選択アルゴリズムを用いて、ローカルの小規模言語モデルの知識を軽量なプロキシモデルに蒸留し、プロキシの重みと、両モデルが一致する公開入力のインデックスのみをアップロードします。3つのタスク、2つのクラウドモデル、2つのプライバシー予算での実験では、最強のベースラインFedSVDと比べ、DUPLEX-Halfは平均クラウドROUGE-Lを5.03ポイント向上させ、総通信量を92.6%削減しました。</p>
+<p class="authors">Kaixuan Sun, Kangkang Sun, Xiuzhen Chen ほか</p></article>
+<article class="item" id="d1576106">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Public-key cryptography</span><time datetime="2026-12-25">2026年12月25日</time>
+<a class="permalink" href="../../../ja/go.html#d1576106" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3618" target="_blank" rel="noopener noreferrer nofollow">Fully Homomorphic Encryption without Rings: Plain LWE with a Practical Error Refresh</a>  </h3>
+<p class="note"><span class="label">説明</span>環構造を使わない完全準同型暗号：普通のLWEに基づく実用的な誤差リフレッシュ</p><p class="summary"><span class="label">要約</span>本論文は、FrodoKEMの前提である普通のLWE（Plain LWE）上で完全準同型暗号のブートストラッピングを実現する方法を扱います。FHEW/TFHEで提案された誤差リフレッシュを普通のLWEに移植し、モジュラス切り替え後にパックされたテーブルを回転させて丸め誤差を復元します。同じ回転で暗号文の乗算や符号の計算、任意関数の評価も行えると述べています。H200 GPU上でのリフレッシュ時間は、2ビットの平文で約7.2ミリ秒、8ビットで約14ミリ秒と報告されています。</p>
+<p class="authors">Philippe Chartier, Mohammed Lemou</p></article>
+<article class="item" id="d1553089">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-25">2026年12月25日</time>
+<span class="tag tag-code" title="要旨にコード・データ・ツールの公開が記載されています（リンクは未確認）">公開リソース</span><a class="permalink" href="../../../ja/go.html#d1553089" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.41225" target="_blank" rel="noopener noreferrer nofollow">Post-quantum migration of a deployed quantum-computing web platform: key-storage repair, ML-DSA attestation and remote readiness measurement</a>  </h3>
+<p class="note"><span class="label">説明</span>稼働中の量子コンピューティングWebプラットフォームのポスト量子移行：鍵保管の修正、ML-DSA認証、リモート準備状況の測定</p><p class="summary"><span class="label">要約</span>本論文は、マネージドクラウド上で稼働しIBM Quantumのハードウェアを利用する小規模プラットフォームの部分的な移行を記録している。監査で保存されたAPIキーの暗号化方式と結果証明書の偽造可能性という欠陥が見つかり、AES-256-GCMとML-DSA-65による署名への置き換えが行われた。さらに、各エンドポイントのハイブリッド後量子TLSの対応と利用状況を遠隔から測定し、署名の検証と生成にかかる時間も報告している。</p>
+<p class="authors">Hussain Billah, Murad Hossain Sarker, Nasrullah Masud ほか</p></article>
+<article class="item notable" id="d1553087">
+<div class="pick-badge" title="星は AI がタイトルと要旨から付けた大まかな評価です。新規性・根拠の強さ・影響範囲を採点し、1〜5 の星に換算しています。換算の基準は 2026 年 10 月に約 2 万本の論文で調整して固定し、毎月見直しています（比率を割り当てる方式ではありません）。調整時点では約 2% が 5 つ星、12% が 4 つ星でした。サイトでは 4〜5 つ星の論文だけを「注目」として示し、注目点を一言添えています。印がないことは論文の質が低いことを意味しません。全文は読んでおらず、注目点は著者が要旨で述べている内容を伝えるだけで、証明や実験が厳密・十分かどうかは評価しておらず、本サイトは検証していません。星は論文を選ぶ際の目安であり、質の評価として確定したものではありません。「公開リソース」は要旨にコード・データ・ツールの公開が明記されていることを示し、リンクが有効かどうかは確認していません。"><span class="stars" aria-label="4/5">★★★★☆</span> 注目</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.SE</span><time datetime="2026-12-25">2026年12月25日</time>
+<a class="permalink" href="../../../ja/go.html#d1553087" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.41217" target="_blank" rel="noopener noreferrer nofollow">What You Don&#39;t See Is What You Run: A Security Analysis of Ephemeral Software in AI Coding Agents</a>  </h3>
+<p class="note"><span class="label">説明</span>見えないものが実行されている：AIコーディングエージェントにおける一時的ソフトウェアのセキュリティ分析</p><p class="summary"><span class="label">要約</span>本論文は、AIコーディングエージェントが開発者のマシンや継続的インテグレーション（CI）上で、コミットされていないコードを自ら実行する問題を扱います。パッチが審査される前に、そのコードがジョブのシークレットを読み取り外部へ送信しうることを指摘しています。GitHub Agentic Workflows（gh-aw）の公開実行記録の分析と、修正した私有ワークフローでの実験により、検出器が警告を出さずに秘密情報が送信される例を示しています。</p>
+<p class="why"><span class="label label-why">注目点</span>新規性は一時的ソフトウェアという概念を提示し、AIコーディングエージェントが未コミットのコードを実行して検知を回避しうる点にある。摘要は12,646件の公開実行と改変した非公開ワークフローで漏えい経路を検証したと報告する。</p><p class="authors">Igor Santos-Grueiro</p></article>
+<article class="item" id="d1553080">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-25">2026年12月25日</time>
+<a class="permalink" href="../../../ja/go.html#d1553080" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.41204" target="_blank" rel="noopener noreferrer nofollow">Securing Public Infrastructure Data in Commercial Cloud Environments: The Promise of Homomorphic Encryption</a>  </h3>
+<p class="note"><span class="label">説明</span>商用クラウド環境における公共インフラデータの保護：準同型暗号の可能性</p><p class="summary"><span class="label">要約</span>公共インフラ機関は商用クラウドの活用を望んでいるが、計算中のデータのプライバシーと機密性に懸念を抱えている。本稿は、暗号化されたままデータに直接計算を行える準同型暗号（HE）を取り上げ、その通信負荷を指摘する。さらに、一部の計算をクラウドに移すことでこの負荷を軽減するハイブリッド準同型暗号（HHE）を説明する。公営水道事業者を例に、民生インフラシステムにおけるHEとHHEの適用性、実装上の課題、研究の必要性を論じている。</p>
+<p class="authors">Abdullah Al Mamun, Mashrur Chowdhury</p></article>
+<article class="item" id="d1576109">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<time datetime="2026-12-25">2026年12月25日</time>
+<a class="permalink" href="../../../ja/go.html#d1576109" title="固定リンク" aria-label="固定リンク">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3617" target="_blank" rel="noopener noreferrer nofollow">Adaptively-Secure Weighted Threshold Encryption</a>  </h3>
+<p class="note"><span class="label">説明</span>適応的安全性を持つ重み付き閾値暗号方式</p><p class="summary"><span class="label">要約</span>本論文は、公開鍵暗号の秘密鍵を重みを持つ複数のユーザーに分散して配布する重み付き閾値暗号方式を提案します。重みの合計が閾値以上のユーザー集団は復号でき、重みの合計が閾値未満の集団には平文が計算的に隠されます。復号は非対話的で、暗号文のサイズはユーザー数に依存しません。攻撃者が腐敗させるユーザーを適応的に選べる状況でも安全性を保ち、任意の重みに対応し、すべてのパラメータの大きさは重みに依存しません。</p>
+<p class="authors">Zachary Cheslock, Shafik Nassar, Brent Waters ほか</p></article>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <section class="risk-notice" aria-labelledby="risk-title">
+      <h2 id="risk-title">リスクに関する注意事項・免責事項</h2>
+      <ol>
+<li>本サイトの内容は、インターネット上の公開情報源（政府・規制当局のウェブサイト、論文プレプリントサーバー、技術コミュニティなど）からプログラムが自動で収集・整理したものです。情報の完全性、正確性、適時性および継続的な利用可能性は保証しません。元の情報源は予告なく変更・撤回・削除されることがあります。</li><li>各項目の説明、要約、星の評価および注目点は人工知能が自動生成したもので、人による個別の確認は行っていません。誤訳、欠落、古い情報や誤りを含む可能性があります。日付・比率・金額はプログラムで原文と照合していますが、誤りが残る可能性があります。</li><li>すべて原文および発行機関の正式な文書が優先します。翻訳と要約は参考情報であり、法的効力はありません。</li><li>本サイトは法律、税務、会計、投資その他の専門的助言ではなく、暗号資産を含むいかなる資産の売買の申込み、勧誘または推奨でもありません。判断の前に必ず資格のある専門家にご相談ください。</li><li>暗号資産は価格変動が非常に大きく、元本のすべてを失うおそれがあります。規制は国・地域によって異なり頻繁に変わるため、関連する行為が一部の地域で制限または違法となる場合があります。</li><li>星の評価は論文のタイトルと要旨のみに基づく大まかな判断であり、論文の質、結論の正しさまたは著者を評価するものではありません。</li><li>本サイトは掲載している政府機関、規制当局、論文の著者および第三者のウェブサイトとは一切関係がありません。外部リンク先の内容はその運営者の責任であり、著作権・商標権は各権利者に帰属します。</li><li>本サイトは現状のまま提供され、内容は予告なく更新・訂正・削除されることがあります。本サイトの情報の利用または依拠により生じたいかなる直接的・間接的損害についても、一切の責任を負いません。</li>      </ol>
+    </section>
+    <p class="muted">Thank you to arXiv for use of its open access interoperability.</p>
+    <p class="muted">要約の更新 2026年12月27日 · <a href="../../../ja/sources.html">情報源と収録範囲</a></p>
+    <p class="muted contact">翻訳・分類・日付・リンクの誤りやご意見は、こちらまでお知らせください： <a href="mailto:contact@ditinglab.org">contact@ditinglab.org</a></p>
+  </div>
+</footer>
+</body>
+</html>
