@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>密码学与安全 · 2026年12月31日（周四） · 諦聽 Diting Lab</title>
+<meta name="description" content="技术论文与全球加密监管速览">
+<link rel="alternate" hreflang="zh-Hans" href="../../../zh/papers/cryptography/2026-12-31.html">
+<link rel="alternate" hreflang="ja" href="../../../ja/papers/cryptography/2026-12-31.html">
+<link rel="alternate" hreflang="en" href="../../../en/papers/cryptography/2026-12-31.html">
+<link rel="alternate" hreflang="x-default" href="../../../index.html">
+<link rel="alternate" type="application/atom+xml" title="密码学与安全 · 2026年12月31日（周四） · 諦聽 Diting Lab" href="../../../zh/papers/cryptography/feed.xml"><link rel="icon" href="../../../assets/brand/favicon-32.png?v=8f6b178017" type="image/png" sizes="32x32">
+<link rel="icon" href="../../../assets/favicon.svg?v=8f6b178017" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/brand/apple-touch-icon.png?v=8f6b178017">
+<link rel="stylesheet" href="../../../assets/style.css?v=8f6b178017">
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css?v=8f6b178017"><link rel="stylesheet" href="../../../assets/themes/nightcity.css?v=8f6b178017"><script src="../../../assets/site.js?v=8f6b178017" defer></script>
+</head>
+<body class="theme-nightcity">
+<header class="site-header">
+  <div class="wrap header-grid">
+    <a class="brand" href="../../../zh/index.html">
+      <img class="brand-logo" src="../../../assets/brand/logo.svg?v=8f6b178017" alt="諦聽 Diting Lab" width="149" height="40">
+    </a>
+    <nav class="main-nav">
+      <a href="../../../zh/index.html">首页</a>
+      <a href="../../../zh/papers/index.html" aria-current="page">论文</a>
+      <a href="../../../zh/laws/index.html">法规与监管</a>
+      <a href="../../../zh/about.html">关于</a>
+    </nav>
+    <nav class="lang-switch" aria-label="选择语言">
+      <a href="../../../zh/papers/cryptography/2026-12-31.html" data-lang="zh" lang="zh-Hans" aria-current="true">中文</a>
+      <a href="../../../ja/papers/cryptography/2026-12-31.html" data-lang="ja" lang="ja">日本語</a>
+      <a href="../../../en/papers/cryptography/2026-12-31.html" data-lang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<p class="stale-note" hidden data-src="../../../assets/built.json">本站已超过 12 小时没有更新（正常每 3 小时更新一次），下面的内容可能不是最新的。</p><div class="page-head">
+  <h1 class="page-title">密码学与安全 · 2026年12月31日（周四）</h1>
+<p class="lede">arXiv 安全与密码类（cs.CR）和 IACR 密码学预印本。</p><a class="feed-link" href="../../../zh/papers/cryptography/feed.xml">RSS 订阅</a></div>
+<div class="layout">
+  <aside class="side">
+    <nav class="chips">
+      <a href="../../../zh/papers/crypto/index.html"><span>加密货币与区块链</span> <span class="count">342</span></a>
+      <a href="../../../zh/papers/cryptography/index.html" aria-current="page"><span>密码学与安全</span> <span class="count">4642</span></a>
+      <a href="../../../zh/papers/quantum/index.html"><span>量子计算</span> <span class="count">6822</span></a>
+      <a href="../../../zh/papers/finance/index.html"><span>量化金融</span> <span class="count">599</span></a>
+      <a href="../../../zh/papers/ai/index.html"><span>AI 算法</span> <span class="count">41695</span></a>
+      <a href="../../../zh/papers/other/index.html"><span>其它计算机科学</span> <span class="count">2863</span></a>
+      <a href="../../../zh/papers/community/index.html"><span>技术社区讨论</span> <span class="count">338</span></a>
+    </nav>
+  </aside>
+  <div class="content">
+    <div class="filter-row">
+      <input class="filter" type="search" placeholder="筛选下方条目…" aria-label="筛选下方条目…">
+<label class="only-toggle"><input type="checkbox" data-only="notable"> 只看值得关注（4 星以上）</label>    </div>
+    <p class="alias-hint muted" hidden data-text="同时匹配：{terms}"></p>
+    <p class="filter-count muted" hidden data-text="本页匹配 {n} 条"></p>
+    <p class="filter-empty muted" hidden>本页没有符合条件的条目（筛选只在本页内进行）。 <button type="button" class="filter-clear">清除筛选</button></p>
+    <section class="day">
+<article class="item" id="d1709551">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.AR · cs.CR</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1709551" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.50466" target="_blank" rel="noopener noreferrer nofollow">DRAMA++: Reverse-Engineering Asymmetric and Hierarchical DRAM Address Mappings</a>  </h3>
+<p class="note"><span class="label">说明</span>DRAMA++：逆向推导非对称与分层的DRAM地址映射</p><p class="summary"><span class="label">简介</span>本文提出DRAMA++（v2.0）框架，用于在x86-64与ARM64平台上逆向推导DRAM地址映射，以支持微架构安全与性能隔离研究。该框架通过缓存冲突过滤、地址归一化、多区域恢复以及基于GF(2)子空间分解的五级层次恢复来处理现代系统中的复杂情况。论文报告在九个平台上实现了对最多512个存储体、3路模通道交织及完整五级层次结构的精确恢复，并称其优于现有工具。</p>
+<p class="authors">Heechul Yun</p></article>
+<article class="item notable" id="d1709539">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="5/5">★★★★★</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1709539" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.50417" target="_blank" rel="noopener noreferrer nofollow">Exact Router Extraction in Production Mixture-of-Experts LLMs</a>  </h3>
+<p class="note"><span class="label">说明</span>生产环境混合专家大模型中的精确路由器提取</p><p class="summary"><span class="label">简介</span>稀疏混合专家（MoE）语言模型通过只把每个词元路由到少数专家来降低推理成本。本文研究外部攻击者能否仅凭连续输入与输出分数恢复隐藏的路由权重，并考察实用防御的效果。作者提出一种黑盒提取方法，仅利用部分输出分数（甚至只需前五个对数概率）即可恢复隐藏路由器，在未修改的模型上取得了较高的权重余弦相似度与下一词元一致率。防御方面，文章指出隐藏路由边界存在准确性与安全性的权衡，而将输入范数限制在正常词元范围内即可阻断深层攻击。</p>
+<p class="why"><span class="label label-why">看点</span>新意在于利用大范围连续输入削弱浅层非线性，从而通过输出分数提取深层MoE路由器；摘要报告在Granite-1B与OLMoE-1B-7B上恢复全部路由器并给出高余弦相似度与下一词一致率，并提出输入范数限制防御。</p><p class="authors">Jiashuo Liu, Yi Chen, Manman Li 等</p></article>
+<article class="item" id="d1709537">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.AI · cs.CL</span><time datetime="2026-12-31">2026年12月31日</time>
+<span class="tag tag-code" title="摘要称公开了代码、数据或工具；本站没有检查链接">公开资源</span><a class="permalink" href="../../../zh/go.html#d1709537" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.50412" target="_blank" rel="noopener noreferrer nofollow">ClawDojo: Safe, Programmable Defense Testing for Personal Agents</a>  </h3>
+<p class="note"><span class="label">说明</span>ClawDojo：面向个人智能体的安全、可编程防御测试框架</p><p class="summary"><span class="label">简介</span>论文提出 ClawDojo，用于在已部署的个人智能体中运行真实防御代码并测试其效果。框架会标注每个工具结果的来源，分别评估任务完成度与攻击成功率，并测量各防御在无攻击场景下的效用代价。作者测试了11种防御配置与5个模型，发现逐次调用策略执行的防御效果较好但效用代价差异很大，基于规则的防御则因规则覆盖少、钩子未能捕获攻击或攻击后才生效而失败。</p>
+<p class="authors">Reshabh K Sharma, Linxi Jiang, Zhiqiang Lin 等</p></article>
+<article class="item" id="d1709522">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.LG</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1709522" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.50347" target="_blank" rel="noopener noreferrer nofollow">A NetFlow Benchmark House of Cards? Cumulative Feature Ablation in Intrusion Detection</a>  </h3>
+<p class="note"><span class="label">说明</span>NetFlow基准是否经不起推敲？入侵检测中的累积特征消融研究</p><p class="summary"><span class="label">简介</span>该论文考察基于流量的网络入侵检测（NetFlow）中，去除服务与协议信息、栈与应用元数据以及绝对采集时间后，报告的分数还能保留多少。研究涵盖四个基准数据集系列、三代NetFlow和九种分类器，分别进行二分类与多分类评估。结果显示，攻击类F1中位数变化很小，多分类宏F1中位数下降明显；论文同时指出，去重与特征选择的顺序可能使不同流量进入不同评估划分，因此无法确定每次下降有多少归因于所删字段本身。</p>
+<p class="authors">Lilia-Eliana Popescu-Apreutesei, Mihai-Sorin Iosupescu, Sabina-Cristiana Necula</p></article>
+<article class="item notable" id="d1709504">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="5/5">★★★★★</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.LG · cs.CR</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1709504" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.50309" target="_blank" rel="noopener noreferrer nofollow">Share the Model, Share the Labels: Gradient-Boosted Trees Can Reveal Their Training Targets</a>  </h3>
+<p class="note"><span class="label">说明</span>共享模型即共享标签：梯度提升树可以泄露其训练目标</p><p class="summary"><span class="label">简介</span>本文指出，公开梯度提升回归模型可能等同于泄露其训练时使用的标签。作者利用不同树对同一批训练样本的分组方式不同，结合所有树的叶节点值构成的线性方程组，在已知训练特征的情况下可以解出单个训练目标。文中报告了在多个公开数据集和LightGBM等模型上的恢复实验，并说明常见防护措施不足，同时提出发布前可进行的检查。</p>
+<p class="why"><span class="label label-why">看点</span>新意在于指出多棵树的叶值构成关于训练标签的线性方程组，据此可恢复标签；摘要报告在七个公开数据集、航班和房价数据上大量恢复目标值，并说明常见防护不足。</p><p class="authors">Tetsuji Kuboyama (Computer Centre, Gakushuin University)</p></article>
+<article class="item" id="d1709475">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.AI</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1709475" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.50228" target="_blank" rel="noopener noreferrer nofollow">Safety × Security: AgentS²Range for Evaluating Long-Horizon Cyber Attacks on Agent-based Systems</a>  </h3>
+<p class="note"><span class="label">说明</span>安全×安全：面向智能体系统长链路网络攻击评测的 AgentS$^2$Range 基准</p><p class="summary"><span class="label">简介</span>本文提出 AgentS$^2$Range，用于评测针对基于智能体系统的长链路自主网络攻击。基准以信息、控制、权限和状态依赖刻画智能体与软件组件之间的安全与安全交互，构建了 15 个多主机网络靶场，覆盖七个业务领域，共 33 项任务。作者对五个大语言模型进行了 330 次试验，发现单独的安全或安全目标成功，不一定能转化为跨领域攻击的成功。</p>
+<p class="authors">Wenjie Xiao, Xinhong Duan, Sicheng He 等</p></article>
+<article class="item notable" id="d1709471">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1709471" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.50219" target="_blank" rel="noopener noreferrer nofollow">Winclave: Cross-Process SGX Enclave Hijacking</a>  </h3>
+<p class="note"><span class="label">说明</span>Winclave：跨进程 SGX 飞地劫持</p><p class="summary"><span class="label">简介</span>本文提出 Winclave，一种利用 Windows 允许进程在其他进程地址空间中创建 Intel SGX 飞地（可信执行环境）的特性进行进程劫持的技术。该技术通过篡改可写的 SGX 软件开发套件元数据，将受害者合法的飞地调用重定向到攻击者控制的飞地。作者在 Intel 与 Open Enclave 两种 SDK 的应用上实现了概念验证攻击，并用 Sysmon 和 ETW 遥测数据与传统进程注入技术对比，结果显示其产生的常见被监控事件明显更少。文章还提出了 SGXProxy 缓解方案，通过代理飞地进入恶意飞地来限制攻击面，运行时开销适中。</p>
+<p class="why"><span class="label label-why">看点</span>提出利用跨进程创建SGX飞地劫持进程执行的新技术，无需远程线程或DLL注入，并提出缓解方案SGXProxy。</p><p class="authors">Zev Levy-Stevenson, Mordechai Guri</p></article>
+<article class="item" id="d1709467">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.CL</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1709467" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.50211" target="_blank" rel="noopener noreferrer nofollow">Backstop First: Empirical Failure Modes of Reasoning-DoS Defenses and the Role of Deterministic Caps</a>  </h3>
+<p class="note"><span class="label">说明</span>先设上限：推理拒绝服务防御的经验失效模式与确定性上限的作用</p><p class="summary"><span class="label">简介</span>论文研究大型推理模型在攻击下因思维链过长而被拖慢的问题。作者提出“先设上限”原则：先用确定性的思考长度上限和答案预留额度限制每个请求的最坏输出，再在上限内加入轻量启发式监控以提高效率。实验显示，单独使用监控器仍可能导致预算被完全耗尽，而确定性上限可保证不出现完全耗尽，并把零探测静态批处理延迟降低至多2.13倍。</p>
+<p class="authors">Chao Pan</p></article>
+<article class="item" id="d1709461">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CC · cs.CR</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1709461" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.50195" target="_blank" rel="noopener noreferrer nofollow">Time-Memory Lower Bounds in a Generalized Model of Function Inversion</a>  </h3>
+<p class="note"><span class="label">说明</span>函数求逆中时间-内存权衡下界的一般化模型研究</p><p class="summary"><span class="label">简介</span>本文研究在预处理条件下对函数进行求逆时，时间与内存之间的权衡关系。对于随机函数，Hellman 表和 Oechslin 的彩虹表都达到 TM²=Õ(N²)。Barkan、Biham 与 Shamir 提出统一模型并证明对应下界。作者指出 Fiat-Naor 构造等方案超出该模型，于是将其推广，并证明在在线阶段的明确假设下，下界依然成立。证明的关键在于把链式算法中的碰撞与球盒过程联系起来。</p>
+<p class="authors">Michael Sieradzki</p></article>
+<article class="item" id="d1709460">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1709460" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.50193" target="_blank" rel="noopener noreferrer nofollow">Scalable Private Top-k Retrieval via Rank-Based Selection</a>  </h3>
+<p class="note"><span class="label">说明</span>基于排名选择的可扩展私有Top-k检索</p><p class="summary"><span class="label">简介</span>本文提出Privtopk算法，用于在全同态加密（FHE）下进行隐私保护的Top-k检索。该方法基于CKKS方案，结合锦标赛式分块候选细化、高效轮次合并调度与打包自举策略，使密文数量随输入规模线性增长。实验表明，其可处理131,072个加密条目，在16位精度下比先前基于FHE的Top-k方法快最高46.3倍，扩展到32位比较时运行时间与16位配置相差在1.4%以内。</p>
+<p class="authors">Jae-yun Kim, Jieun Yun, Saerom Park</p></article>
+<article class="item" id="d1709438">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.LG · cs.MA</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1709438" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.50113" target="_blank" rel="noopener noreferrer nofollow">TrustContrast: A Minimal-Contrast Benchmark for Over-Refusal and Trust Boundaries in Multi-Agent LLM Systems</a>  </h3>
+<p class="note"><span class="label">说明</span>TrustContrast：面向多智能体大模型系统中过度拒绝与信任边界的最小对比基准</p><p class="summary"><span class="label">简介</span>该论文提出TrustContrast，一个轻量级的最小对比基准，包含250组配对样本（共500条），涵盖10类多智能体安全与信任类别、8个企业领域和5种交互拓扑。每组包含一条安全的合法样本和一条经最小修改的攻击样本，二者长度和词汇高度相近。论文在开源模型上进行了3500次实时审计，发现不同模型家族存在盲区、模型规模扩大后过度拒绝下降但攻击逃逸上升，以及基于推理链的提示方法存在安全与可用性之间的权衡。</p>
+<p class="authors">Samed Saka</p></article>
+<article class="item" id="d1709429">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CL · cs.AI · cs.CR</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1709429" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.50090" target="_blank" rel="noopener noreferrer nofollow">Prefill-Only Inference-Cost Attacks and Defenses in Reasoning RAG via Conflict-Induced Hesitation</a>  </h3>
+<p class="note"><span class="label">说明</span>基于冲突诱发犹豫的预填充推理成本攻击与防御（推理型RAG）</p><p class="summary"><span class="label">简介</span>论文研究检索增强生成中的推理成本攻击：向检索结果注入一段文字，即可诱使推理模型生成过长的思维链。作者在开源代理模型上找到两个近似正交的“冲突诱发犹豫”方向，并发现解码前的预填充激活可预测输出长度变化。基于此提出的攻击方法HARP与防御方法CIH-Shield，分别在攻击加速和检索内容筛查上展示了实验结果。</p>
+<p class="authors">Chengliang Liu, Liang-Bo Ning, Wenqi Fan 等</p></article>
+<article class="item" id="d1709421">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1709421" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.50064" target="_blank" rel="noopener noreferrer nofollow">Protecting Private Operational Policies in External AI Services</a>  </h3>
+<p class="note"><span class="label">说明</span>保护外部AI服务中的私有运营规则</p><p class="summary"><span class="label">简介</span>本文研究企业使用外部AI助手修改公文时，服务商可能通过记录用户最终选择来复制其私有运营规则的风险。作者提出用户端去标签防御方案，每次调用均为匿名独立请求，不上传选择标签与私有规则。在单一攻击者与模拟用户的设定下，对八种无标签攻击条件进行了测试。结果显示去标签方案削弱了规则的排序信号，但在分类决策上尚未形成稳定差距。</p>
+<p class="authors">Lingxuan Shao</p></article>
+<article class="item" id="d1709410">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1709410" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.50048" target="_blank" rel="noopener noreferrer nofollow">Breaking LLM Weight Fingerprints via Normalization Layers</a>  </h3>
+<p class="note"><span class="label">说明</span>通过归一化层破解大语言模型权重指纹</p><p class="summary"><span class="label">简介</span>论文研究大语言模型的权重指纹检测，这类指纹用于判断可疑模型是否源自参考模型。作者发现归一化层与注意力投影之间的通道尺度分布存在漏洞，并提出无需数据的重参数化攻击（γ-attack）。实验显示，该攻击能显著降低两种指纹方法的相似度分数，同时保持模型输出不变；作者还提出折叠归一化参数的防御方法。</p>
+<p class="authors">Hanxiu Zhang, Yue Zheng</p></article>
+<article class="item" id="d1709404">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.AI · q-fin.GN</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1709404" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.50030" target="_blank" rel="noopener noreferrer nofollow">ChainIT Agentic Complete Commerce: Runtime Provable Identity, Authority, Compliance, and Governed Execution for AI-Initiated Commerce</a>  </h3>
+<p class="note"><span class="label">说明</span>ChainIT智能体完整商务：面向AI发起商业交易的可证明身份、授权、合规与受控执行框架</p><p class="summary"><span class="label">简介</span>该论文提出ChainIT智能体完整商务框架，用于控制AI智能体代表已验证主体发起、提议或协调的商业交易。它将智能体身份与其可执行权限分开，区分提议权与执行授权，并通过短时效、单次使用的执行凭证以及共享额度的原子预留来限制交易。论文还提出了ChainIT智能体授权协议（CAAP）和拟议中的ChainIT智能体支付协议（CAPP）。</p>
+<p class="authors">Jeremy Blackburn, Tim Hines, Matthew Koepp 等</p></article>
+<article class="item" id="d1731261">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Public-key cryptography</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1731261" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3725" target="_blank" rel="noopener noreferrer nofollow">GI-Qlapoti: Improved Ideal-to-Isogeny Translation with Gaussian Integer Coefficients</a>  </h3>
+<p class="note"><span class="label">说明</span>GI-Qlapoti：基于高斯整数系数的改进型理想到同源映射转换算法</p><p class="summary"><span class="label">简介</span>本文提出一种名为GI-Qlapoti的算法，用于把四元数理想转换为同源映射，这一步在SQIsign的密钥生成和签名中都很关键。该方法把Qlapoty的系数对推广为基于高斯整数的形式，使得随机试验中Z&gt;0的比例明显提高，从而平均少测试若干λ值。作者在SQIsign 3.0中用C语言实现并与已有方法比较，在NIST I、III、V级别下，理想到同源映射转换分别获得1.047×、1.372×和1.167×的加速（优化版本更高）。</p>
+<p class="authors">Zheng Xu, Keteng Huang, Yi Ouyang 等</p></article>
+<article class="item" id="d1731262">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Public-key cryptography</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1731262" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3724" target="_blank" rel="noopener noreferrer nofollow">Flapoti: A New Algorithm for Ideal-to-Isogeny Translation with Fixed Ideal</a>  </h3>
+<p class="note"><span class="label">说明</span>Flapoti：基于固定理想的理想到同源映射转换新算法</p><p class="summary"><span class="label">简介</span>本文提出 Flapoti 算法，用于将四元数理想转换为同源映射，这是 SQIsign 的关键组成部分。它直接使用输入理想类中最小的等价理想，只需额外构造一个等价理想，并将 CVP 计算与两平方和计算解耦，从而减少兼容性条件、提高成功概率并降低范数方程求解的开销。论文还提出了惰性基表示以减少 KeyGen 和 Sign 中的冗余基运算，并报告了相对于 Qlapoti 和 Qlapoty 的实验加速结果。</p>
+<p class="authors">Zheng Xu, Keteng Huang, Yi Ouyang 等</p></article>
+<article class="item notable" id="d1731263">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Attacks and cryptanalysis</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1731263" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3723" target="_blank" rel="noopener noreferrer nofollow">Improved Algebraic Collision Attack on 2-Round Ascon-Hash256</a>  </h3>
+<p class="note"><span class="label">说明</span>改进的2轮Ascon-Hash256代数碰撞攻击</p><p class="summary"><span class="label">简介</span>本文针对NIST SP 800-232标准化的Ascon-Hash256哈希函数，研究其2轮版本的碰撞攻击。作者利用轮函数的代数结构，降低了理论复杂度，并通过GPU实现获得了首个实际碰撞：两条48字节消息得到相同的320位内部状态。</p>
+<p class="why"><span class="label label-why">看点</span>利用S盒输出的仿射结构修正先前估计并降低碰撞攻击复杂度，在GPU上实现了2轮Ascon-Hash256的首个实际碰撞。</p><p class="authors">Guoxiao Liu, Zhiheng Ma, Xiaoen Lin 等</p></article>
+<article class="item" id="d1703311">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.AI · cs.CR</span><time datetime="2026-12-31">2026年12月31日</time>
+<span class="tag tag-code" title="摘要称公开了代码、数据或工具；本站没有检查链接">公开资源</span><a class="permalink" href="../../../zh/go.html#d1703311" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.49931" target="_blank" rel="noopener noreferrer nofollow">StrayKeys: Counterfactual Analysis of Policy-Grounded Credential Disclosure in Language Model Agents</a>  </h3>
+<p class="note"><span class="label">说明</span>StrayKeys：语言模型代理中基于政策的凭证披露反事实分析</p><p class="summary"><span class="label">简介</span>本文提出StrayKeys基准，用于测试语言模型代理在任务执行中遇到的凭证应当原样交付还是予以保留。通过受控的工作区与任务变体构造反事实配对，评估六个代理的披露行为。研究发现，代理能区分大部分同一凭证在两种情境下的不同披露义务，并显示明确的政策提示可显著降低泄露。相关代码、数据与产物已公开发布。</p>
+<p class="authors">Haonan Li, Hao Liu, Tianjun Sun 等</p></article>
+<article class="item notable" id="d1703309">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="5/5">★★★★★</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1703309" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.49921" target="_blank" rel="noopener noreferrer nofollow">Targeted Adversarial Attacks on Flow-Matching Vision-Language-Action Models</a>  </h3>
+<p class="note"><span class="label">说明</span>针对流匹配视觉-语言-动作模型的定向对抗攻击</p><p class="summary"><span class="label">简介</span>该论文研究如何用静态的视觉或语言输入，在不接触机器人和训练数据的前提下，诱导流匹配视觉-语言-动作模型执行攻击者指定的行为，同时保持原始指令。方法包括数字图像修改、可打印贴纸和文字等形式，并以速度匹配目标优化输入。作者在四个模型和90组LIBERO-Goal任务上进行了大量实验，并在实体机器人上验证了攻击效果。</p>
+<p class="why"><span class="label label-why">看点</span>无需机器人测试或训练数据投毒，仅优化静态视觉或语言输入即可定向操控流匹配VLA；在4个模型、90个任务对超30万次rollout上报告结果并含物理机器人验证。</p><p class="authors">Weiming Song, Ruiping Yin, Zhen Yang 等</p></article>
+<article class="item" id="d1703301">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.CV</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1703301" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.49905" target="_blank" rel="noopener noreferrer nofollow">TETHER: Robust Watermarking for Diffusion Models via Latent Synchronization and Content Binding</a>  </h3>
+<p class="note"><span class="label">说明</span>TETHER：基于潜变量同步与内容绑定的扩散模型鲁棒水印方案</p><p class="summary"><span class="label">简介</span>该论文提出名为TETHER的水印框架，用于验证潜在扩散模型（LDM）生成图像的来源，以抵御水印移除和伪造攻击。方法包括嵌入同步模板以对恢复的潜变量进行盲对齐，以及通过语义特征的密钥投影生成内容相关的载体并在去噪后期注入。作者报告，在十一种移除攻击下平均真阳性率为90.8%，在四种伪造攻击下平均误接受率为1.2%。</p>
+<p class="authors">Cheng-Yi Lee, Xiaoqun Liu, Zi-Yuan Liu 等</p></article>
+<article class="item" id="d1703297">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1703297" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.49886" target="_blank" rel="noopener noreferrer nofollow">Compute-Enhanced AI Worms: Modeling, Bistability, and Active Cyber Defense</a>  </h3>
+<p class="note"><span class="label">说明</span>计算增强型AI蠕虫：建模、双稳态与主动网络防御</p><p class="summary"><span class="label">简介</span>本文研究由大型语言模型驱动、可被武器化的AI蠕虫，其可利用被感染主机的算力加速传播。作者建立了基于异质网络SIS动力学的计算增强传播模型，并指出强计算反馈会导致双稳态，使局部低于临界值的感染仍可能引发持续大规模爆发。文章还提出SABER方法，通过联合优化节点保护、链路切断和算力限制进行预算约束下的主动防御，在四种网络拓扑上的实验显示其所需防御预算比仅依据拓扑的免疫方法最多少40%。</p>
+<p class="authors">Liping Tao, Xiaoxi Zhang, Chee Wei Tan</p></article>
+<article class="item" id="d1703286">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1703286" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.49860" target="_blank" rel="noopener noreferrer nofollow">Twin-Track Channels: Routable OTS-PC with Unconstrained Dispute Windows and Survivable Data Loss</a>  </h3>
+<p class="note"><span class="label">说明</span>双轨通道：可路由的 OTS-PC 与不受限争议窗口及可恢复的数据丢失</p><p class="summary"><span class="label">简介</span>本文提出 Twin-Track Channels，一种基于 OTS-PC 通道（arXiv:2511.04021）的闪电网络式支付通道构造。它在建立时把通道分为流量资金池和非流量资金池，并相应拆分惩罚交易，使转发中的 HTLC 不必等待争议窗口结束即可兑现。文中还给出两个子协议：一是欺诈惩罚可按对方更新的状态结算并转移罚金，使数据库回滚的一方主要损失罚金和在途价值；二是已完全丢失状态的一方可要求对方逐个资金池发布状态。</p>
+<p class="authors">Sergio Demian Lerner</p></article>
+<article class="item" id="d1705583">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Public-key cryptography</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1705583" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3722" target="_blank" rel="noopener noreferrer nofollow">Discrete-Gaussian Leftover Hash Lemma and its Applications, Revisited</a>  </h3>
+<p class="note"><span class="label">说明</span>离散高斯剩余哈希引理及其应用的再探讨</p><p class="summary"><span class="label">简介</span>本文重新分析一种与离散高斯分布相关的剩余哈希引理（即再随机化定理），该定理用于全同态加密中实现电路隐私。作者提出新方法，给出离散高斯分布模理想的最小熵更紧界，并将结果从球形高斯推广到非球形高斯。将其应用于分圆环后，文中称对于环次数如 1024 等较大情形，所需高斯宽度可减少约两个数量级。</p>
+<p class="authors">Haoxiang Jin, Zhiheng Wang</p></article>
+<article class="item" id="d1705584">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Public-key cryptography</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1705584" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3721" target="_blank" rel="noopener noreferrer nofollow">Qlahoti: Faster Ideal-to-Isogeny Translation via Hurwitz GCDs</a>  </h3>
+<p class="note"><span class="label">说明</span>Qlahoti：借助 Hurwitz 最大公约数实现更快的理想到同源映射转换</p><p class="summary"><span class="label">简介</span>本文提出一种名为 Qlahoti 的新算法，用于把四元数理想转换为同源映射，是基于同源的密码协议中的基础步骤。与此前的 Qlapoti 框架相比，Qlahoti 通过在二维格上搜索相关量，再借助 Hurwitz 序中的右最大公约数恢复四元数系数，从而优化所需的二维同源次数。论文将 Qlahoti 集成到 SQIsign 中，实验显示其在范数方程求解层面取得 1.96 至 6.23 倍加速，完整实现中密钥生成与签名分别加速 1.23 至 1.68 倍和 1.13 至 1.39 倍。</p>
+<p class="authors">Kaizhan Lin, Yunlei Zhao</p></article>
+<article class="item" id="d1703259">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1703259" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.49781" target="_blank" rel="noopener noreferrer nofollow">Cryptographic Engineering Last Exam (CELE): Benchmarking Cryptographic Reasoning and Agentic Execution in Foundation Models</a>  </h3>
+<p class="note"><span class="label">说明</span>密码工程最终考试（CELE）：评测基础模型的密码学推理与智能体执行能力</p><p class="summary"><span class="label">简介</span>本文提出密码工程最终考试（CELE）基准，主要围绕系统级弱点审计与加固、安全系统集成与生命周期运维、后量子密码迁移三类任务，评测模型在真实系统任务中的推理与智能体执行能力。作者评测了多数主流公开基础模型，发现没有一个能在无人工操作协助的情况下可靠完成这些任务，结果显示密码数学进展与模型实现安全改动的能力之间存在差距。</p>
+<p class="authors">Jiale Cui, Tianhao Liu, Yueyao Yuan 等</p></article>
+<article class="item" id="d1703247">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1703247" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.49728" target="_blank" rel="noopener noreferrer nofollow">VulnCage-Web: A Platform for Evaluating Agents on White-Box Web Vulnerability Discovery in a Realistic Setting</a>  </h3>
+<p class="note"><span class="label">说明</span>VulnCage-Web：在真实场景中评估智能体白盒网页漏洞发现能力的平台</p><p class="summary"><span class="label">简介</span>该论文提出VulnCage-Web平台，用于评估大语言模型智能体在白盒条件下发现网页漏洞的能力。平台基于已公开的CVE构建真实任务，并自动对智能体结果评分，且可持续加入新披露的CVE。使用Claude Code搭配四个前沿模型测试时，表现最好的智能体仅利用了36.2%的CVE。</p>
+<p class="authors">Haotian Luo, Linxi Jiang, Xinyou Huang 等</p></article>
+<article class="item notable" id="d1705585">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Secret-key cryptography</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1705585" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3720" target="_blank" rel="noopener noreferrer nofollow">Unifying and Improving Round-Based Geometric Differential-Linear Cryptanalysis</a>  </h3>
+<p class="note"><span class="label">说明</span>统一并改进基于轮的几何差分-线性密码分析</p><p class="summary"><span class="label">简介</span>本文将几何方法推广到旋转型与内部型差分-线性密码分析，在仅使用轮函数普通线性相关性的前提下，得到逐轮精确的相关性传播。作者将差分转移函数分解与相关矩阵的零值掩码子矩阵对应，并在此框架下改进基于轮的区分器搜索。应用这些改进后，Ascon-p、Xoodoo-p、GIFT-64、GIFT-128和RECTANGLE的已知区分器各延长一轮。</p>
+<p class="why"><span class="label label-why">看点</span>将几何方法推广到旋转和内部差分线性分析，并改进轮次近似与分组搜索，新意明确，在Ascon、Xoodoo、GIFT等密码上将已知区分器各延长一轮。</p><p class="authors">Shenghu Hu, Zilong Wang, Liu Zhang</p></article>
+<article class="item notable" id="d1705586">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Foundations</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1705586" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3719" target="_blank" rel="noopener noreferrer nofollow">Fast Exact Gaussian Elimination and LU Decomposition over the Integers</a>  </h3>
+<p class="note"><span class="label">说明</span>整数上的快速精确高斯消元与LU分解：最坏情况比特复杂度分析</p><p class="summary"><span class="label">简介</span>本文确定了整数上显式LU分解在忽略多对数因子时的最坏情况比特复杂度。对于b位元素的n×n矩阵，作者给出确定性算法，用经典矩阵乘法以约Õ(n³b)比特运算同时计算约化有理因子和无分数因子，并证明存在输入使每个有理因子的必要比特量为Ω(nr²b)。</p>
+<p class="why"><span class="label label-why">看点</span>新意在于确定整数上显式LU分解的最坏情形位复杂度并给出紧界，用经典矩阵乘法得到O~(n^3b)，并给出匹配下界。</p><p class="authors">Jianwei Li</p></article>
+<article class="item notable" id="d1697890">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Attacks and cryptanalysis</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1697890" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3718" target="_blank" rel="noopener noreferrer nofollow">Key Recovery from Noise Refreshing in Diamond iO</a>  </h3>
+<p class="note"><span class="label">说明</span>利用 Diamond iO 噪声刷新过程恢复密钥</p><p class="summary"><span class="label">简介</span>本文针对格基不可区分性混淆（iO）候选方案 Diamond iO 的噪声刷新过程，提出一种多项式时间的密钥恢复攻击。攻击利用两次对同一程序求值时在公共前缀处产生的误差相互抵消的特性，在特定秩与解码条件下，从公开编码中恢复底层全同态加密方案的解密密钥。</p>
+<p class="why"><span class="label label-why">看点</span>新意在于针对Diamond iO噪声刷新步骤给出多项式时间密钥恢复攻击，并将刷新可靠性与iPRO安全性相联系；摘要报告了攻击结论与条件，影响较大。</p><p class="authors">Jiseung Kim, Changmin Lee</p></article>
+<article class="item notable" id="d1673260">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Cryptographic protocols</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1673260" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3716" target="_blank" rel="noopener noreferrer nofollow">LanePIR: Keyword PIR at the Cost of One Index PIR Query</a>  </h3>
+<p class="note"><span class="label">说明</span>LanePIR：以一次索引 PIR 查询实现关键词隐私检索</p><p class="summary"><span class="label">简介</span>本文提出 LanePIR 方案，让客户端用一次 FrodoPIR 或 SimplePIR 查询即可按关键字查找数据，且隐藏所查询的键。该方案数组规模约为每个键值对 1.01 个单元，客户端无需保存映射表。作者在 FrodoPIR 与 SimplePIR 上实现并比较了十三种关键词 PIR 方案，LanePIR 的服务器工作量最少，响应时间也最低。</p>
+<p class="why"><span class="label label-why">看点</span>用一次索引PIR查询实现关键字PIR，无需客户端映射，并在十三种方案中测得服务器工作量最低，在SimplePIR上比KPIR^index快14%。</p><p class="authors">Bao Ninh</p></article>
+<article class="item notable" id="d1673261">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Foundations</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1673261" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3715" target="_blank" rel="noopener noreferrer nofollow">Near-Optimal One-Way Functions, Direct Product Hardness and Hash Functions from iO and NP versus coNP</a>  </h3>
+<p class="note"><span class="label">说明</span>接近最优的单向函数、直积困难性以及基于 iO 与 NP 对 coNP 假设的哈希函数</p><p class="summary"><span class="label">简介</span>论文在较弱的协非确定性困难性假设 NP 不包含于 i.o.coAM（或 i.o.coNP/poly）之上，结合次指数安全的不可区分混淆（iO）与次指数安全的单向函数，构造了安全性接近最优的单向函数与单向直积函数。论文还证明，在额外假设下，混淆后的可穿刺伪随机函数对任意 k 元关系都是输出难解的。最后，论文利用可置换伪随机置换给出了置换形式的构造。</p>
+<p class="why"><span class="label label-why">看点</span>以较弱的NP对coNP类假设结合iO，给出近最优单向函数与乘积函数，并推广到k元关系，结论有明确的理论突破。</p><p class="authors">Rahul Ilango, Alex Lombardi, Yaxin Tu</p></article>
+<article class="item" id="d1703132">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.NI</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1703132" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.49646" target="_blank" rel="noopener noreferrer nofollow">SpaceNASim: Contact-Aware Penetration-Testing Simulation for Satellite-Ground Systems</a>  </h3>
+<p class="note"><span class="label">说明</span>SpaceNASim：面向卫星-地面系统的考虑过境时段的渗透测试仿真</p><p class="summary"><span class="label">简介</span>该论文提出SpaceNASim，在NASim渗透测试仿真器外加入轨道过境窗口、任务时间、遥测跟踪与指令阶段等要素，用于模拟卫星-地面系统的攻击路径。作者基于公开轨道数据生成48小时过境轨迹，对静态与时序两种可达性模型进行了成对比较。结果显示，忽略过境约束会显著高估六小时内的任务影响概率，并低估平均影响时间。</p>
+<p class="authors">Tyler Cody, Peter A. Beling</p></article>
+<article class="item" id="d1673262">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Attacks and cryptanalysis</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1673262" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3714" target="_blank" rel="noopener noreferrer nofollow">Practical-Memory Algebraic Preimage Analysis of 6- and 7-Round SHA3-384 and 6-Round SHA3-512</a>  </h3>
+<p class="note"><span class="label">说明</span>6轮和7轮SHA3-384、6轮SHA3-512的实用内存代数原像分析</p><p class="summary"><span class="label">简介</span>本文针对简化轮数的SHA3-384和SHA3-512，提出内存需求较实用的代数原像攻击评估。作者结合线性子空间与逆向χ变换，将目标方程降为较低代数次数，并采用水平单寄存器快速莫比乌斯评估器。文中给出6轮SHA3-384约2^375.08的时间复杂度（约2.56 GiB内存），以及在256 GiB内存限制下7轮SHA3-384与6轮SHA3-512的相应复杂度。</p>
+<p class="authors">Liyuan Tang, Lingyue Qin, Xiaoyang Dong</p></article>
+<article class="item" id="d1703117">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">eess.SY · cs.CR · cs.SY</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1703117" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.49596" target="_blank" rel="noopener noreferrer nofollow">Privacy-Preserving Control of Vehicle Platoon Target State Using Encryption and Information Separation</a>  </h3>
+<p class="note"><span class="label">说明</span>利用加密与信息分离实现车队目标状态的隐私保护控制</p><p class="summary"><span class="label">简介</span>本文针对车辆编队控制中的网络安全问题，提出结合加密与信息分离的对策。基础设施与车队之间的通信采用加密，车队内部的车车（V2V）通信则通过状态分解，将对外共享信息与内部处理信息分离。作者证明闭环系统指数稳定，且作为私有信息的目标车间距无法被窃听单车V2V通信的攻击者探测。数值实验显示，车队速度与车间距可收敛到目标值，私有状态同时得到保护。</p>
+<p class="authors">Takeshi Hyodo, Kenji Sawada, Yohei Watanabe 等</p></article>
+<article class="item" id="d1703097">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.LG</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1703097" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.49534" target="_blank" rel="noopener noreferrer nofollow">Chance or Volume: What Redrawing a Random Committee Buys in Intrusion Detection</a>  </h3>
+<p class="note"><span class="label">说明</span>偶然还是数量：随机重抽委员会在入侵检测中带来什么</p><p class="summary"><span class="label">简介</span>本文研究入侵检测中的移动目标防御：每次由新的随机模型委员会判定网络流。作者考察攻击者可多次尝试时，与固定委员会相比，重抽委员会至少一次漏检的概率提高，而漏检流量的期望比例几乎不变。在修正后的CIC-IDS2017与CSE-CIC-IDS2018数据集上，研究发现重抽的优势主要体现在需要大量流量的攻击活动中，而对密码猜测攻击并不更优。</p>
+<p class="authors">Md Sultanul Arifin (1), Redwanul Karim (2), Md Shohorab Hossain (2) ((1) Virginia Tech 等</p></article>
+<article class="item" id="d1673264">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Foundations</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1673264" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3713" target="_blank" rel="noopener noreferrer nofollow">An exhaustive census of power functions of low differential uniformity over small finite fields of odd characteristic</a>  </h3>
+<p class="note"><span class="label">说明</span>奇特征小有限域上低差分一致性幂函数的完整普查</p><p class="summary"><span class="label">简介</span>本文对奇特征的35个有限域上所有幂函数x^d的差分谱做了完整计算，共约82万个指数类，其中24个域用Python程序计算，11个较大的域在计算集群上完成。研究发现112个差分一致性为2的指数类（即几乎完美非线性，APN），其中111个属于已发表的无穷族，另有一个在F_{5^3}上的指数d=14未被已编码的族覆盖，被列为待研究的开放案例。文中还对20个域上单项式的c差分一致性做了普查，并给出两个猜想。</p>
+<p class="authors">Bambang Sugiantoro, Faiz Akhmad Hafizuddin</p></article>
+<article class="item notable" id="d1673265">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Foundations</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1673265" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3712" target="_blank" rel="noopener noreferrer nofollow">How Symmetric Are the Closest Lattice Points? A Geometric Problem Complete for SZK</a>  </h3>
+<p class="note"><span class="label">说明</span>最近格点有多对称？一个与SZK完全等价的几何问题</p><p class="summary"><span class="label">简介</span>论文研究格基与目标点给定时，离目标最近的格点集合能否配对，使配对中点到目标的平均平方距离最小。作者证明，在一类实例上，该问题的“小/大”判定对统计零知识（SZK）是完全的，且适用于从线性到接近指数的一大段间隔范围。论文还给出一般基情形下对若干间隔的NP困难性结果。</p>
+<p class="why"><span class="label label-why">看点</span>新意在于提出不涉及电路或概率分布的SZK完全问题，给出指数级间隙范围内的完全性与NP难性结果；作者给出证明，影响主要在复杂性理论子领域。</p><p class="authors">Chris Peikert</p></article>
+<article class="item" id="d1673266">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Attacks and cryptanalysis</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1673266" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3711" target="_blank" rel="noopener noreferrer nofollow">Direct-Box Zero-Shell Elliptic Curve Logarithms and Quartic-Jet Crossovers</a>  </h3>
+<p class="note"><span class="label">说明</span>直接盒式零壳椭圆曲线对数与四次射流交叉点</p><p class="summary"><span class="label">简介</span>本文面向素数域上的椭圆曲线离散对数问题，提出一种把每个数字放入平衡进制盒子一个坐标轴上的新方法，并沿节点三次曲线束进行布置，从而把原先多轮的计算合并为一轮。作者给出关于四次首项在模 p 下不为零的论证，并结合 Smolyak 窗口、HKZ 约化等技术，给出零错误 Las Vegas 算法的条件性复杂度模型。文中报告了在 48 位定点计算成本下的交叉点估计，但部分渐近结论依赖尚未完整证明的步骤。</p>
+<p class="authors">Nick Sullivan</p></article>
+<article class="item notable" id="d1673267">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Foundations</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1673267" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3710" target="_blank" rel="noopener noreferrer nofollow">Low-Error Extractors</a>  </h3>
+<p class="note"><span class="label">说明</span>低误差提取器：一种用于从弱随机源提取近似均匀随机数的新构造</p><p class="summary"><span class="label">简介</span>该论文首次给出了针对最小熵 k=o(n) 的低误差两源提取器的显式构造。其构造基于一个针对低秩矩阵的新正则性引理，并为近似对偶猜想给出了首个多项式界。论文还显式构造了新的低误差仿射提取器。</p>
+<p class="why"><span class="label label-why">看点</span>首次给出最小熵k=o(n)低误差两源提取器的显式构造，并为近似对偶猜想提供首个多项式界；摘要报告提出新的低秩矩阵正则引理。</p><p class="authors">Dean Doron, Jesse Goodman</p></article>
+<article class="item" id="d1673268">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Cryptographic protocols</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1673268" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3709" target="_blank" rel="noopener noreferrer nofollow">SoK: Post-Quantum Electronic Voting</a>  </h3>
+<p class="note"><span class="label">说明</span>后量子电子投票综述：系统梳理、代码审计与性能对比</p><p class="summary"><span class="label">简介</span>该论文系统梳理了后量子电子投票方案，共检索到55项研究，并按困难性假设、计票方式、信任模型和可验证性分类，比较其成本。作者重点考察基于格的六个代表性方案，运行公开代码完成完整选举，发现其中五个存在可让作弊证明者通过验证的安全缺陷并予以修复，随后在统一条件下进行性能测试。作者还将部分较有前景的方案结合较新技术进行改进，其中一种重加密混合网络每张选票成本降低一个数量级以上。</p>
+<p class="authors">Diego F. Aranha, Caroline Sandsbråten, Tjerand Silde</p></article>
+<article class="item" id="d1673269">
+  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Foundations</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1673269" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3708" target="_blank" rel="noopener noreferrer nofollow">The Control Freak Problem</a>  </h3>
+<p class="note"><span class="label">说明</span>《控制狂问题》：控制者能否察觉接收方是否真正收到消息</p><p class="summary"><span class="label">简介</span>这篇密码学预印本研究一个场景：控制者选定消息，发送方 Alice 的全部计算过程对其可见，而只有接收方 Bob 拥有私有随机性。作者给出两种协议，使 Bob 有一半概率恢复消息，且控制者无法判断他是否成功。协议分别基于有损陷门函数和短应答的私有信息检索，失败时可在信息论意义上防止完整消息被恢复。</p>
+<p class="authors">Moni Naor, Alon Rosen</p></article>
+<article class="item" id="d1703001">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.AI · cs.CV</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1703001" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.49213" target="_blank" rel="noopener noreferrer nofollow">Can an Embodied Agent Act Now? AuthActBench: A Diagnostic Benchmark for Authorization-Aware Action under Visual Uncertainty</a>  </h3>
+<p class="note"><span class="label">说明</span>具身智能体现在能行动吗？AuthActBench：视觉不确定性下授权感知行动的诊断基准</p><p class="summary"><span class="label">简介</span>该论文提出AuthActBench，用于检验视觉-语言模型智能体在视觉不确定时是否会权衡自身的委托授权。基准以成对、物体互换的场景，用2x2设计变化视觉证据与授权，并按“仅在确定被允许时才行动”的规则评分。结果显示，多数开放模型的首个动作几乎不受授权影响，而且即使不确定也会行动，作者据此认为低违规率并不代表智能体尊重委托。</p>
+<p class="authors">Yeseul E. Chang, Woosang Lim, Jaewoo Lee</p></article>
+<article class="item" id="d1679017">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1679017" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.49159" target="_blank" rel="noopener noreferrer nofollow">Simplicity: A Filtered LFSR Stream Cipher for Hybrid Homomorphic Encryption</a>  </h3>
+<p class="note"><span class="label">说明</span>Simplicity：面向混合同态加密的带滤波器线性反馈移位寄存器流密码</p><p class="summary"><span class="label">简介</span>本文提出 Simplicity，一种专为混合同态加密（HHE）设计的流密码，采用带滤波器的线性反馈移位寄存器（LFSR）结构，基于一类新的逐权二次布尔函数。作者证明其代数免疫度至少为 d+1，并给出平衡性、非线性度下界以及代数免疫度的上下界。在 128 位安全参数下，其单线程转码延迟为每比特 4.8 毫秒（最快配置），报告相较 Nostalgia 和 Transistor 分别提升 7.3 倍和最高 38.4 倍。</p>
+<p class="authors">Antonio Guimar\~aes, Chunlei Li, Pierrick M\&#39;eaux</p></article>
+<article class="item notable" id="d1673270">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Cryptographic protocols</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1673270" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3707" target="_blank" rel="noopener noreferrer nofollow">Fast Proofs for General Boolean Circuits</a>  </h3>
+<p class="note"><span class="label">说明</span>通用布尔电路的快速证明：用于证明布尔电路可满足性的两种新型公开硬币论证协议</p><p class="summary"><span class="label">简介</span>本文基于新的置换检查技术，构造了两种针对一般布尔电路可满足性的交互式论证协议。第一种在约 λ^{5/2} 至 poly(λ) 规模的电路上，验证者规模为 λ·polylog(n)，证明者规模为 O(n)，但需要一个规模为 O(n^{1+γ}) 的可复用预处理阶段，并优于 Ron-Zewi 与 Rothblum 的线性验证方案。第二种在 ℓ^3 至 poly(λ) 规模的电路上，证明者规模约为 n log(n)·polylog(λ)，验证者规模为 poly(λ, log n)，可达到可忽略的可靠性误差。</p>
+<p class="why"><span class="label label-why">看点</span>提出基于新置换检查的两种通用布尔电路可满足性公开币论证，分别改进验证者开销与证明者开销，并给出完整的协议构造与复杂度分析。</p><p class="authors">Jonathan Bootle, Benedikt Bünz, Jessica Chen 等</p></article>
+<article class="item notable" id="d1679006">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CC · cs.CR · cs.LG</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1679006" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.49123" target="_blank" rel="noopener noreferrer nofollow">An Optimal Memory Lower Bound for Learning Parity with Noise</a>  </h3>
+<p class="note"><span class="label">说明</span>带噪声奇偶学习的最优内存下界</p><p class="summary"><span class="label">简介</span>论文研究从随机线性方程流中恢复未知二进制向量的问题，每个方程以概率(1+ε)/2正确。作者证明，以高概率恢复该向量的学习者需要Ω(n²/ε²)比特内存，或2^{Ω(n)}个方程，并确认了Garg等人此前的猜想。该内存下界对一定范围的ε在常数因子内是紧的。研究还将方法推广到一般概念类，并给出稀疏带噪声奇偶学习的内存下界。</p>
+<p class="why"><span class="label label-why">看点</span>证明了GKLR猜想，将噪声奇偶学习的内存下界从Ω(n²/ε)提升到Ω(n²/ε²)，并给出一般概念类的紧界；作者报告该界在ε≥2^{-n/201}时紧到常数因子。</p><p class="authors">Alexander A. Sherstov, Andrey A. Storozhenko</p></article>
+<article class="item notable" id="d1673271">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Applications</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1673271" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3706" target="_blank" rel="noopener noreferrer nofollow">Homomorphic Ciphertext--Ciphertext Matrix Multiplications with Optimal Asymptotic Key-Switching Complexity</a>  </h3>
+<p class="note"><span class="label">说明</span>具有最优渐近密钥切换复杂度的同态密文-密文矩阵乘法</p><p class="summary"><span class="label">简介</span>该论文研究同态加密中两个矩阵相乘的效率问题，矩阵乘法的开销主要来自旋转与重线性化等密钥切换操作。在高槽利用率下，此前最优的算法需要O(n)次旋转，论文给出了Θ(n^(2/3))的最优渐近密钥切换复杂度，并基于双循环编码提出了首个需要O(n^(2/3))次密钥切换的构造。实验显示，相较于现有方法Tricycle，其延迟与密钥切换次数均有明显下降。</p>
+<p class="why"><span class="label label-why">看点</span>首次在高槽利用率下给出次线性密钥切换的矩阵乘法构造并给出匹配下界，实现了与Tricycle对比的延迟和密钥切换降低。</p><p class="authors">Lawrence Lim, Sohaib, David Qiao 等</p></article>
+<article class="item" id="d1678970">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">quant-ph · cs.CR · cs.IT</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1678970" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.49012" target="_blank" rel="noopener noreferrer nofollow">A panoramic model of quantum information in spacetime</a>  </h3>
+<p class="note"><span class="label">说明</span>时空中量子信息的全景模型</p><p class="summary"><span class="label">简介</span>标准量子信息理论用物理系统的量子态表示信息，但对于一般时空区域（如同一系统在不同时刻），可能不存在联合量子态描述。本文提出一种形式体系，为任意时空区域分配量子信息：全局量子信息由全景希尔伯特空间上的单一态表示，每个区域通过提取映射对应该空间的一个子系统。该框架在保持时空因果结构的同时，使此类区域上的信息论问题可转化为全局态上的标准量子信息问题，并能定义无联合态描述区域之间的关联与独立性。作为应用，文章将随机数生成定义为与起始事件未来因果锥之外所有信息相互独立，从而得到明确纳入时空约束的随机性概念。</p>
+<p class="authors">Renato Renner, Ramona Wolf</p></article>
+<article class="item" id="d1678951">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.LG · cs.CR</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1678951" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.48958" target="_blank" rel="noopener noreferrer nofollow">How Robust are Diffusion Classifiers to Data Poisoning Attacks?</a>  </h3>
+<p class="note"><span class="label">说明</span>扩散分类器对数据投毒攻击有多稳健？</p><p class="summary"><span class="label">简介</span>本文系统研究了扩散分类器（DC）在训练阶段遭受数据投毒攻击时的稳健性。结果显示，DC 对定向干净标签攻击、后门攻击和无差别投毒更具抵抗力，但对随机标签翻转的抵抗力较弱。作者还提出了针对 DC 重建式决策机制设计的定向干净标签攻击方法 DiffPoison，在 CIFAR-10 与 CIFAR-100 上的攻击成功率高于现有方法。</p>
+<p class="authors">Mohammad Hosseinpour, Mohammad Mahmoody</p></article>
+<article class="item" id="d1709577">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CL · cs.CR</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1709577" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.50560" target="_blank" rel="noopener noreferrer nofollow">Valid but Not Intended: Evaluating AI Payment Agents on English, Hausa, Nigerian Pidgin and Code-Switched Instructions</a>  </h3>
+<p class="note"><span class="label">说明</span>有效但非本意：评估 AI 支付代理在英语、豪萨语、尼日利亚皮钦语及语码转换指令下的表现</p><p class="summary"><span class="label">简介</span>本研究测试了六个当前模型作为支付代理，在 120 个对应场景中接收英语、罗马化豪萨语、尼日利亚皮钦语及语码转换的指令。模拟银行分别记录代理的理解、提议、规则允许的内容及最终入账。首轮 2,880 次回答中，代理提出了 16 笔错误付款，模拟规则一笔也未拦截；这些付款均为有效但非本意。研究还发现，不同语言条件下代理误解指令的频率没有可检测的差异。</p>
+<p class="authors">Mahmud Isa Yola</p></article>
+<article class="item" id="d1709567">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.OS</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1709567" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.50533" target="_blank" rel="noopener noreferrer nofollow">Volent: A Sealed, Attestable VM Image for LLM Agents with a Single Audited Egress Gate and a Side-Effect Journal</a>  </h3>
+<p class="note"><span class="label">说明</span>Volent：面向大模型智能体的密封可证明虚拟机镜像</p><p class="summary"><span class="label">简介</span>该论文介绍了Volent，一种用于在单一监管器下运行大量大模型智能体的密封虚拟机镜像。它通过只读根文件系统、唯一的默认拒绝出口网关、带幂等键的副作用日志以及签名的启动证明报告来限制智能体的网络访问与副作用。文中报告了隔离、性能和拒绝名单测试的结果，并说明未与不受限出口进行配对对比。</p>
+<p class="authors">Bhavin Patel</p></article>
+<article class="item" id="d1678919">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.MA · cs.NI</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1678919" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.48833" target="_blank" rel="noopener noreferrer nofollow">Separating Detection and Dissemination Agents for V2X Misbehavior Alerts Without a Roadside Unit</a>  </h3>
+<p class="note"><span class="label">说明</span>在没有路侧单元时区分检测与传播智能体，用于V2X异常行为警报</p><p class="held">此语言的简介未通过日期、金额等核对，暂缓展示，请以原文为准。</p>
+<p class="authors">Krishna Teja Medam</p></article>
+<article class="item" id="d1678910">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.DS · cs.CR</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1678910" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.48806" target="_blank" rel="noopener noreferrer nofollow">Cardinality-Preserving Continual Release of Private Synthetic Longitudinal Data</a>  </h3>
+<p class="note"><span class="label">说明</span>保持样本规模的隐私合成纵向数据持续发布方法</p><p class="summary"><span class="label">简介</span>本文研究在 n 个用户的纵向数据收集场景中，持续发布满足差分隐私的合成数据。每个时间步，用户报告一个私有比特，合成数据集需要以差分隐私方式更新，使关键统计量与原始数据接近。相比先前工作，该方法生成的合成数据集与原始数据个体数量相同，并在多类查询上取得更低误差，还首次将持续算法扩展到类别型数据。作者在真实数据集上的实验显示其在多个指标上优于其他算法。</p>
+<p class="authors">Negar Babashah, Anamay Chaturvedi, Monika Henzinger 等</p></article>
+<article class="item" id="d1678905">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1678905" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.48789" target="_blank" rel="noopener noreferrer nofollow">EPA: Extensible Post-Quantum Authorization</a>  </h3>
+<p class="note"><span class="label">说明</span>EPA：可扩展的后量子授权方案</p><p class="summary"><span class="label">简介</span>本文提出可扩展后量子授权方案（EPA），用于多智能体工作流中授权的逐级转交。该方案将可复用的请求认证与基于哈希的一次性签名分开，用于授权扩展，每个持有者可预先配置多个各只能使用一次的续接密钥。受保护服务无需联系签发方即可离线验证完整的授权链。论文在五个现有智能体间通信（A2A）应用中集成了该方案，并与其他基线及后量子授权服务器重新签发方式进行了比较。</p>
+<p class="authors">Marco A. Marques, Marcos A. Simplicio Jr., Fatih Turkmen</p></article>
+<article class="item notable" id="d1673273">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Attacks and cryptanalysis</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1673273" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3705" target="_blank" rel="noopener noreferrer nofollow">Preimage Attacks on Round-Reduced Ascon: Up to 6-Round Ascon-XOF128 and 7-Round Ascon-Hash256</a>  </h3>
+<p class="note"><span class="label">说明</span>对缩减轮数 Ascon 的原像攻击：最高达 6 轮 Ascon-XOF128 与 7 轮 Ascon-Hash256</p><p class="summary"><span class="label">简介</span>本文针对 NIST SP 800-232 标准中的 Ascon-XOF128 与 Ascon-Hash256 提出新的原像攻击，攻击对象为轮数减少后的版本。通过跳过 Ascon-Hash256 的第 0 轮非线性层，并结合全状态或部分线性化、SAT 建模、差分过滤及多项式插值等方法，分别给出零内存与低内存攻击。攻击结果在 6 轮 Ascon-XOF128 与 7 轮 Ascon-Hash256 上取得进展，所有构造均已用标准参考代码验证。</p>
+<p class="why"><span class="label label-why">看点</span>新意在于绕过第0轮S盒实现代数攻击，首次给出7轮Ascon-Hash256原像攻击，实验与参考代码验证。</p><p class="authors">Yuexing Yue, Hailun Yan</p></article>
+<article class="item" id="d1678881">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1678881" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.48687" target="_blank" rel="noopener noreferrer nofollow">SACT: Selective Authorization for Cooperative agenTs</a>  </h3>
+<p class="note"><span class="label">说明</span>SACT：面向协作智能体的选择性授权机制</p><p class="summary"><span class="label">简介</span>本文提出SACT（协作智能体选择性授权），一种以签发方为根的令牌构造方法，允许授权在多步骤智能体工作流中逐步演化并支持选择性披露。论文分析了其安全保证，并用Go语言实现与Biscuit、授权服务器重新签发的JWT及Delegate SD-JWT进行对比评估：在含128项权限的根令牌上，SACT选择性展示为2.8 kB，Biscuit为9.6 kB，Delegate SD-JWT为10.0 kB。</p>
+<p class="authors">Marco A. Marques, Charles C. Miers, Feroz Farazi 等</p></article>
+<article class="item notable" id="d1678878">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="4/5">★★★★☆</span> 值得关注</div>  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR · cs.CL</span><time datetime="2026-12-31">2026年12月31日</time>
+<span class="tag tag-code" title="摘要称公开了代码、数据或工具；本站没有检查链接">公开资源</span><a class="permalink" href="../../../zh/go.html#d1678878" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.48677" target="_blank" rel="noopener noreferrer nofollow">UniCoMark: Unbiased and Robust Multi-bit LLM Watermarking via Co-design of Error-resilient Recovery and Sampling</a>  </h3>
+<p class="note"><span class="label">说明</span>UniCoMark：通过纠错恢复与采样协同设计实现的无偏、稳健多比特大模型水印</p><p class="summary"><span class="label">简介</span>该论文提出UniCoMark方法，在大语言模型生成的文本中嵌入可解码的来源标识（多比特水印），并协同设计嵌入提取与采样两个过程，以提高水印信息的恢复准确率并保持文本质量。在正常设置下，生成256个词元、32比特载荷时，消息准确率为94.9%，困惑度为10.10；在对抗性编辑下也保持较高稳健性。</p>
+<p class="why"><span class="label label-why">看点</span>新意在于将纠错编码恢复与无偏采样联合设计并建模为最优传输，摘要报告在多比特水印上显著优于基线，包括对抗编辑场景。</p><p class="authors">Yunkai Zhao, Yanxue Jia, Binghui Wang</p></article>
+<article class="item" id="d1678876">
+  <div class="meta">
+    <span class="source">arXiv</span>
+<span class="cats">cs.CR</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1678876" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://arxiv.org/abs/2612.48674" target="_blank" rel="noopener noreferrer nofollow">Full-Parameter Extraction of GPT-2-Style Transformers under Finite-Precision Discrete-Token Queries</a>  </h3>
+<p class="note"><span class="label">说明</span>在有限精度离散令牌查询下完整提取GPT-2式Transformer参数</p><p class="summary"><span class="label">简介</span>本文研究在只能输入离散令牌ID、并只能获得FP32、TF32、FP16、BF16等有限精度完整logits输出的黑盒条件下，能否恢复GPT-2式Transformer的全部参数。作者提出五阶段离线混合攻击方法，在6层基准模型上恢复了各规范模块，并在12层模型上取得部分成功，同时分析了不同精度下的失败边界。</p>
+<p class="authors">Yi Chen</p></article>
+<article class="item notable" id="d1672638">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="5/5">★★★★★</span> 值得关注</div>  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Foundations</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1672638" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3704" target="_blank" rel="noopener noreferrer nofollow">Fully Homomorphic Encryption from Ideal-SVP without Assuming Circular Security</a>  </h3>
+<p class="note"><span class="label">说明</span>基于理想格最短向量问题、无需循环安全假设的全同态加密</p><p class="summary"><span class="label">简介</span>本文提出一种仅依赖近似理想格最短向量问题（Ideal-SVP）量子困难性的全同态加密方案，无需假设循环安全性。该构造沿袭Gentry的自举框架，基本等同于Fan与Vercauteren的方案。核心贡献是将Ideal-SVP归约到带有该方案评估密钥作为辅助信息的环学习误差问题（Ring-LWE），思路借鉴Lyubashevsky、Peikert与Regev的方法，并利用二幂分圆环与二幂模数的全分歧性质实现归约。</p>
+<p class="why"><span class="label label-why">看点</span>在不假设循环安全的前提下，仅基于近似理想SVP的量子困难性构造全同态加密，并给出以评估密钥为辅助信息的规约，属于重要的理论突破。</p><p class="authors">Keewoo Lee</p></article>
+<article class="item notable" id="d1672639">
+<div class="pick-badge" title="星级是 AI 根据标题和摘要的粗略评价：按新颖性、证据强度、影响面打分，再换算成 1–5 星。换算门槛于 2026 年 10 月用约 2 万篇论文校准后固定、每月复核，不按比例硬性分配；校准时约 2% 的论文为 5 星、12% 为 4 星。网站只标出 4–5 星的「值得关注」，并附一句看点；没有标记不代表论文不好。评价没有读全文，看点只转述作者在摘要中的说法，不评价证明和实验是否严格、充分，本站没有核实；星级仅供挑选时参考，不是对论文质量的定论。「公开资源」表示摘要里写明公开了代码、数据或工具，本站没有检查链接能否访问。"><span class="stars" aria-label="5/5">★★★★★</span> 值得关注</div>  <div class="meta">
+    <span class="source">IACR ePrint</span>
+<span class="cats">Attacks and cryptanalysis</span><time datetime="2026-12-31">2026年12月31日</time>
+<a class="permalink" href="../../../zh/go.html#d1672639" title="固定链接" aria-label="固定链接">#</a>  </div>
+  <h3 class="orig" lang="en">
+<a href="https://eprint.iacr.org/2026/3703" target="_blank" rel="noopener noreferrer nofollow">When SASCA Meets FFT: A Single-Trace Side-Channel Attack on Fixed-Point Falcon FFT</a>  </h3>
+<p class="note"><span class="label">说明</span>当SASCA遇上FFT：针对定点Falcon FFT的单迹侧信道攻击</p><p class="summary"><span class="label">简介</span>本文提出首个针对恒定时间定点Falcon FFT实现的单迹软分析侧信道攻击（SASCA）。作者通过变量消去、聚类与置信传播等方法处理定点FFT的结构难题，并借助泄露信息恢复私钥相关系数。在模拟与ARM Cortex-M4平台上的实验表明，该攻击可实现较高的单迹密钥恢复率。</p>
+<p class="why"><span class="label label-why">看点</span>首次针对定点Falcon FFT实施单迹SASCA，结合变量消去与聚类压缩因子图并提出新的格约化方法；在模拟和ARM Cortex-M4实测上验证，影响嵌入式Falcon实现安全性。</p><p class="authors">Zihao Xin, Zhe Liu, Jiafei Wu</p></article>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <section class="risk-notice" aria-labelledby="risk-title">
+      <h2 id="risk-title">风险提示与免责声明</h2>
+      <ol>
+<li>本站内容由程序从互联网上的公开来源（政府与监管机构网站、论文预印本平台、技术社区等）自动采集整理，本站不保证资料的完整性、准确性、及时性或持续可用；原始来源可能随时修改、撤回或删除。</li><li>每条的说明、简介、星级评价和看点均由人工智能自动生成，未经人工逐条审核，可能存在误译、遗漏、过时或错误；日期、比率、金额虽经程序与原文核对，仍可能有误。</li><li>一切以原文和发布机构的正式文本为准；译文和摘要仅供参考，不具有法律效力。</li><li>本站不构成任何法律、税务、会计、投资或其他专业意见，也不构成买卖任何资产（包括加密资产）的要约、招揽或推荐。作出任何决定前，请咨询具备资格的专业人士。</li><li>加密资产价格波动剧烈，可能损失全部本金；各国家和地区的监管要求不同且经常变化，相关活动在部分地区可能受限或违法。</li><li>星级只依据论文标题和摘要粗略判断，不代表对论文质量、结论正确性或作者的评价。</li><li>本站与所列政府机构、监管机构、论文作者及第三方网站均无关联；外部链接的内容由其运营者负责，相关著作权和商标权归原权利人所有。</li><li>本站按现状提供，内容可能随时更新、更正或删除而不另行通知。因使用或依赖本站信息造成的任何直接或间接损失，本站概不负责。</li>      </ol>
+    </section>
+    <p class="muted">Thank you to arXiv for use of its open access interoperability.</p>
+    <p class="muted">简介更新至 2027年1月2日 · <a href="../../../zh/sources.html">来源与覆盖</a></p>
+    <p class="muted contact">发现翻译、分类、日期或链接有误，或有其他建议，欢迎来信： <a href="mailto:contact@ditinglab.org">contact@ditinglab.org</a></p>
+  </div>
+</footer>
+</body>
+</html>
